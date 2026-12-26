@@ -266,7 +266,7 @@ jobs:
           bash scripts/shot.sh 1.2 out/06-network.txt 200x55 || true
 
       - name: 07 install and configure the IDS stack on the sensor
-        if: github.event.inputs.mode == 'full'
+        if: github.event.inputs.mode == 'full' || github.event.inputs.mode == 'p2'
         run: |
           set +e
           . scripts/sshx.sh
@@ -277,11 +277,13 @@ jobs:
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh setup" 2>&1 | tail -40
             echo "### versions"
             rsh sens "snort -V 2>&1 | head -3; suricata -V; /opt/zeek/bin/zeek --version"
+            echo "### stop the distribution snort daemon so only the lab engines capture"
+            rsh sens "echo labpass | sudo -S bash -c 'systemctl stop snort 2>/dev/null; systemctl disable snort 2>/dev/null; pkill -f \"/usr/sbin/snort -m\" 2>/dev/null; sleep 2; ps -eo pid,args | grep -c \"[s]nort -c /etc/snort\"'"
           } 2>&1 | tee out/07-install.txt
           bash scripts/shot.sh 1.10 out/07-install.txt 200x40 || true
 
       - name: 08 deploy rules and configs
-        if: github.event.inputs.mode == 'full'
+        if: github.event.inputs.mode == 'full' || github.event.inputs.mode == 'p2'
         run: |
           set +e
           . scripts/sshx.sh
@@ -308,7 +310,7 @@ jobs:
           bash scripts/shot.sh 2.1 out/08-deploy.txt 200x45 || true
 
       - name: 08b engine self-test on a stored capture
-        if: github.event.inputs.mode == 'full'
+        if: github.event.inputs.mode == 'full' || github.event.inputs.mode == 'p2'
         run: |
           set +e
           . scripts/sshx.sh
@@ -426,7 +428,7 @@ jobs:
           bash scripts/shot.sh 1.9 out/12-part1-netcat.txt 200x45 || true
 
       - name: 13 part 2 five exploits with the engines live
-        if: github.event.inputs.mode == 'full'
+        if: github.event.inputs.mode == 'full' || github.event.inputs.mode == 'p2'
         run: |
           set +e
           . scripts/sshx.sh
@@ -480,7 +482,7 @@ jobs:
           for s in 2.13 2.14 2.15; do [ -s out/slot-$s.txt ] && bash scripts/shot.sh $s out/slot-$s.txt 200x40 || true; done
 
       - name: 14 part 2 wireshark on the sensor
-        if: github.event.inputs.mode == 'full'
+        if: github.event.inputs.mode == 'full' || github.event.inputs.mode == 'p2'
         run: |
           set +e
           . scripts/sshx.sh
