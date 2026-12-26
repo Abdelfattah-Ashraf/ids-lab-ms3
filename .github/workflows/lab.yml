@@ -78,10 +78,17 @@ jobs:
           {
             OVF=$(find /tmp/ms3 -name '*.ovf' | head -1); echo "ovf=$OVF"
             VBoxManage import "$OVF" --vsys 0 --vmname MS3-Target 2>&1 | tail -5
-            VBoxManage modifyvm MS3-Target --ostype Ubuntu_64 --memory 2048 --cpus 2 --vram 16 --audio none \
+            echo "### move the disk from the PIIX4 IDE controller to SATA (the 3.x kernel panics on the IDE path here)"
+            DISK=$(VBoxManage list hdds | awk -F': *' '/^Location:/{print $2}' | head -1)
+            echo "disk=$DISK"
+            VBoxManage storageattach MS3-Target --storagectl "IDE Controller" --port 0 --device 0 --type hdd --medium none 2>&1 | tail -2
+            VBoxManage storagectl MS3-Target --name "IDE Controller" --remove 2>&1 | tail -2
+            VBoxManage storagectl MS3-Target --name SATA --add sata --controller IntelAhci --portcount 2 2>&1 | tail -2
+            VBoxManage storageattach MS3-Target --storagectl SATA --port 0 --device 0 --type hdd --medium "$DISK" 2>&1 | tail -2
+            VBoxManage modifyvm MS3-Target --ostype Ubuntu_64 --memory 2048 --cpus 1 --vram 16 --audio none --paravirtprovider none \
               --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 ms3lab --nictype2 82540EM --nicpromisc2 allow-all --graphicscontroller vmsvga
             VBoxManage modifyvm MS3-Target --natpf1 'ssh,tcp,,2220,,22'
-            VBoxManage showvminfo MS3-Target --machinereadable | grep -E '^SATA|^storagecontroller|^nic[12]=' | head -10
+            VBoxManage showvminfo MS3-Target --machinereadable | grep -E '^SATA|^storagecontroller|^nic[12]=' | head -12
             echo "### kali"
             KVBOX=$(find /tmp/kali -name '*.vbox' | head -1); VBoxManage registervm "$KVBOX"
             KALINAME=$(basename "$KVBOX" .vbox); echo "kaliname=$KALINAME"
@@ -138,6 +145,8 @@ jobs:
             cloud-localds /tmp/seed.iso /tmp/user-data /tmp/meta-data; echo "seed=$?"
             VBoxManage storagectl 'Ubuntu-Sensor' --name IDE --add ide --controller PIIX4 2>&1 | tail -1
             VBoxManage storageattach 'Ubuntu-Sensor' --storagectl IDE --port 0 --device 0 --type dvddrive --medium /tmp/seed.iso
+            VBoxManage modifyvm 'Ubuntu-Sensor' --uart1 0x3F8 4 --uartmode1 file /tmp/sensor-serial.log
+            VBoxManage modifyvm 'MS3-Target' --uart1 0x3F8 4 --uartmode1 file /tmp/ms3-serial.log
           } 2>&1 | tee out/04-seed.txt
 
       - name: 05 boot and wait for ssh
@@ -150,9 +159,9 @@ jobs:
             VBoxManage startvm 'Ubuntu-Sensor' --type headless
             sleep 120
             echo "### enable ssh inside kali"
-            for i in 1 2 3 4 5; do
+            for i in $(seq 1 12); do
               VBoxManage guestcontrol "$KALINAME" run --exe /bin/bash --username kali --password kali --wait-stdout -- -c "echo kali | sudo -S systemctl enable --now ssh; echo kali | sudo -S sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config; echo kali | sudo -S systemctl restart ssh" 2>&1 | tail -1
-              sleep 8
+              sleep 12
               if timeout 8 sshpass -p kali ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=6 -p 2222 kali@127.0.0.1 'true' 2>/dev/null; then echo "kali ssh up"; break; fi
             done
             VBoxManage list runningvms
@@ -171,7 +180,25 @@ jobs:
           } 2>&1 | tee out/05-boot.txt
           grep -q 'tgt=ok kali=ok sens=ok' out/05-boot.txt || echo "### a guest never answered on ssh"
 
+      - name: 05b diag consoles and serial
+        if: github.event.inputs.mode == 'diag'
+        run: |
+          set +e
+          {
+            for vm in MS3-Target 'Ubuntu-Sensor' kali-linux-2026.4-virtualbox-amd64; do
+              echo "===== $vm"
+              VBoxManage showvminfo "$vm" --machinereadable | grep -E 'VMState=|^SATA|^IDE|^Forwarding|^nic1=|^nic2=|^cpus=|^memory=' | head -12
+              VBoxManage controlvm "$vm" screenshotpng "artifacts/diag-$vm.png" 2>&1 | tail -1
+              ls -l "artifacts/diag-$vm.png" 2>/dev/null
+            done
+            echo "===== ms3 serial"; tail -40 /tmp/ms3-serial.log 2>/dev/null
+            echo "===== sensor serial"; tail -40 /tmp/sensor-serial.log 2>/dev/null
+            echo "===== ssh probes"
+            for p in 2220 2222 2230; do printf "%s " $p; timeout 10 bash -c "cat < /dev/null > /dev/tcp/127.0.0.1/$p" 2>&1 && echo open || echo closed; done
+          } 2>&1 | tee out/05b-diag.txt
+
       - name: 06 static addressing and ping matrix
+        if: github.event.inputs.mode != 'diag'
         run: |
           set +e
           . scripts/sshx.sh
@@ -190,6 +217,8 @@ jobs:
             rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-net.sh"
             echo "### sensor"
             rsh sens 'ip -brief addr; echo labpass | sudo -S cat /etc/netplan/99-labnet.yaml'
+            echo "### sensor fallback address"
+            rsh sens "ip -o -4 addr show | grep -q 192.168.56.30 || { IF=\$(for i in \$(ls /sys/class/net); do [ \$i = lo ] && continue; ip -o -4 addr show dev \$i | grep -q 10.0.2. && continue; echo \$i; done | head -1); echo assigning to \$IF; echo labpass | sudo -S ip addr add 192.168.56.30/24 dev \$IF; echo labpass | sudo -S ip link set \$IF up; }; ip -brief addr | grep 192.168.56 || true"
             echo "### ping matrix"
             echo "--- kali to target and sensor"; rsh kali 'ping -c 2 192.168.56.20; ping -c 2 192.168.56.30'
             echo "--- sensor to kali and target"; rsh sens 'ping -c 2 192.168.56.10; ping -c 2 192.168.56.20'
@@ -198,6 +227,7 @@ jobs:
           bash scripts/shot.sh 1.2 out/06-network.txt 200x55 || true
 
       - name: 07 install and configure the IDS stack on the sensor
+        if: github.event.inputs.mode != 'diag'
         run: |
           set +e
           . scripts/sshx.sh
@@ -212,6 +242,7 @@ jobs:
           bash scripts/shot.sh 1.10 out/07-install.txt 200x40 || true
 
       - name: 08 deploy rules and configs
+        if: github.event.inputs.mode != 'diag'
         run: |
           set +e
           . scripts/sshx.sh
@@ -238,6 +269,7 @@ jobs:
           bash scripts/shot.sh 2.1 out/08-deploy.txt 200x45 || true
 
       - name: 08b engine self-test on a stored capture
+        if: github.event.inputs.mode != 'diag'
         run: |
           set +e
           . scripts/sshx.sh
@@ -249,6 +281,7 @@ jobs:
           grep -q 'SELFTEST snort=PASS suricata=PASS zeek=PASS' out/08b-gate.txt || { echo "### ENGINE SELF-TEST FAILED"; exit 1; }
 
       - name: 09 recon full port scan and service probe
+        if: github.event.inputs.mode != 'diag'
         run: |
           set +e
           . scripts/sshx.sh
@@ -485,4 +518,5 @@ jobs:
           git config user.email "lab@example.invalid"; git config user.name "lab"
           git add -A artifacts screenshots out 2>/dev/null
           git commit -m "lab run $(date -u +%FT%TZ) mode=${{ github.event.inputs.mode }}" 2>&1 | tail -3
+          git pull --rebase --autostash origin main 2>&1 | tail -2
           git push 2>&1 | tail -3

@@ -36,8 +36,8 @@ rsh(){
   local h=$1; shift; local cmd="$*"
   local line; line=$(_hn "$h"); set -- $line
   local port=$1 user=$2 pass=$3 vm=$4 i out rc
-  local tmo=${RSH_TIMEOUT:-180}
-  for i in $(seq 1 "${RSH_RETRIES:-5}"); do
+  local tmo=${RSH_TIMEOUT:-120}
+  for i in $(seq 1 "${RSH_RETRIES:-3}"); do
     out=$(timeout "$tmo" sshpass -p "$pass" ssh $SSHO -p "$port" "$user"@127.0.0.1 "$cmd" 2>&1); rc=$?
     if [ $rc -eq 0 ] && ! printf '%s' "$out" | grep -qE 'banner exchange|Connection timed out|Connection closed by remote|kex_exchange_identification|Connection reset by peer'; then
       printf '%s\n' "$out"; return 0
