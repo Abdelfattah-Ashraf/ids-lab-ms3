@@ -164,6 +164,16 @@ start(){
   echo "engines on $IF, logs in $D"
   pgrep -af 'snort|suricata|zeek' | head -6
   ls -l "$D" | head -12
+  echo "--- memory"
+  free -m | head -2
+  for e in snort suricata zeek; do
+    if ! pgrep -f "$e" >/dev/null 2>&1; then
+      echo "--- $e is not running, its log says:"
+      cat "$D/$e-run.log" 2>/dev/null | head -15
+      echo "--- kernel messages"
+      dmesg 2>/dev/null | tail -6
+    fi
+  done
 }
 
 stop(){

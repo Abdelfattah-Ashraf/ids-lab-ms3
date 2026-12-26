@@ -99,7 +99,7 @@ jobs:
             echo "### sensor"
             qemu-img convert -O vdi /tmp/noble.img /tmp/ubuntu.vdi; echo "convert=$?"
             VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
-            VBoxManage modifyvm 'Ubuntu-Sensor' --memory 2048 --cpus 1 --vram 16 --nic1 nat --nic2 intnet --intnet2 ms3lab --nictype2 82540EM --nicpromisc2 allow-all --graphicscontroller vmsvga
+            VBoxManage modifyvm 'Ubuntu-Sensor' --memory 4096 --cpus 2 --vram 16 --nic1 nat --nic2 intnet --intnet2 ms3lab --nictype2 82540EM --nicpromisc2 allow-all --graphicscontroller vmsvga
             VBoxManage storagectl 'Ubuntu-Sensor' --name SATA --add sata --controller IntelAhci --portcount 2
             VBoxManage storageattach 'Ubuntu-Sensor' --storagectl SATA --port 0 --device 0 --type hdd --medium /tmp/ubuntu.vdi
             VBoxManage modifyvm 'Ubuntu-Sensor' --natpf1 'ssh,tcp,,2230,,22'
@@ -239,7 +239,7 @@ jobs:
             rsh tgt "echo vagrant | sudo -S bash -c 'nohup tcpdump -i eth1 -w /tmp/tgt-side.pcap -U -s 0 -n > /tmp/tgt-tcpdump.log 2>&1 & echo started'"
             sleep 3
             echo "### attacker addressing right before the probes"
-            rsh kali 'cat /tmp/lab_if; ip -4 addr show dev $(cat /tmp/lab_if); ip route get 192.168.56.20; ip route show 192.168.56.0/24'
+            rsh kali 'cat /tmp/lab_if; ip -4 addr show dev $(cut -d= -f2 /tmp/lab_if); ip route get 192.168.56.20; ip route show 192.168.56.0/24'
             echo "### tcp reachability from the attacker $(date -u +%T)"
             rsh kali 'for p in 21 22 445 6697 8080; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             sleep 2
@@ -352,7 +352,7 @@ jobs:
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
             rput sens scripts/sensor-ids.sh /tmp/sensor-ids.sh
             echo "### tcp check $(date -u +%T)"
-            rsh kali 'ip -4 addr show dev $(cat /tmp/lab_if); for p in 21 22 445 6697; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
+            rsh kali 'ip -4 addr show dev $(cut -d= -f2 /tmp/lab_if); for p in 21 22 445 6697; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             echo "### engines live"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -8
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/netval.pcap" 2>&1 | tail -3

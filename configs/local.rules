@@ -24,6 +24,10 @@ alert tcp any any -> $HOME_NET 80 (msg:"MS3LAB PHP-CGI query string starting wit
 alert tcp any any -> $HOME_NET 9000 (msg:"MS3LAB Ruby Marshal stream towards DRb"; content:"|04 08|"; depth:6; sid:2000018; rev:1;)
 alert tcp any any -> $HOME_NET 9000 (msg:"MS3LAB DRb endpoint string in payload"; content:"druby://"; nocase; sid:2000019; rev:1;)
 
+alert tcp any any -> $HOME_NET 6697 (msg:"MS3LAB UnrealIRCd service connection on 6697"; flags:S; sid:2000026; rev:1;)
+alert tcp any any -> $HOME_NET 6667 (msg:"MS3LAB UnrealIRCd service connection on 6667"; flags:S; sid:2000028; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"MS3LAB UnrealIRCd 3.2.8.1 backdoor command (AB;)"; content:"AB;"; depth:8; sid:2000027; rev:1;)
+
 alert tcp any any -> any 4444 (msg:"MS3LAB connection to reverse shell port 4444"; flags:S; sid:2000020; rev:1;)
 alert tcp any any -> any 4445 (msg:"MS3LAB connection to the C2 port 4445"; flags:S; sid:2000021; rev:1;)
 alert tcp any any -> any 4446 (msg:"MS3LAB meterpreter C2 channel on 4446"; flags:S; sid:2000022; rev:1;)
