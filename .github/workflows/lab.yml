@@ -231,8 +231,20 @@ jobs:
             echo "### target firewall"
             rput tgt scripts/tgt-fw.sh /tmp/tgt-fw.sh
             rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-fw.sh" 2>&1 | tail -40
+            echo "### adapter settings"
+            for vm in MS3-Target "$(VBoxManage list vms | grep -oE 'kali-linux-[^\"]+' | head -1)" 'Ubuntu-Sensor'; do
+              echo "-- $vm"; VBoxManage showvminfo "$vm" --machinereadable | grep -E '^nic[12]=|^nicpromisc|^macaddress[12]=|^intnet2='
+            done
+            echo "### capture on the target while the attacker probes"
+            rsh tgt "echo vagrant | sudo -S bash -c 'nohup tcpdump -i eth1 -w /tmp/tgt-side.pcap -U -s 0 -n > /tmp/tgt-tcpdump.log 2>&1 & echo started'"
+            sleep 3
             echo "### tcp reachability from the attacker"
-            rsh kali 'for p in 21 22 445 6699 6697 8080; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
+            rsh kali 'for p in 21 22 445 6697 8080; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
+            sleep 2
+            rsh tgt "echo vagrant | sudo -S pkill -INT tcpdump; sleep 2; echo '--- frames seen on the target eth1:'; tcpdump -r /tmp/tgt-side.pcap -n 2>/dev/null | head -20; tcpdump -r /tmp/tgt-side.pcap -n 2>/dev/null | wc -l"
+            echo "### counters and arp"
+            rsh tgt 'ip -s link show eth1 | head -6; arp -n | head -5'
+            rsh kali 'ip -s link show eth1 | head -6; arp -n | head -5'
             echo "### promiscuous visibility check"
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/promisc.pcap" 2>&1 | tail -2
@@ -242,6 +254,10 @@ jobs:
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh stop /tmp/promisc.pcap" 2>&1 | tail -2
             rsh sens "capinfos /tmp/promisc.pcap 2>/dev/null | grep -E 'Number of packets|Capture duration'"
             echo "PROMISC_CHECK done"
+            echo "### gate"
+            OPEN=$(rsh kali 'n=0; for p in 21 22 445 6697; do timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && n=$((n+1)); done; echo $n' | tr -dc '0-9')
+            echo "open ports counted: ${OPEN:-0}"
+            if [ "${OPEN:-0}" -lt 1 ]; then echo "### TCP TO THE TARGET IS BLOCKED - stopping for diagnosis"; exit 1; fi
           } 2>&1 | tee out/06-network.txt
           bash scripts/shot.sh 1.2 out/06-network.txt 200x55 || true
 
