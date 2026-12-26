@@ -14,7 +14,10 @@ def lead(t): B.append(['lead', t])
 def ul(xs): B.append(['bullets', xs])
 def ol(xs): B.append(['numbers', xs])
 def code(t): B.append(['code', t.rstrip('\n')])
-def fig(path, num, cap, w=6.2): B.append(['figure', path, [num, cap], w])
+def fig(path, num, cap, w=6.2):
+    if not os.path.exists(os.path.join(HERE, path)):
+        return
+    B.append(['figure', path, [num, cap], w])
 def table(head, rows, num, cap): B.append(['table', head, rows, [num, cap]])
 def pb(): B.append(['pagebreak'])
 
