@@ -1,0 +1,6 @@
+### before
+[rsh tgt try 1 rc=255: Connection timed out during banner exchange]
+[rsh tgt try 2 rc=255: Connection timed out during banner exchange]
+[rsh tgt try 3 rc=255: Connection timed out during banner exchange]
+[rsh tgt try 4 rc=255: Connection timed out during banner exchange]
+[rsh tgt try 5 rc=255: Connection timed out during banner exchange]

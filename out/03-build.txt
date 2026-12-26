@@ -1,0 +1,27 @@
+ovf=/tmp/ms3/box.ovf
+    (change target path with "--vsys 0 --unit 10 --disk path";
+    change controller with "--vsys 0 --unit 10 --controller <index>";
+    change controller port with "--vsys 0 --unit 10 --port <n>";
+    disable with "--vsys 0 --unit 10 --ignore")
+Successfully imported the appliance.
+Warning: --audio is deprecated and will be removed soon. Use --audio-driver instead!
+storagecontrollername0="IDE Controller"
+storagecontrollertype0="PIIX4"
+storagecontrollerinstance0="0"
+storagecontrollermaxportcount0="2"
+storagecontrollerportcount0="2"
+storagecontrollerbootable0="on"
+nic1="nat"
+nic2="intnet"
+### kali
+kaliname=kali-linux-2026.4-virtualbox-amd64
+### sensor
+convert=0
+Virtual machine 'Ubuntu-Sensor' is created and registered.
+UUID: 9fdd2b68-7fb6-4277-a5ed-88e70727dbd6
+Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
+"MS3-Target" {0e2d9a7f-934a-4861-ab7e-4b2dba5be185}
+"kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
+"Ubuntu-Sensor" {9fdd2b68-7fb6-4277-a5ed-88e70727dbd6}
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   65G   81G  45% /
