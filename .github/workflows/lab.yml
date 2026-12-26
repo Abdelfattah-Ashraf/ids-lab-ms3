@@ -295,7 +295,7 @@ jobs:
           grep -q 'SELFTEST snort=PASS suricata=PASS zeek=PASS' out/08b-gate.txt || { echo "### ENGINE SELF-TEST FAILED"; exit 1; }
 
       - name: 09 recon full port scan and service probe
-        if: github.event.inputs.mode == 'full'
+        if: github.event.inputs.mode != 'diag'
         run: |
           set +e
           . scripts/sshx.sh

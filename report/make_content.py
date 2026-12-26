@@ -294,7 +294,24 @@ code("""snort -c /etc/snort/snort-p3.conf -r part3.pcap -A fast -k none -q -l /t
 suricata -r part3.pcap -S /etc/suricata/rules/ms3lab.rules -c /etc/suricata/suricata-p3.yaml -l /tmp/p3suri -k none
 cd /tmp/p3zeek && zeek -C -r part3.pcap local""")
 fig("screenshots/shot-3.1.png", "5.1", "capinfos on part3.pcap before replaying it through the engines.", 6.2)
-p("<<P3_ENGINE_RESULTS>>")
+p("All three engines produced output on the first pass, and the output is worth reading closely because it "
+  "shows both what a small rule set can do and where it stops. Snort wrote ten alerts from the file: three HTTP "
+  "session alerts on the gateway's port 80, one SMB and one FTP session alert from the scan, one rate-based "
+  "SYN-scan alert, two alerts on the shell ports 4444 and 4446, and two FTP session alerts for the two "
+  "exfiltration sessions that run from the workstation to the attacker. Suricata wrote exactly the same ten "
+  "alerts with the same SIDs, which is expected: both engines read the same rule text.")
+p("Zeek wrote something different in kind. It produced 226 connection records and two notices. The first notice "
+  "is its own built-in signature firing on the Windows command-shell banner that the victim sends back to port "
+  "31337 at 21:51:57, which is the moment of exploitation, and it is the only detection in the whole file that "
+  "points at the actual command and control channel. The second is a malware hash registry match on the PDF "
+  "attachment in the phishing mail, at 43 per cent detection with a last-seen date of 2022, which is the kind of "
+  "context a signature set for a lab network would never contain. Zeek's ftp.log also names both files that left "
+  "the network, dirc.txt as text/plain and cat-breeds.jpg as image/jpeg, with a hash for each.")
+p("Two of the ten signature alerts need to be read honestly. The alerts on ports 4444 and 4446 fired because the "
+  "port scan happened to touch those ports, not because anything was listening there. They are false positives "
+  "produced by my own port-based rules, and the real channel on 31337 went unnoticed by both signature engines. "
+  "That is the single most useful thing this part of the exercise taught me, and it is the reason the rule set "
+  "in Part 4 is written around content and behaviour rather than around port numbers alone.")
 fig("screenshots/shot-3.2.png", "5.2", "Snort reading part3.pcap offline.", 6.2)
 fig("screenshots/shot-3.3.png", "5.3", "Suricata reading part3.pcap offline.", 6.2)
 fig("screenshots/shot-3.4.png", "5.4", "Zeek reading part3.pcap offline: connection and notice logs.", 6.2)
