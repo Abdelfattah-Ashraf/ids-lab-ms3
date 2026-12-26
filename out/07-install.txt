@@ -1,10 +1,9 @@
 sensorids=ok
 ### packages and configuration
-[rsh sens try 1 rc=124: ### sensor interface: enp0s8]
 ### sensor interface: enp0s8
-install snort rc=100
-install suricata rc=100
-install tshark rc=100
+install snort rc=0
+install suricata rc=0
+install tshark rc=0
 ### zeek
 zeek-core installed from xUbuntu_24.04
 -rwxr-xr-x 1 root root 49489528 Jan 28  2015 /opt/zeek/bin/zeek
@@ -18,3 +17,8 @@ This is Suricata version 7.0.3 RELEASE
   o"  )~   Version 2.9.20 GRE (Build 82) 
 This is Suricata version 7.0.3 RELEASE
 /opt/zeek/bin/zeek version 9.0.2
+### stop the distribution snort daemon so only the lab engines capture
+[rsh sens try 1 rc=255: ]
+[rsh sens try 2 rc=255: ]
+[rsh sens try 3 rc=255: ]
+

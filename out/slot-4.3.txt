@@ -1,2 +1,25 @@
-resource (/tmp/p4/scan.rc)> use auxiliary/scanner/ftp/anonymous
-[-] Failed to load module: auxiliary/scanner/ftp/anonymous
+[+] 192.168.56.20         - 192.168.56.20:22 - TCP OPEN
+[+] 192.168.56.20         - 192.168.56.20:80 - TCP OPEN
+[+] 192.168.56.20         - 192.168.56.20:8080 - TCP OPEN
+[+] 192.168.56.20         - 192.168.56.20:445 - TCP OPEN
+[+] 192.168.56.20         - 192.168.56.20:21 - TCP OPEN
+[*] 192.168.56.20:445     - SMB Detected (versions: 1, 2, 3) (preferred dialect: SMB 3.1.1) (compression capabilities: ) (encryption capabilities: AES-128-CCM) (signatures: optional) (guid: {6e756275-7574-0000-0000-000000000000}) (authentication domain: UBUNTU)
+[+] 192.168.56.20:445     -   Host is running Version 6.1.0 (unknown OS)
+[*] 192.168.56.20:445     -   SMB signing is not required
+[+] 192.168.56.20:80 Apache/2.4.7 (Ubuntu)
+[*] 192.168.56.20 - SSH server version: SSH-2.0-OpenSSH_6.6.1p1 Ubuntu-2ubuntu2.13
+  encryption.compression   zlib@openssh.com
+  encryption.encryption    aes128-gcm@openssh.com
+  encryption.encryption    aes256-gcm@openssh.com
+  encryption.encryption    chacha20-poly1305@openssh.com
+  encryption.hmac          hmac-md5-etm@openssh.com
+  encryption.hmac          hmac-sha1-etm@openssh.com
+  encryption.hmac          umac-64-etm@openssh.com
+  encryption.hmac          umac-128-etm@openssh.com
+  encryption.hmac          hmac-sha2-256-etm@openssh.com
+  encryption.hmac          hmac-sha2-512-etm@openssh.com
+  encryption.hmac          hmac-ripemd160-etm@openssh.com
+  encryption.hmac          hmac-sha1-96-etm@openssh.com
+  encryption.hmac          hmac-md5-96-etm@openssh.com
+  encryption.hmac          umac-64@openssh.com
+  encryption.hmac          umac-128@openssh.com

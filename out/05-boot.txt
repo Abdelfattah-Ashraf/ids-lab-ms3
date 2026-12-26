@@ -7,34 +7,10 @@ VM "Ubuntu-Sensor" has been successfully started.
 ### enable ssh inside kali
 Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
 kali ssh up
-"MS3-Target" {42886f49-a8dc-42cc-99cc-6d31de1a3eac}
+"MS3-Target" {4c003db9-df59-487f-8e20-b3820c41d0b4}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {964134bf-ad58-45b5-83bf-282193f424c3}
+"Ubuntu-Sensor" {9819e171-ea08-4bbf-b0d9-1d39fa40cc92}
 VMState="running"
 Forwarding(0)="ssh,tcp,,2220,,22"
-try 1 tgt= kali=ok sens=ok
-try 2 tgt= kali=ok sens=ok
-try 3 tgt= kali=ok sens=ok
-try 4 tgt= kali=ok sens=ok
-try 5 tgt= kali=ok sens=ok
-try 6 tgt= kali=ok sens=ok
-try 7 tgt= kali=ok sens=ok
-try 8 tgt= kali=ok sens=ok
-try 9 tgt= kali=ok sens=ok
-try 10 tgt= kali=ok sens=ok
-try 11 tgt= kali=ok sens=ok
-try 12 tgt= kali=ok sens=ok
-try 13 tgt= kali=ok sens=ok
-try 14 tgt= kali=ok sens=ok
-try 15 tgt= kali=ok sens=ok
-try 16 tgt= kali=ok sens=ok
-try 17 tgt= kali=ok sens=ok
-try 18 tgt= kali=ok sens=ok
-try 19 tgt= kali=ok sens=ok
-try 20 tgt= kali=ok sens=ok
-try 21 tgt= kali=ok sens=ok
-try 22 tgt= kali=ok sens=ok
-try 23 tgt= kali=ok sens=ok
-try 24 tgt= kali=ok sens=ok
-try 25 tgt= kali=ok sens=ok
--rw-r--r-- 1 runner runner 14765 Dec 26 14:27 artifacts/ms3-console.png
+try 1 tgt=ok kali=ok sens=ok
+-rw-r--r-- 1 runner runner 2043 Dec 26 16:35 artifacts/ms3-console.png

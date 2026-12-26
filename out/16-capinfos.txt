@@ -5,8 +5,8 @@ File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
 Number of packets:   150 k
 File size:           22 MB
-Data size:           20 MB
-Capture duration:    764.784847 seconds
-First packet time:   2026-12-26 13:08:41.330742
-Last packet time:    2026-12-26 13:21:26.115589
-Data byte rate:      26 kBps
+Data size:           19 MB
+Capture duration:    216.452125 seconds
+First packet time:   2026-12-26 16:57:06.932833
+Last packet time:    2026-12-26 17:00:43.384958
+Data byte rate:      92 kBps
