@@ -5,46 +5,12 @@ VM "kali-linux-2026.4-virtualbox-amd64" has been successfully started.
 Waiting for VM "Ubuntu-Sensor" to power on...
 VM "Ubuntu-Sensor" has been successfully started.
 ### enable ssh inside kali
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Context: "CreateSession(Bstr(pCtx->strUsername).raw(), Bstr(pCtx->strPassword).raw(), Bstr(pCtx->strDomain).raw(), Bstr(pszSessionName).raw(), pCtx->pGuestSession.asOutParam())" at line 747 of file VBoxManageGuestCtrl.cpp
-"MS3-Target" {fe194129-cb68-4e24-85aa-724edbdf16e6}
+Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+kali ssh up
+"MS3-Target" {3817c81a-e2e4-4ad3-b782-8a7e4bc7bc04}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {db0e9fb2-f0d6-4b81-bdda-7072113c9005}
+"Ubuntu-Sensor" {e5426e3f-8e60-48e2-bbc7-cdd135ff8cd5}
 VMState="running"
 Forwarding(0)="ssh,tcp,,2220,,22"
-try 1 tgt= kali= sens=
-try 2 tgt= kali= sens=
-try 3 tgt= kali= sens=
-try 4 tgt= kali= sens=
-try 5 tgt= kali= sens=
-try 6 tgt= kali= sens=
-try 7 tgt= kali= sens=
-try 8 tgt= kali= sens=
-try 9 tgt= kali= sens=
-try 10 tgt= kali= sens=
-try 11 tgt= kali= sens=
-try 12 tgt= kali= sens=
-try 13 tgt= kali= sens=
-try 14 tgt= kali= sens=
-try 15 tgt= kali= sens=
-try 16 tgt= kali= sens=
-try 17 tgt= kali= sens=
-try 18 tgt= kali= sens=
-try 19 tgt= kali= sens=
-try 20 tgt= kali= sens=
-try 21 tgt= kali= sens=
-try 22 tgt= kali= sens=
-try 23 tgt= kali= sens=
-try 24 tgt= kali= sens=
-try 25 tgt= kali= sens=
--rw-r--r-- 1 runner runner 14703 Dec 26 09:26 artifacts/ms3-console.png
+try 1 tgt=ok kali=ok sens=ok
+-rw-r--r-- 1 runner runner 2043 Dec 26 10:11 artifacts/ms3-console.png
