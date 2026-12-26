@@ -1,0 +1,11 @@
+# Nmap 7.991 scan initiated Sat Dec 26 01:05:13 2026 as: /usr/lib/nmap/nmap -sV -O -Pn -T4 --min-rate 500 -oN /home/kali/ms3/pcaps/part1-nmap-scan.txt 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up (0.0018s latency).
+All 1000 scanned ports on 192.168.56.20 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Aggressive OS guesses: 3Com 4500G switch (86%), H3C Comware 5.20 (86%), Huawei VRP 8.100 (86%), Microsoft Windows Server 2003 SP1 (86%), Oracle Virtualbox Slirp NAT bridge (86%), QEMU user mode network gateway (86%), AXIS 2100 Network Camera (85%), D-Link DP-300U, DP-G310, or Hamlet HPS01UU print server (85%), HP Tru64 UNIX 5.1A (85%), Sanyo PLC-XU88 digital video projector (85%)
+No exact OS matches for host (test conditions non-ideal).
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 26 01:05:22 2026 -- 1 IP address (1 host up) scanned in 8.89 seconds

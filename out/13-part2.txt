@@ -1,0 +1,152 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+### engines live
+total 60
+-rw-r--r-- 1 root root     0 Dec 26 06:11 alert
+-rw-r--r-- 1 root root  5337 Dec 26 06:11 eve.json
+-rw-r--r-- 1 root root     0 Dec 26 06:11 fast.log
+-rw-r--r-- 1 root root 35796 Dec 26 06:11 loaded_scripts.log
+-rw-r--r-- 1 root root   251 Dec 26 06:11 packet_filter.log
+-rw-r--r-- 1 root root     0 Dec 26 06:11 snort-run.log
+-rw------- 1 root root     0 Dec 26 06:07 snort.log.1798265267
+-rw------- 1 root root     0 Dec 26 06:09 snort.log.1798265392
+-rw------- 1 root root     0 Dec 26 06:11 snort.log.1798265518
+-rw-r--r-- 1 root root   709 Dec 26 06:11 stats.log
+-rw-r--r-- 1 root root  2598 Dec 26 06:11 suricata-run.log
+### capture started on the sensor
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+capture started on enp0s8 -> /tmp/part2-sensor.pcap
+11608 tcpdump -i enp0s8 -w /tmp/part2-sensor.pcap -U -s 0 -n
+### msfconsole
+[rsh kali try 1 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[sudo] password for kali: 
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+rc=0
+=== 2.proftpd start ===
+msf_rc=0 (proftpd)
+[-] 192.168.56.20:21 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:21) timed out.
+[*] Exploit completed, but no session was created.
+
+=== 2.unreal start ===
+msf_rc=0 (unreal)
+[-] 192.168.56.20:6697 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:6697) timed out.
+[*] Exploit completed, but no session was created.
+
+=== 2.continuum start ===
+msf_rc=0 (continuum)
+[*] Exploit completed, but no session was created.
+
+=== 2.drupal start ===
+msf_rc=0 (drupal)
+[*] Exploit completed, but no session was created.
+
+=== 2.ssh_login start ===
+msf_rc=0 (ssh_login)
+[*] Auxiliary module execution completed
+
+=== 2.phpmyadmin start ===
+msf_rc=0 (phpmyadmin)
+[*] Exploit completed, but no session was created.
+
+=== 2.drupageddon start ===
+msf_rc=0 (drupageddon)
+[*] Exploit completed, but no session was created.
+
+=== 2.phpcgi start ===
+msf_rc=0 (phpcgi)
+[*] Exploit completed, but no session was created.
+
+=== 2.samba start ===
+msf_rc=0 (samba)
+[-] 192.168.56.20:445 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:445) timed out.
+[*] Exploit completed, but no session was created.
+
+=== 2.drb start ===
+msf_rc=0 (drb)
+
+=== all sessions across the consoles ===
+=== END PART 2 ===
+### stop the capture
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+capture stopped
+-rw-r--r-- 1 tcpdump tcpdump 11680 Dec 26 06:25 /tmp/part2-sensor.pcap
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+File name:           /tmp/part2-sensor.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   64
+File size:           11 kB
+Data size:           10 kB
+Capture duration:    622.410305 seconds
+First packet time:   2026-12-26 06:15:24.445931
+Last packet time:    2026-12-26 06:25:46.856236
+Data byte rate:      17 bytes/s
+### stop engines
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+--- snort alerts: 0 lines
+--- suricata fast.log: 0 lines
+--- zeek logs
+/tmp/ids/capture_loss.log
+/tmp/ids/conn.log
+/tmp/ids/dhcp.log
+/tmp/ids/dns.log
+/tmp/ids/fast.log
+/tmp/ids/loaded_scripts.log
+/tmp/ids/notice.log
+/tmp/ids/packet_filter.log
+/tmp/ids/reporter.log
+/tmp/ids/snort-run.log
+--- zeek notice.log
+1798265578.855916	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798266366.836836	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+--- zeek http.log (first rows)
+### preserve outputs
+-rw-r--r-- 1 root root  2398 Dec 26 06:26 conn.log
+-rw-r--r-- 1 root root  3562 Dec 26 06:26 dhcp.log
+-rw-r--r-- 1 root root   799 Dec 26 06:26 dns.log
+-rw-r--r-- 1 root root     0 Dec 26 06:26 fast.log
+-rw-r--r-- 1 root root 35823 Dec 26 06:26 loaded_scripts.log
+-rw-r--r-- 1 root root   964 Dec 26 06:26 notice.log
+-rw-r--r-- 1 root root   278 Dec 26 06:26 packet_filter.log
+-rw-r--r-- 1 root root   397 Dec 26 06:26 reporter.log
+-rw-r--r-- 1 root root     0 Dec 26 06:26 snort-run.log
+-rw-r--r-- 1 root root  1017 Dec 26 06:26 stats.log
+-rw-r--r-- 1 root root  2763 Dec 26 06:26 suricata-run.log
+-rw-r--r-- 1 root root   170 Dec 26 06:26 zeek-run.log
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+bash: /tmp/zeek-txt.sh: No such file or directory
+chmod: cannot access '/tmp/ids2/logs-zeek.txt': No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/ids2/logs-zeek.txt: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/ids2/logs-zeek.txt: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/ids2/logs-zeek.txt: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/ids2/logs-zeek.txt: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/ids2/logs-zeek.txt: No such file or directory
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scp: /tmp/ids2/logs-zeek.txt: No such file or directory
+[rget sens /tmp/ids2/logs-zeek.txt failed]
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+-rw-rw-r-- 1 lab lab 7581 Dec 26 06:27 /tmp/ids2-zeek.tgz
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+artifacts/ids/Part2:
+total 8
+-rw-r--r-- 1 runner runner    0 Dec 26 06:26 alerts-snort.txt
+-rw-r--r-- 1 runner runner    0 Dec 26 06:26 alerts-suricata.txt
+-rw-r--r-- 1 runner runner 7581 Dec 26 06:27 zeek-logs.tgz
+
+artifacts/pcaps:
+total 172
+-rw-r--r-- 1 runner runner      0 Dec 26 06:07 part1-netcat-shell.txt
+-rw-r--r-- 1 runner runner    176 Dec 26 06:07 part1-netcat.pcap
+-rw-r--r-- 1 runner runner   1080 Dec 26 06:05 part1-nmap-scan.txt
+-rw-r--r-- 1 runner runner 155588 Dec 26 06:05 part1-nmap.pcap
+-rw-r--r-- 1 runner runner  11680 Dec 26 06:27 part2-attacks.pcap

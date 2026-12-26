@@ -1,0 +1,27 @@
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+local=ok
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+scan=ok
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+zeek=ok
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+RULES_IN_PLACE
+### configs and validation
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+### snort validate
+Snort successfully validated the configuration!
+### suricata validate
+Warning: detect: rule 2000025: SYN-only to port(s) 22:22 w/o direction specified, disabling for toclient direction
+Notice: suricata: Configuration provided was successfully loaded. Exiting.
+### zeek script check
+zeek_check_rc=0
+### excerpts
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+2:var HOME_NET 192.168.56.0/24
+6:    HOME_NET: "[192.168.56.0/24]"
+7:    EXTERNAL_NET: "!$HOME_NET"
+-rw-r--r-- 1 root root 3511 Dec 26 05:51 /etc/snort/rules/ms3lab-local.rules
+-rw-r--r-- 1 root root  840 Dec 26 05:51 /etc/snort/rules/ms3lab-scan.rules
+-rw-r--r-- 1 root root 3511 Dec 26 05:51 /etc/suricata/rules/ms3lab-local.rules
+-rw-r--r-- 1 root root  840 Dec 26 05:51 /etc/suricata/rules/ms3lab-scan.rules
+-rw-r--r-- 1 root root 4351 Dec 26 05:51 /etc/suricata/rules/ms3lab.rules

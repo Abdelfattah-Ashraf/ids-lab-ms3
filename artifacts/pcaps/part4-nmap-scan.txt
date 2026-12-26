@@ -1,0 +1,7 @@
+# Nmap 7.991 scan initiated Sat Dec 26 01:38:03 2026 as: /usr/lib/nmap/nmap -sS -Pn -T4 --min-rate 800 -p- -oN /tmp/p4-nmap.txt 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up.
+All 65535 scanned ports on 192.168.56.20 are in ignored states.
+Not shown: 65535 filtered tcp ports (no-response)
+
+# Nmap done at Sat Dec 26 01:40:48 2026 -- 1 IP address (1 host up) scanned in 165.27 seconds

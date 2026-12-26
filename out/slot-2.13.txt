@@ -1,0 +1,2 @@
+--- snort alerts: 0 lines
+--- suricata fast.log: 0 lines

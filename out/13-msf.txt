@@ -1,0 +1,46 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+rc=0
+=== 2.proftpd start ===
+msf_rc=0 (proftpd)
+[-] 192.168.56.20:21 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:21) timed out.
+[*] Exploit completed, but no session was created.
+
+=== 2.unreal start ===
+msf_rc=0 (unreal)
+[-] 192.168.56.20:6697 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:6697) timed out.
+[*] Exploit completed, but no session was created.
+
+=== 2.continuum start ===
+msf_rc=0 (continuum)
+[*] Exploit completed, but no session was created.
+
+=== 2.drupal start ===
+msf_rc=0 (drupal)
+[*] Exploit completed, but no session was created.
+
+=== 2.ssh_login start ===
+msf_rc=0 (ssh_login)
+[*] Auxiliary module execution completed
+
+=== 2.phpmyadmin start ===
+msf_rc=0 (phpmyadmin)
+[*] Exploit completed, but no session was created.
+
+=== 2.drupageddon start ===
+msf_rc=0 (drupageddon)
+[*] Exploit completed, but no session was created.
+
+=== 2.phpcgi start ===
+msf_rc=0 (phpcgi)
+[*] Exploit completed, but no session was created.
+
+=== 2.samba start ===
+msf_rc=0 (samba)
+[-] 192.168.56.20:445 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:445) timed out.
+[*] Exploit completed, but no session was created.
+
+=== 2.drb start ===
+msf_rc=0 (drb)
+
+=== all sessions across the consoles ===
+=== END PART 2 ===

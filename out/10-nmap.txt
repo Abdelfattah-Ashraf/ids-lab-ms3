@@ -1,0 +1,32 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[sudo] password for kali: capture interface: eth0
+=== nmap -sV -O 192.168.56.20 ===
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 01:05 -0500
+Nmap scan report for 192.168.56.20
+Host is up (0.0018s latency).
+All 1000 scanned ports on 192.168.56.20 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Aggressive OS guesses: 3Com 4500G switch (86%), H3C Comware 5.20 (86%), Huawei VRP 8.100 (86%), Microsoft Windows Server 2003 SP1 (86%), Oracle Virtualbox Slirp NAT bridge (86%), QEMU user mode network gateway (86%), AXIS 2100 Network Camera (85%), D-Link DP-300U, DP-G310, or Hamlet HPS01UU print server (85%), HP Tru64 UNIX 5.1A (85%), Sanyo PLC-XU88 digital video projector (85%)
+No exact OS matches for host (test conditions non-ideal).
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 8.89 seconds
+nmap_rc=0
+total 156
+-rw-r--r-- 1 tcpdump tcpdump 155588 Dec 26 01:05 part1-nmap.pcap
+-rw-r--r-- 1 root    root      1080 Dec 26 01:05 part1-nmap-scan.txt
+File name:           /home/kali/ms3/pcaps/part1-nmap.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   2,043
+File size:           155 kB
+Data size:           122 kB
+Capture duration:    15.985262 seconds
+Earliest packet time: 2026-12-26 01:05:09.909986
+Latest packet time:   2026-12-26 01:05:25.895248
+Data byte rate:      7,686 bytes/s
+Data bit rate:       61 kbps
+Average packet size: 60.14 bytes

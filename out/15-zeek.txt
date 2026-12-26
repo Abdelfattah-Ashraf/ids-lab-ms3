@@ -1,0 +1,36 @@
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+capture_loss.log
+conn.log
+files.log
+ftp.log
+http.log
+known_hosts.log
+known_services.log
+loaded_scripts.log
+notice.log
+packet_filter.log
+signatures.log
+smtp.log
+software.log
+stats.log
+--- conn.log
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-12-26-06-31-19
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents	ip_proto
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]	count
+--- notice.log
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	notice
+#open	2026-12-26-06-31-19
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	fuid	file_mime_type	file_desc	proto	note	msg	sub	src	dst	p	n	peer_descr	actions	email_dest	suppress_for	remote_location.country_code	remote_location.region	remote_location.city	remote_location.latitude	remote_location.longitude
+#types	time	string	addr	port	addr	port	string	string	string	enum	enum	string	string	addr	addr	port	count	string	set[enum]	set[string]	interval	string	string	string	double	double
+1413323517.740124	CzzOBn2BkrnrRSKA6l	192.168.6.40	1098	192.168.5.55	31337	-	-	-	tcp	Signatures::Sensitive_Signature	192.168.6.40: ATTACK-RESPONSES Microsoft cmd.exe banner (reverse-shell originator)	\x0d\x0a(C) Copyright 1985-2001 Microsoft Corp.\x0d\x0a\x0d\x0aC:\\DOCUME~1\\tdurden\\LOCALS~1\\Temp>	192.168.6.40	192.168.5.55	31337	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1413323705.936164	Ci2awR30mPvCY2WL7h	192.168.5.55	47943	192.168.6.1	25	F3sJkEx2lpo2Kkxaa	application/pdf	jones@hotmail.com -> tdurden@localhost (plus 5 others): How to train your cat...	tcp	TeamCymruMalwareHashRegistry::Match	Malware Hash Registry Detection rate: 43%  Last seen: 2022-11-26 07:40:33	https://www.virustotal.com/gui/search/d95d479c0655bf6580642886f9a1c888091bf865	192.168.5.55	192.168.6.1	25	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+#close	2026-12-26-06-31-19

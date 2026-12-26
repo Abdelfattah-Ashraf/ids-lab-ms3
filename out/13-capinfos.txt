@@ -1,0 +1,13 @@
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+File name:           /tmp/part2-sensor.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   64
+File size:           11 kB
+Data size:           10 kB
+Capture duration:    622.410305 seconds
+First packet time:   2026-12-26 06:15:24.445931
+Last packet time:    2026-12-26 06:25:46.856236
+Data byte rate:      17 bytes/s

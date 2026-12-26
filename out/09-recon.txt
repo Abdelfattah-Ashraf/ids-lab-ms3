@@ -1,0 +1,77 @@
+### target interfaces
+Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
+          inet addr:172.17.0.1  Bcast:172.17.255.255  Mask:255.255.0.0
+eth0      Link encap:Ethernet  HWaddr 08:00:27:5f:a4:0f  
+          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+eth1      Link encap:Ethernet  HWaddr 08:00:27:92:67:65  
+          inet addr:192.168.56.20  Bcast:192.168.56.255  Mask:255.255.255.0
+          inet addr:127.0.0.1  Mask:255.0.0.0
+### listening sockets on the target
+Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
+State      Recv-Q Send-Q        Local Address:Port          Peer Address:Port 
+LISTEN     0      32                        *:21                       *:*      users:(("proftpd",1280,0))
+LISTEN     0      128                       *:22                       *:*      users:(("sshd",1163,3))
+LISTEN     0      128                       *:47862                    *:*      users:(("rpc.statd",629,8))
+LISTEN     0      128                       *:631                      *:*      users:(("cupsd",1840,10))
+LISTEN     0      128               127.0.0.1:3000                     *:*      users:(("nodejs",1196,11))
+LISTEN     0      50                        *:445                      *:*      users:(("smbd",795,34))
+LISTEN     0      1                 127.0.0.1:32000                    *:*      users:(("java",1528,4))
+LISTEN     0      5                         *:8067                     *:*      users:(("ircd",1294,2))
+LISTEN     0      5                         *:6697                     *:*      users:(("ircd",1294,3))
+LISTEN     0      50                        *:3306                     *:*      users:(("mysqld",1167,10))
+LISTEN     0      5                         *:6667                     *:*      users:(("ircd",1294,1))
+LISTEN     0      50                        *:139                      *:*      users:(("smbd",795,35))
+LISTEN     0      128                       *:3500                     *:*      users:(("ruby2.3",1593,8))
+LISTEN     0      128                       *:111                      *:*      users:(("rpcbind",591,8))
+LISTEN     0      128                      :::22                      :::*      users:(("sshd",1163,4))
+LISTEN     0      128                      :::631                     :::*      users:(("cupsd",1840,11))
+LISTEN     0      128                      :::53820                   :::*      users:(("rpc.statd",629,10))
+LISTEN     0      50                       :::445                     :::*      users:(("smbd",795,32))
+LISTEN     0      50                       :::139                     :::*      users:(("smbd",795,33))
+LISTEN     0      128                      :::111                     :::*      users:(("rpcbind",591,11))
+LISTEN     0      50                       :::8080                    :::*      users:(("java",1528,406))
+LISTEN     0      128                      :::80                      :::*      users:(("apache2",1796,4),("apache2",1795,4),("apache2",1775,4),("apache2",1631,4),("apache2",1630,4),("apache2",1629,4),("apache2",1628,4),("apache2",1627,4),("apache2",1613,4))
+### full tcp scan with versions
+[rsh kali try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
+[rsh kali try 2 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
+[rsh kali try 3 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Timeout, server 127.0.0.1 not responding.
+### http probes
+[rsh kali try 1 rc=255: ssh: connect to host 127.0.0.1 port 2222: Connection timed out]
+[rsh kali try 2 rc=28: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
+[rsh kali try 3 rc=28: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+http://192.168.56.20/                          000
+http://192.168.56.20/drupal/                   000
+http://192.168.56.20:8080/                     000
+http://192.168.56.20:8080/manager/html         000
+http://192.168.56.20:8484/                     000
+http://192.168.56.20/phpinfo.php               000
+### titles
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+== http://192.168.56.20/
+== http://192.168.56.20:8080/
+== http://192.168.56.20:8484/
+### msf modules present
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+accellion_fta_mpipe2.rb
+aerospike_database_udf_cmd_exec.rb
+asterisk_ami_originate_auth_rce.rb
+asus_infosvr_auth_bypass_exec.rb
+checkpoint_smartconsole_cve_2026_16232_rce.rb
+cisco_ios_xe_rce.rb
+cisco_rv340_sslvpn.rb
+cve_2020_13160_anydesk.rb
+cve_2021_38647_omigod.rb
+fortimanager_rce_cve_2024_47575.rb
+---
+drupal_drupageddon.rb
+jenkins_metaprogramming.rb
+jenkins_script_console.rb
+jenkins_xstream_deserialize.rb
+php_cgi_arg_injection.rb
+tomcat_jsp_upload_bypass.rb
+tomcat_mgr_deploy.rb
+tomcat_mgr_upload.rb
+tomcat_partial_put_deserialization.rb
