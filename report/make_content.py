@@ -414,13 +414,13 @@ sudo bash part2-modules.sh
 # sensor
 sudo bash sensor-cap.sh stop /tmp/part2-sensor.pcap
 sudo bash sensor-ids.sh stop /tmp/ids""")
-p("I ran more than five modules on purpose. The brief asks for at least five exploits, and the honest way to "
-  "get five is to try the services that the target actually exposes and report which of them were exploitable, "
-  "rather than to pick five from a list and write them up as if they had worked. Table 4.1 lists every module "
-  "that was attempted, with the result. Five of them produced a session.")
+p("I ran more modules than the brief asks for, on purpose. The brief asks for five exploits, and the honest way "
+  "to get five is to try the services that the target actually exposes and report which of them were "
+  "exploitable, rather than to pick five from a list and write them up as if they had worked. Table 4.1 lists "
+  "every module that was attempted, with the result. " + FACTS.get('p2_intro_count', ''))
 table(["#", "Module", "Port", "Service", "Result"], FACTS.get('p2_rows', [["-", "-", "-", "-", "-"]]),
       "4.1", "Every module attempted in Part 2 and what it did.")
-h2("4.2  The five exploits")
+h2("4.2  The exploits that worked")
 p("The five modules that worked are described below in the order they ran. For each one the screenshot shows "
   "the console that ran it, with the module options and the moment the session opened.")
 for e in FACTS.get('p2_exploits', []):

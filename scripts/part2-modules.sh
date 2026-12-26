@@ -178,7 +178,7 @@ RC
 
 for m in proftpd unreal ssh_login samba_pipename continuum drupal drupageddon phpmyadmin phpcgi drb; do
   echo "=== 2.$m start ==="
-  timeout 330 msfconsole -q -n -r "$D/$m.rc" </dev/null > "$D/$m.log" 2>&1
+  timeout 200 msfconsole -q -n -r "$D/$m.rc" </dev/null > "$D/$m.log" 2>&1
   echo "msf_rc=$? ($m)"
   grep -E "session [0-9]+ opened|Exploit completed|Exploit failed|no session|Auxiliary module|Login Successful|Login Failed|Success: |\[-\]|\[\+\]" "$D/$m.log" | tail -8
   echo "--- $m full log tail"

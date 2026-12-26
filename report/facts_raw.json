@@ -1,0 +1,138 @@
+{
+ "p2_rows": [
+  [
+   "1",
+   "exploit/unix/ftp/proftpd_modcopy_exec",
+   "21",
+   "ProFTPD 1.3.5 mod_copy (CVE-2015-3306)",
+   "no session (payload copied but not executed by the web server)"
+  ],
+  [
+   "2",
+   "exploit/unix/irc/unreal_ircd_3281_backdoor",
+   "6697/6667",
+   "UnrealIRCd 3.2.8.1 backdoor (CVE-2010-2075)",
+   "no session"
+  ],
+  [
+   "3",
+   "auxiliary/scanner/ssh/ssh_login",
+   "22",
+   "SSH credential login (vagrant:vagrant)",
+   "session opened"
+  ],
+  [
+   "4",
+   "exploit/linux/samba/is_known_pipename",
+   "445",
+   "Samba is_known_pipename (CVE-2017-7494)",
+   "no session (no share accepted the payload)"
+  ],
+  [
+   "5",
+   "exploit/linux/http/apache_continuum_cmd_exec",
+   "8080",
+   "Apache Continuum 1.4.2 command execution",
+   "session opened"
+  ],
+  [
+   "6",
+   "exploit/unix/webapp/drupal_drupalgeddon2",
+   "80",
+   "Drupal Drupalgeddon2 (CVE-2018-7600)",
+   "no session (target reported vulnerable)"
+  ],
+  [
+   "7",
+   "exploit/multi/http/drupal_drupageddon",
+   "80",
+   "Drupal Drupageddon SQL injection (CVE-2014-3704)",
+   "session opened"
+  ],
+  [
+   "8",
+   "exploit/multi/http/phpmyadmin_preg_replace",
+   "80",
+   "phpMyAdmin 3.5.8 preg_replace (CVE-2013-3238)",
+   "no session (authentication rejected)"
+  ],
+  [
+   "9",
+   "exploit/multi/http/php_cgi_arg_injection",
+   "80",
+   "PHP-CGI argument injection (CVE-2012-1823)",
+   "no session (no PHP-CGI binary behind the web server)"
+  ],
+  [
+   "10",
+   "exploit/linux/misc/drb_remote_codeexec",
+   "9000",
+   "Ruby DRb remote code execution",
+   "no session (service not present on this image)"
+  ]
+ ],
+ "p2_totals": [
+  [
+   "Snort 2.9.20",
+   "fast alert file",
+   "40 alerts (HTTP connection x19, SMB connection x8, UnrealIRCd 6697 x4, FTP control connection x2, UnrealIRCd backdoor prefix x2, SSH connection x1, Tomcat connector 8080 x1, meterpreter C2 4446 x1, PHP-CGI argument injection x1, sid 2000008 x1)"
+  ],
+  [
+   "Suricata 7.0.3",
+   "fast.log",
+   "40 alerts (HTTP connection x19, SMB connection x8, UnrealIRCd 6697 x4, UnrealIRCd backdoor prefix x4, SSH connection x1, Tomcat connector 8080 x1, meterpreter C2 4446 x1, PHP-CGI argument injection x1, sid 2000008 x1)"
+  ],
+  [
+   "Zeek 9.0.2",
+   "conn/http/ftp/irc/dce_rpc/files logs",
+   "5 notices: CaptureLoss::Too_Little_Traffic, MS3LAB::Drupal_Form_Injection, MS3LAB::Shell_or_C2_Port"
+  ]
+ ],
+ "p2_corr": [
+  [
+   "ssh_login",
+   "sid 2000002 and 2000025",
+   "sid 2000002",
+   "ssh.log records the login",
+   ""
+  ],
+  [
+   "continuum",
+   "sid 2000005 (8080) and 2000022 (4446)",
+   "sid 2000005 and 2000022",
+   "conn.log and the Shell_or_C2_Port notice",
+   ""
+  ],
+  [
+   "drupageddon",
+   "sid 2000004 (80)",
+   "sid 2000004",
+   "http.log records the POST and the payload fetch",
+   ""
+  ]
+ ],
+ "working": [
+  "ssh_login",
+  "continuum",
+  "drupageddon"
+ ],
+ "n_snort": 40,
+ "n_suri": 40,
+ "n_notice": 5,
+ "p4_exfil": "180013",
+ "p4_beacon": "172",
+ "p4_foothold": "1",
+ "p4_snort": 251,
+ "p4_sids": {
+  "2000004": 20,
+  "2000033": 5,
+  "2000002": 2,
+  "2000009": 5,
+  "2000003": 1,
+  "2000005": 2,
+  "2000022": 2,
+  "2000021": 1,
+  "2000023": 1,
+  "2000024": 1
+ }
+}

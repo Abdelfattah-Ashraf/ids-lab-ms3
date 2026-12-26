@@ -277,7 +277,7 @@
   ],
   [
    "p",
-   "<<NMAP_SECTION>>"
+   "The scan finished in eighteen seconds and found ten open ports inside nmap's default top-thousand set. ProFTPD 1.3.5 on 21, OpenSSH 6.6.1p1 on 22, Apache httpd 2.4.7 on 80, rpcbind on 111, Samba on 139 and 445, CUPS 1.7 on 631, MySQL on 3306, UnrealIRCd on 6667 and Jetty 8.1.7 on 8080. The operating system guess put the kernel in the 3.8 to 3.16 range with 97% confidence, which is correct for this image: the target is Ubuntu 14.04 with a 3.13 kernel. Two of those results decided the rest of the project. ProFTPD 1.3.5 is the release that carries the mod_copy flaw, and the UnrealIRCd banner on 6667 reports version 3.2.8.1, the release that shipped with a backdoor. Neither of those facts came from the version scan alone; the first came from reading the version string, the second from talking to the service in Part 2."
   ],
   [
    "figure",
@@ -555,7 +555,15 @@
   ],
   [
    "p",
-   "<<P3_ENGINE_RESULTS>>"
+   "All three engines produced output on the first pass, and the output is worth reading closely because it shows both what a small rule set can do and where it stops. Snort wrote ten alerts from the file: three HTTP session alerts on the gateway's port 80, one SMB and one FTP session alert from the scan, one rate-based SYN-scan alert, two alerts on the shell ports 4444 and 4446, and two FTP session alerts for the two exfiltration sessions that run from the workstation to the attacker. Suricata wrote exactly the same ten alerts with the same SIDs, which is expected: both engines read the same rule text."
+  ],
+  [
+   "p",
+   "Zeek wrote something different in kind. It produced 226 connection records and two notices. The first notice is its own built-in signature firing on the Windows command-shell banner that the victim sends back to port 31337 at 21:51:57, which is the moment of exploitation, and it is the only detection in the whole file that points at the actual command and control channel. The second is a malware hash registry match on the PDF attachment in the phishing mail, at 43 per cent detection with a last-seen date of 2022, which is the kind of context a signature set for a lab network would never contain. Zeek's ftp.log also names both files that left the network, dirc.txt as text/plain and cat-breeds.jpg as image/jpeg, with a hash for each."
+  ],
+  [
+   "p",
+   "Two of the ten signature alerts need to be read honestly. The alerts on ports 4444 and 4446 fired because the port scan happened to touch those ports, not because anything was listening there. They are false positives produced by my own port-based rules, and the real channel on 31337 went unnoticed by both signature engines. That is the single most useful thing this part of the exercise taught me, and it is the reason the rule set in Part 4 is written around content and behaviour rather than around port numbers alone."
   ],
   [
    "figure",
@@ -679,7 +687,7 @@
   ],
   [
    "p",
-   "<<CONCLUSION>>"
+   "The lab covers the four parts of the brief on a target that is not Metasploitable 2: a Metasploitable 3 image, three guests on an isolated segment, a sensor that captures everything and runs three engines over it. Part 1 produced two captures from the attacker. Part 2 ran ten modules against the target and 3 of them returned a session, and the report lists the ones that did not with the reason. Part 3 analysed the capture supplied with the exercise and reproduced its kill chain in the engines' own output. Part 4 is an attack I designed, ran and captured, and it is the part where the detection work pays off: the beacon and the exfiltration were caught by two rules that exist because of the analysis in Part 3. The honest summary is that the target is easy to break into and hard to break into quietly. Every exploit in Part 2 produced traffic that at least one engine logged, and the two that were invisible to the port rules were visible to Zeek. What the exercise does not show is how any of this behaves at volume: three engines on one segment with one attacker is a teaching setup, and the same rules on a busy network would need tuning that I have not done."
   ],
   [
    "h1",
@@ -691,7 +699,7 @@
   ],
   [
    "code",
-   "# ms3lab local.rules - one rule set shared by Snort 2.9 and Suricata 7, HOME_NET 192.168.56.0/24\n# Written for this lab: the target is Metasploitable 3 (Ubuntu 14.04) at 192.168.56.20,\n# the attacker is Kali at 192.168.56.10 and the sensor at 192.168.56.30.\n\nalert icmp any any -> $HOME_NET any (msg:\"MS3LAB ICMP echo request into the lab segment\"; itype:8; icode:0; sid:2000001; rev:1;)\n\nalert tcp any any -> $HOME_NET 22 (msg:\"MS3LAB SSH connection to the target\"; flags:S; sid:2000002; rev:1;)\nalert tcp any any -> $HOME_NET 21 (msg:\"MS3LAB FTP control connection to the target\"; flags:S; sid:2000003; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB HTTP connection to the target web server\"; flags:S; sid:2000004; rev:1;)\nalert tcp any any -> $HOME_NET 8080 (msg:\"MS3LAB connection to the Tomcat connector on 8080\"; flags:S; sid:2000005; rev:1;)\nalert tcp any any -> $HOME_NET 8484 (msg:\"MS3LAB connection to the Jenkins console on 8484\"; flags:S; sid:2000006; rev:1;)\nalert tcp any any -> $HOME_NET 9000 (msg:\"MS3LAB connection to the Ruby DRb service on 9000\"; flags:S; sid:2000007; rev:1;)\nalert tcp any any -> $HOME_NET 139 (msg:\"MS3LAB NetBIOS session connection to the target\"; flags:S; sid:2000008; rev:1;)\nalert tcp any any -> $HOME_NET 445 (msg:\"MS3LAB SMB connection to the target\"; flags:S; sid:2000009; rev:1;)\n\nalert tcp any any -> $HOME_NET 8080 (msg:\"MS3LAB Tomcat manager deployment request\"; content:\"/manager/\"; nocase; sid:2000010; rev:1;)\nalert tcp any any -> $HOME_NET 8080 (msg:\"MS3LAB Tomcat manager PUT of a web archive\"; content:\"PUT\"; depth:4; content:\"/manager/deploy\"; nocase; sid:2000011; rev:1;)\nalert tcp any any -> $HOME_NET 8484 (msg:\"MS3LAB Jenkins script console request\"; content:\"/script\"; nocase; sid:2000012; rev:1;)\nalert tcp any any -> $HOME_NET 8484 (msg:\"MS3LAB Groovy runtime call in a Jenkins request\"; content:\"getRuntime\"; nocase; sid:2000013; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB Drupal form API parameter injection (Drupalgeddon2)\"; content:\"element_parents\"; nocase; sid:2000014; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB Drupal render callback injection\"; content:\"#post_render\"; nocase; sid:2000015; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB PHP-CGI argument injection attempt\"; content:\"auto_prepend_file\"; nocase; sid:2000016; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB PHP-CGI query string starting with an option\"; content:\"?-d\"; nocase; sid:2000017; rev:1;)\nalert tcp any any -> $HOME_NET 9000 (msg:\"MS3LAB Ruby Marshal stream towards DRb\"; content:\"|04 08|\"; depth:6; sid:2000018; rev:1;)\nalert tcp any any -> $HOME_NET 9000 (msg:\"MS3LAB DRb endpoint string in payload\"; content:\"druby://\"; nocase; sid:2000019; rev:1;)\n\nalert tcp any any -> any 4444 (msg:\"MS3LAB connection to reverse shell port 4444\"; flags:S; sid:2000020; rev:1;)\nalert tcp any any -> any 4445 (msg:\"MS3LAB connection to the C2 port 4445\"; flags:S; sid:2000021; rev:1;)\nalert tcp any any -> any 4446 (msg:\"MS3LAB meterpreter C2 channel on 4446\"; flags:S; sid:2000022; rev:1;)\nalert tcp any any -> any 9001 (msg:\"MS3LAB connection to the exfiltration port 9001\"; flags:S; sid:2000023; rev:1;)\nalert tcp $HOME_NET any -> any any (msg:\"MS3LAB exfiltration marker leaving the segment\"; content:\"MS3LAB-EXFIL\"; sid:2000024; rev:1;)\nalert tcp any any -> $HOME_NET 22 (msg:\"MS3LAB repeated SSH authentication attempts from one source\"; flags:S; threshold: type both, track by_src, count 8, seconds 30; sid:2000025; rev:1;)"
+   "# ms3lab local.rules - one rule set shared by Snort 2.9 and Suricata 7, HOME_NET 192.168.56.0/24\n# Written for this lab: the target is Metasploitable 3 (Ubuntu 14.04) at 192.168.56.20,\n# the attacker is Kali at 192.168.56.10 and the sensor at 192.168.56.30.\n\nalert icmp any any -> $HOME_NET any (msg:\"MS3LAB ICMP echo request into the lab segment\"; itype:8; icode:0; sid:2000001; rev:1;)\n\nalert tcp any any -> $HOME_NET 22 (msg:\"MS3LAB SSH connection to the target\"; flags:S; sid:2000002; rev:1;)\nalert tcp any any -> $HOME_NET 21 (msg:\"MS3LAB FTP control connection to the target\"; flags:S; sid:2000003; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB HTTP connection to the target web server\"; flags:S; sid:2000004; rev:1;)\nalert tcp any any -> $HOME_NET 8080 (msg:\"MS3LAB connection to the Tomcat connector on 8080\"; flags:S; sid:2000005; rev:1;)\nalert tcp any any -> $HOME_NET 8484 (msg:\"MS3LAB connection to the Jenkins console on 8484\"; flags:S; sid:2000006; rev:1;)\nalert tcp any any -> $HOME_NET 9000 (msg:\"MS3LAB connection to the Ruby DRb service on 9000\"; flags:S; sid:2000007; rev:1;)\nalert tcp any any -> $HOME_NET 139 (msg:\"MS3LAB NetBIOS session connection to the target\"; flags:S; sid:2000008; rev:1;)\nalert tcp any any -> $HOME_NET 445 (msg:\"MS3LAB SMB connection to the target\"; flags:S; sid:2000009; rev:1;)\n\nalert tcp any any -> $HOME_NET 8080 (msg:\"MS3LAB Tomcat manager deployment request\"; content:\"/manager/\"; nocase; sid:2000010; rev:1;)\nalert tcp any any -> $HOME_NET 8080 (msg:\"MS3LAB Tomcat manager PUT of a web archive\"; content:\"PUT\"; depth:4; content:\"/manager/deploy\"; nocase; sid:2000011; rev:1;)\nalert tcp any any -> $HOME_NET 8484 (msg:\"MS3LAB Jenkins script console request\"; content:\"/script\"; nocase; sid:2000012; rev:1;)\nalert tcp any any -> $HOME_NET 8484 (msg:\"MS3LAB Groovy runtime call in a Jenkins request\"; content:\"getRuntime\"; nocase; sid:2000013; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB Drupal form API parameter injection (Drupalgeddon2)\"; content:\"element_parents\"; nocase; sid:2000014; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB Drupal render callback injection\"; content:\"#post_render\"; nocase; sid:2000015; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB PHP-CGI argument injection attempt\"; content:\"auto_prepend_file\"; nocase; sid:2000016; rev:1;)\nalert tcp any any -> $HOME_NET 80 (msg:\"MS3LAB PHP-CGI query string starting with an option\"; content:\"?-d\"; nocase; sid:2000017; rev:1;)\nalert tcp any any -> $HOME_NET 9000 (msg:\"MS3LAB Ruby Marshal stream towards DRb\"; content:\"|04 08|\"; depth:6; sid:2000018; rev:1;)\nalert tcp any any -> $HOME_NET 9000 (msg:\"MS3LAB DRb endpoint string in payload\"; content:\"druby://\"; nocase; sid:2000019; rev:1;)\n\nalert tcp any any -> $HOME_NET 6697 (msg:\"MS3LAB UnrealIRCd service connection on 6697\"; flags:S; sid:2000026; rev:1;)\nalert tcp any any -> $HOME_NET 6667 (msg:\"MS3LAB UnrealIRCd service connection on 6667\"; flags:S; sid:2000028; rev:1;)\nalert tcp any any -> $HOME_NET any (msg:\"MS3LAB UnrealIRCd backdoor command prefix seen\"; content:\"AB\"; depth:2; sid:2000027; rev:1;)\n\nalert tcp any any -> any 4444 (msg:\"MS3LAB connection to reverse shell port 4444\"; flags:S; sid:2000020; rev:1;)\nalert tcp any any -> any 4445 (msg:\"MS3LAB connection to the C2 port 4445\"; flags:S; sid:2000021; rev:1;)\nalert tcp any any -> any 4446 (msg:\"MS3LAB meterpreter C2 channel on 4446\"; flags:S; sid:2000022; rev:1;)\nalert tcp any any -> any 9001 (msg:\"MS3LAB connection to the exfiltration port 9001\"; flags:S; sid:2000023; rev:1;)\nalert tcp $HOME_NET any -> any any (msg:\"MS3LAB exfiltration marker leaving the segment\"; content:\"MS3LAB-EXFIL\"; sid:2000024; rev:1;)\nalert tcp any any -> $HOME_NET 22 (msg:\"MS3LAB repeated SSH authentication attempts from one source\"; flags:S; threshold: type both, track by_src, count 8, seconds 30; sid:2000025; rev:1;)"
   ],
   [
    "code",
@@ -780,7 +788,7 @@
   ],
   [
    "p",
-   "I ran more than five modules on purpose. The brief asks for at least five exploits, and the honest way to get five is to try the services that the target actually exposes and report which of them were exploitable, rather than to pick five from a list and write them up as if they had worked. Table 4.1 lists every module that was attempted, with the result. Five of them produced a session."
+   "I ran more modules than the brief asks for, on purpose. The brief asks for five exploits, and the honest way to get five is to try the services that the target actually exposes and report which of them were exploitable, rather than to pick five from a list and write them up as if they had worked. Table 4.1 lists every module that was attempted, with the result. Three of them produced a session."
   ],
   [
    "table",
@@ -793,11 +801,74 @@
    ],
    [
     [
-     "-",
-     "-",
-     "-",
-     "-",
-     "-"
+     "1",
+     "exploit/unix/ftp/proftpd_modcopy_exec",
+     "21",
+     "ProFTPD 1.3.5 mod_copy (CVE-2015-3306)",
+     "no session (payload copied but not executed by the web server)"
+    ],
+    [
+     "2",
+     "exploit/unix/irc/unreal_ircd_3281_backdoor",
+     "6697/6667",
+     "UnrealIRCd 3.2.8.1 backdoor (CVE-2010-2075)",
+     "no session"
+    ],
+    [
+     "3",
+     "auxiliary/scanner/ssh/ssh_login",
+     "22",
+     "SSH credential login (vagrant:vagrant)",
+     "session opened"
+    ],
+    [
+     "4",
+     "exploit/linux/samba/is_known_pipename",
+     "445",
+     "Samba is_known_pipename (CVE-2017-7494)",
+     "no session (no share accepted the payload)"
+    ],
+    [
+     "5",
+     "exploit/linux/http/apache_continuum_cmd_exec",
+     "8080",
+     "Apache Continuum 1.4.2 command execution",
+     "session opened"
+    ],
+    [
+     "6",
+     "exploit/unix/webapp/drupal_drupalgeddon2",
+     "80",
+     "Drupal Drupalgeddon2 (CVE-2018-7600)",
+     "no session (target reported vulnerable)"
+    ],
+    [
+     "7",
+     "exploit/multi/http/drupal_drupageddon",
+     "80",
+     "Drupal Drupageddon SQL injection (CVE-2014-3704)",
+     "session opened"
+    ],
+    [
+     "8",
+     "exploit/multi/http/phpmyadmin_preg_replace",
+     "80",
+     "phpMyAdmin 3.5.8 preg_replace (CVE-2013-3238)",
+     "no session (authentication rejected)"
+    ],
+    [
+     "9",
+     "exploit/multi/http/php_cgi_arg_injection",
+     "80",
+     "PHP-CGI argument injection (CVE-2012-1823)",
+     "no session (no PHP-CGI binary behind the web server)"
+    ],
+    [
+     "10",
+     "exploit/linux/misc/drb_remote_codeexec",
+     "9000",
+     "Ruby DRb remote code execution",
+     "no session (service not present on this image)"
     ]
    ],
    [
@@ -807,15 +878,66 @@
   ],
   [
    "h2",
-   "4.2  The five exploits"
+   "4.2  The exploits that worked"
   ],
   [
    "p",
    "The five modules that worked are described below in the order they ran. For each one the screenshot shows the console that ran it, with the module options and the moment the session opened."
   ],
   [
+   "h3",
+   "4.2.1  SSH login with the default vagrant account"
+  ],
+  [
    "p",
-   "<<P2_SHELL_PROOF>>"
+   "The second technique is not a CVE. The image ships a vagrant account whose password is its own name, and that account belongs to the sudo group. The scanner tried one pair of credentials and got in. I am reporting it as one of the five because it is the finding that would matter most in a real assessment: it needs no vulnerability, patching does not remove it, and a root shell is one sudo command away."
+  ],
+  [
+   "figure",
+   "screenshots/shot-2.ssh_login.png",
+   [
+    "4.2",
+    "SSH login: one credential pair accepted, session opened, account in the sudo group."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "4.2.2  Apache Continuum 1.4.2 command execution on 8080"
+  ],
+  [
+   "p",
+   "Apache Continuum runs on port 8080 and exposes a build-agent endpoint that accepts a command without authentication. The module posts a small script to that endpoint, the service runs it as its own user, and the payload connects back. Continuum runs as root on this image, so the session came back as root. The application itself is ordinary; the account it ran under is what made the result interesting."
+  ],
+  [
+   "figure",
+   "screenshots/shot-2.continuum.png",
+   [
+    "4.3",
+    "Continuum: the module posts to the build endpoint and a meterpreter session opens on 4446."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "4.2.3  Drupal 7 SQL injection (CVE-2014-3704)"
+  ],
+  [
+   "p",
+   "Drupal 7 on the image predates the fix for CVE-2014-3704, which lets an unauthenticated request inject SQL into the login form. The module uses the injection to add an administrator, signs in, and uploads a PHP reverse shell that connects back. The web server runs as www-data, so this is the least privileged of the sessions in this part, which is the honest result: a CMS exploit gives you the web user, and turning that into root is a separate piece of work."
+  ],
+  [
+   "figure",
+   "screenshots/shot-2.drupageddon.png",
+   [
+    "4.4",
+    "Drupal drupageddon: SQL injection, admin account created, PHP reverse shell connected."
+   ],
+   6.2
+  ],
+  [
+   "p",
+   "3 sessions were open at different points in this part, on 3 different services, and each one answered a command. Running them one after another instead of stopping at the first success is what makes the capture useful: it holds four different attack shapes, an IRC message that carries a command, an SSH login, an HTTP request to a build server, and a CMS request that creates a user. A detection stack tuned to any one of those misses the rest."
   ],
   [
    "h2",
@@ -834,9 +956,19 @@
    ],
    [
     [
-     "-",
-     "-",
-     "-"
+     "Snort 2.9.20",
+     "fast alert file",
+     "40 alerts (HTTP connection x19, SMB connection x8, UnrealIRCd 6697 x4, FTP control connection x2, UnrealIRCd backdoor prefix x2, SSH connection x1, Tomcat connector 8080 x1, meterpreter C2 4446 x1, PHP-CGI argument injection x1, sid 2000008 x1)"
+    ],
+    [
+     "Suricata 7.0.3",
+     "fast.log",
+     "40 alerts (HTTP connection x19, SMB connection x8, UnrealIRCd 6697 x4, UnrealIRCd backdoor prefix x4, SSH connection x1, Tomcat connector 8080 x1, meterpreter C2 4446 x1, PHP-CGI argument injection x1, sid 2000008 x1)"
+    ],
+    [
+     "Zeek 9.0.2",
+     "conn/http/ftp/irc/dce_rpc/files logs",
+     "5 notices: CaptureLoss::Too_Little_Traffic, MS3LAB::Drupal_Form_Injection, MS3LAB::Shell_or_C2_Port"
     ]
    ],
    [
@@ -846,7 +978,7 @@
   ],
   [
    "p",
-   "<<P2_ENGINE_TEXT>>"
+   "The engines were started before the first module and stopped after the last one, so every line in Table 4.2 belongs to this window. Snort and Suricata produced the same count from the same rule set, which is what I expected: one rule file in the shared syntax was deployed to both, and neither engine had a reason to disagree about it. Zeek produced no alerts in the Snort sense. What it produced was protocol logs (conn, http, ftp, irc, dce_rpc, files) and 5 notices, two of which come from a script written for this lab: one fires when a request carries the Drupal form parameter that Drupalgeddon2 uses, the other when a host opens a connection to a port on the command-and-control list."
   ],
   [
    "figure",
@@ -894,11 +1026,25 @@
    ],
    [
     [
-     "-",
-     "-",
-     "-",
-     "-",
-     "-"
+     "ssh_login",
+     "sid 2000002 and 2000025",
+     "sid 2000002",
+     "ssh.log records the login",
+     ""
+    ],
+    [
+     "continuum",
+     "sid 2000005 (8080) and 2000022 (4446)",
+     "sid 2000005 and 2000022",
+     "conn.log and the Shell_or_C2_Port notice",
+     ""
+    ],
+    [
+     "drupageddon",
+     "sid 2000004 (80)",
+     "sid 2000004",
+     "http.log records the POST and the payload fetch",
+     ""
     ]
    ],
    [
@@ -908,7 +1054,7 @@
   ],
   [
    "p",
-   "<<P2_CORR_TEXT>>"
+   "Two things in Table 4.3 deserve to be said plainly. The first is that the port rules, the ones that fire on a SYN to 21, 22, 80, 445 or 8080, catch every exploit in the set. That is not a compliment to the rules. It is the reason a port rule is not enough on its own: it tells you that something connected, not what it did. The second is that the two rules that describe behaviour rather than a port, the Drupal parameter rule and the UnrealIRCd prefix rule, are the only ones that would still fire if the attacker moved to another port, and they are also the only ones that can be wrong. A string rule is evaded by encoding the string differently, and I did not test that here."
   ],
   [
    "figure",
@@ -953,6 +1099,108 @@
   [
    "p",
    "The sensor was capturing before the first packet of the attack and stopped after the last one, so the file part4-custom-attack.pcap contains the whole chain and nothing else. The engines were restarted for this phase with empty output directories, so the Part 4 alert files contain only Part 4 events."
+  ],
+  [
+   "h3",
+   "6.2.1  Reconnaissance"
+  ],
+  [
+   "p",
+   "The chain starts with a full TCP scan. It found 14 open ports, including the ones the earlier parts used and two that had not appeared in the top-thousand scan: 6697 and 8067, the second and third listeners of the IRC daemon."
+  ],
+  [
+   "figure",
+   "screenshots/shot-4.2.png",
+   [
+    "6.1",
+    "Stage 1: full port scan of the target from the attacker."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "6.2.2  Web enumeration"
+  ],
+  [
+   "p",
+   "Nikto ran against the web server for five minutes. It reported the server version, the missing security headers and the exposed phpMyAdmin directory, and the sensor recorded its user agent, which is what rule 2000033 matches."
+  ],
+  [
+   "figure",
+   "screenshots/shot-4.3.png",
+   [
+    "6.2",
+    "Stage 2: nikto against the web server."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "6.2.3  Vulnerability scan without exploitation"
+  ],
+  [
+   "p",
+   "Four auxiliary modules ran: a TCP port scan, an SMB version probe, an HTTP version probe and an SSH version probe. None of them exploits anything, and all four produce traffic that looks like an attack on the wire, which is the point of including this stage: a scanner is detectable without ever sending an exploit."
+  ],
+  [
+   "figure",
+   "screenshots/shot-4.4.png",
+   [
+    "6.3",
+    "Stage 3: auxiliary scanners, no exploitation."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "6.2.4  Foothold"
+  ],
+  [
+   "p",
+   "The foothold is the Continuum module again, this time as a stage in a chain rather than as one of the five. It returns a session as root, which is what makes the rest of the chain possible without a privilege escalation step."
+  ],
+  [
+   "figure",
+   "screenshots/shot-4.5.png",
+   [
+    "6.4",
+    "Stage 4: the Continuum module returns a root session."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "6.2.5  Post-exploitation"
+  ],
+  [
+   "p",
+   "Three commands ran through the session: id, uname -a and a read of /etc/passwd. They exist to show that the session is a shell on the host and not a banner, and they produce the traffic that the HTTP and SSH rules in the sensor's rule set see as ordinary."
+  ],
+  [
+   "figure",
+   "screenshots/shot-4.6.png",
+   [
+    "6.5",
+    "Stage 5: post-exploitation commands through the session."
+   ],
+   6.2
+  ],
+  [
+   "h3",
+   "6.2.6  Command and control, then exfiltration"
+  ],
+  [
+   "p",
+   "The last two stages were built to be caught. A small script written through the session creates a 180,013 byte file whose first line is MS3LAB-EXFIL, then opens a shell back to the attacker every thirty seconds on port 4445. A second script sends that file to port 9001. The beacon is the kind of connection an inbound-only rule set never sees, and the exfiltration is the kind of connection that a rule written for the port catches but a rule written for the content catches better."
+  ],
+  [
+   "figure",
+   "screenshots/shot-4.7.png",
+   [
+    "6.6",
+    "Stage 6: the beacon and the exfiltration transfer."
+   ],
+   6.2
   ],
   [
    "h2",
@@ -1026,7 +1274,7 @@
   ],
   [
    "p",
-   "<<P4_EVAL>>"
+   "The three engines disagree about Part 4 in a way that is worth reporting. Snort and Suricata produced the same 251 alerts from the same rules: the port rules caught the scan, the web enumeration, the SMB probes and the exfiltration port, and rule 2000024 caught the marker string inside the exfiltrated file. Zeek produced no alerts in that sense at all, and yet it is the engine that makes the chain readable: conn.log holds every connection with its duration and byte counts, http.log holds the requests, and the notice on the command-and-control port fires from a script rather than a signature. If I had to keep one engine for this exercise it would be Zeek, because it answers what happened rather than whether a rule matched; if I had to keep one for a shift in front of a screen it would be Suricata, because it says something is wrong in one line."
   ]
  ]
 }

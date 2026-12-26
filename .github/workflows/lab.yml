@@ -449,7 +449,7 @@ jobs:
             echo "### capture started on the sensor"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/part2-sensor.pcap" 2>&1 | tail -4
             echo "### msfconsole"
-            RSH_TIMEOUT=2100 RSH_RETRIES=1 rsh kali "echo kali | sudo -S bash -c 'timeout -k 10 2000 bash /tmp/part2-modules.sh > /tmp/part2-run.log 2>&1; echo rc=\$? > /tmp/part2.status; pkill -f msfconsole; true'" > out/13-msf-start.txt 2>&1
+            RSH_TIMEOUT=3300 RSH_RETRIES=1 rsh kali "echo kali | sudo -S bash -c 'timeout -k 10 3200 bash /tmp/part2-modules.sh > /tmp/part2-run.log 2>&1; echo rc=\$? > /tmp/part2.status; pkill -f msfconsole; true'" > out/13-msf-start.txt 2>&1
             cat out/13-msf-start.txt
             rsh kali 'cat /tmp/part2.status; cat /tmp/part2-run.log' > out/13-msf.txt 2>&1
             tail -60 out/13-msf.txt
