@@ -1,39 +1,46 @@
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-[sudo] password for kali: capture interface: eth0
+[sudo] password for kali: capture interface: eth1
 === nmap -sV -O 192.168.56.20 ===
-Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 03:10 -0500
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 07:49 -0500
 Nmap scan report for 192.168.56.20
-Host is up (0.0010s latency).
-All 1000 scanned ports on 192.168.56.20 are in ignored states.
-Not shown: 1000 filtered tcp ports (no-response)
-Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
-Aggressive OS guesses: 3Com 4500G switch (86%), H3C Comware 5.20 (86%), Huawei VRP 8.100 (86%), Microsoft Windows Server 2003 SP1 (86%), Oracle Virtualbox Slirp NAT bridge (86%), QEMU user mode network gateway (86%), AXIS 2100 Network Camera (85%), D-Link DP-300U, DP-G310, or Hamlet HPS01UU print server (85%), HP Tru64 UNIX 5.1A (85%), Sanyo PLC-XU88 digital video projector (85%)
+Host is up (0.0011s latency).
+Not shown: 990 closed tcp ports (reset)
+PORT     STATE SERVICE     VERSION
+21/tcp   open  ftp         ProFTPD 1.3.5
+22/tcp   open  ssh         OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (Ubuntu Linux; protocol 2.0)
+80/tcp   open  http        Apache httpd 2.4.7
+111/tcp  open  rpcbind     2-4 (RPC #100000)
+139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+631/tcp  open  ipp         CUPS 1.7
+3306/tcp open  mysql       MySQL (unauthorized)
+6667/tcp open  irc         UnrealIRCd (Admin email admin@TestIRC.net)
+8080/tcp open  http        Jetty 8.1.7.v20120910
+MAC Address: 08:00:27:1A:2B:02 (Oracle VirtualBox virtual NIC)
+Aggressive OS guesses: Linux 3.2 - 4.14 (97%), Linux 3.8 - 3.16 (96%), Linux 3.10 - 4.11 (95%), Linux 3.13 - 4.4 (95%), Linux 3.13 (94%), OpenWrt Chaos Calmer 15.05 (Linux 3.18) or Designated Driver (Linux 4.1 or 4.4) (94%), Linux 4.10 (94%), Android 8 - 9 (Linux 3.18 - 4.4) (94%), Linux 3.2 - 3.16 (94%), Linux 3.13 - 3.16 (93%)
 No exact OS matches for host (test conditions non-ideal).
+Network Distance: 1 hop
+Service Info: Hosts: 127.0.1.1, UBUNTU; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 7.46 seconds
+Nmap done: 1 IP address (1 host up) scanned in 18.40 seconds
 nmap_rc=0
-total 156
--rw-r--r-- 1 tcpdump tcpdump 155512 Dec 26 03:10 part1-nmap.pcap
--rw-r--r-- 1 root    root      1080 Dec 26 03:10 part1-nmap-scan.txt
+total 224
+-rw-r--r-- 1 tcpdump tcpdump 224454 Dec 26 07:50 part1-nmap.pcap
+-rw-r--r-- 1 root    root      1634 Dec 26 07:50 part1-nmap-scan.txt
 File name:           /home/kali/ms3/pcaps/part1-nmap.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   2,042
-File size:           155 kB
-Data size:           122 kB
-Capture duration:    8.341994 seconds
-Earliest packet time: 2026-12-26 03:10:00.150377
-Latest packet time:   2026-12-26 03:10:08.492371
-Data byte rate:      14 kBps
-Data bit rate:       117 kbps
-Average packet size: 60.14 bytes
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-total 156
--rw-r--r-- 1 tcpdump tcpdump 155512 Dec 26 03:10 part1-nmap.pcap
--rw-r--r-- 1 root    root      1080 Dec 26 03:10 part1-nmap-scan.txt
+Number of packets:   2,474
+File size:           224 kB
+Data size:           184 kB
+Capture duration:    18.151059 seconds
+Earliest packet time: 2026-12-26 07:49:54.477457
+Latest packet time:   2026-12-26 07:50:12.628516
+Data byte rate:      10 kBps
+Data bit rate:       81 kbps
+Average packet size: 74.72 bytes
+total 224
+-rw-r--r-- 1 tcpdump tcpdump 224454 Dec 26 07:50 part1-nmap.pcap
+-rw-r--r-- 1 root    root      1634 Dec 26 07:50 part1-nmap-scan.txt

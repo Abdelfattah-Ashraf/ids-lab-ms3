@@ -1,0 +1,2 @@
+resource (/tmp/p4/scan.rc)> use auxiliary/scanner/ftp/anonymous
+[-] Failed to load module: auxiliary/scanner/ftp/anonymous

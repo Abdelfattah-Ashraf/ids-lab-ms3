@@ -4,19 +4,18 @@ zeek=ok
 RULES_IN_PLACE
 ### configs and validation
 ### snort validate
-ERROR: /etc/snort/rules/ms3lab-local.rules(29) Unmatch quote in rule option 'msg'.
-Fatal Error, Quitting..
+Snort successfully validated the configuration!
 ### suricata validate
-Info: detect: 1 rule files processed. 32 rules successfully loaded, 1 rules failed, 0
-Error: suricata: Loading signatures failed.
+Warning: detect: rule 2000028: SYN-only to port(s) 6667:6667 w/o direction specified, disabling for toclient direction
+Notice: suricata: Configuration provided was successfully loaded. Exiting.
 ### zeek script check
 zeek_check_rc=0
 ### excerpts
 2:var HOME_NET 192.168.56.0/24
 6:    HOME_NET: "[192.168.56.0/24]"
 7:    EXTERNAL_NET: "!$HOME_NET"
--rw-r--r-- 1 root root 3887 Dec 26 12:00 /etc/snort/rules/ms3lab-local.rules
--rw-r--r-- 1 root root  840 Dec 26 12:00 /etc/snort/rules/ms3lab-scan.rules
--rw-r--r-- 1 root root 3887 Dec 26 12:00 /etc/suricata/rules/ms3lab-local.rules
--rw-r--r-- 1 root root  840 Dec 26 12:00 /etc/suricata/rules/ms3lab-scan.rules
--rw-r--r-- 1 root root 4727 Dec 26 12:00 /etc/suricata/rules/ms3lab.rules
+-rw-r--r-- 1 root root 3884 Dec 26 12:48 /etc/snort/rules/ms3lab-local.rules
+-rw-r--r-- 1 root root  840 Dec 26 12:48 /etc/snort/rules/ms3lab-scan.rules
+-rw-r--r-- 1 root root 3884 Dec 26 12:48 /etc/suricata/rules/ms3lab-local.rules
+-rw-r--r-- 1 root root  840 Dec 26 12:48 /etc/suricata/rules/ms3lab-scan.rules
+-rw-r--r-- 1 root root 4724 Dec 26 12:48 /etc/suricata/rules/ms3lab.rules

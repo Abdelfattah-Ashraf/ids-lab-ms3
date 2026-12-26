@@ -1,23 +1,23 @@
 ### before
-docker0   Link encap:Ethernet  HWaddr 02:42:ce:9d:ad:2c  
+docker0   Link encap:Ethernet  HWaddr 02:42:35:1c:3c:84  
           inet addr:172.17.0.1  Bcast:172.17.255.255  Mask:255.255.0.0
-          inet6 addr: fe80::42:ceff:fe9d:ad2c/64 Scope:Link
+          inet6 addr: fe80::42:35ff:fe1c:3c84/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:61 errors:0 dropped:0 overruns:0 carrier:0
+          TX packets:50 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:8625 (8.6 KB)
+          RX bytes:0 (0.0 B)  TX bytes:7499 (7.4 KB)
 
 eth0      Link encap:Ethernet  HWaddr 08:00:27:1a:2b:01  
           inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
           inet6 addr: fe80::a00:27ff:fe1a:2b01/64 Scope:Link
-          inet6 addr: fd17:625c:f037:2:b46e:259d:2819:264d/64 Scope:Global
+          inet6 addr: fd17:625c:f037:2:6d62:8444:2e7a:fc50/64 Scope:Global
           inet6 addr: fd17:625c:f037:2:a00:27ff:fe1a:2b01/64 Scope:Global
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:5146 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:592 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:5127 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:506 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:7357042 (7.3 MB)  TX bytes:56972 (56.9 KB)
+          RX bytes:7351744 (7.3 MB)  TX bytes:51388 (51.3 KB)
 
 eth1      Link encap:Ethernet  HWaddr 08:00:27:1a:2b:02  
           BROADCAST MULTICAST  MTU:1500  Metric:1
@@ -30,23 +30,23 @@ lo        Link encap:Local Loopback
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:65536  Metric:1
-          RX packets:575 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:575 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:667 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:667 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:148128 (148.1 KB)  TX bytes:148128 (148.1 KB)
+          RX bytes:145185 (145.1 KB)  TX bytes:145185 (145.1 KB)
 
-veth9233489 Link encap:Ethernet  HWaddr 22:67:70:5e:aa:07  
-          inet6 addr: fe80::2067:70ff:fe5e:aa07/64 Scope:Link
+veth0b64530 Link encap:Ethernet  HWaddr fa:22:83:63:d5:ad  
+          inet6 addr: fe80::f822:83ff:fe63:d5ad/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:149:c587:5b8f:efa6/64 fe80::1e2:dd3d:bd3b:b70c/64 
-eth1             UP             fe80::ef6d:eaf8:850c:51e4/64 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:1358:fc35:4d89:3870/64 fe80::ad5b:d13c:b465:ccda/64 
+eth1             UP             fe80::298e:8ce0:f6c8:ba77/64 
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
 enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe1a:2b21/64 fe80::a00:27ff:fe1a:2b21/64 
 enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe1a:2b22/64 
 ### copy helper scripts
-### kali static 11:56:59
+### kali static 12:44:44
 [sudo] password for kali: default_iface=eth0 lab_iface=eth1
 --- NetworkManager state before
 eth1:connecting (getting IP configuration):Wired connection 2
@@ -86,56 +86,56 @@ enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe1a:2b22/64
 ### ping matrix
 --- kali to target and sensor
 PING 192.168.56.20 (192.168.56.20) 56(84) bytes of data.
-64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=0.906 ms
-64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.826 ms
+64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=2.25 ms
+64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.580 ms
 
 --- 192.168.56.20 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1838ms
-rtt min/avg/max/mdev = 0.826/0.866/0.906/0.040 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1073ms
+rtt min/avg/max/mdev = 0.580/1.415/2.250/0.835 ms
 PING 192.168.56.30 (192.168.56.30) 56(84) bytes of data.
-64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=3.00 ms
-64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=2.65 ms
+64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=2.25 ms
+64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=1.49 ms
 
 --- 192.168.56.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1417ms
-rtt min/avg/max/mdev = 2.653/2.824/2.996/0.171 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 1.490/1.870/2.251/0.380 ms
 --- sensor to kali and target
 PING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
 64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=1.11 ms
-64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=1.92 ms
+64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=1.90 ms
 
 --- 192.168.56.10 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1359ms
-rtt min/avg/max/mdev = 1.112/1.517/1.922/0.405 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1010ms
+rtt min/avg/max/mdev = 1.109/1.504/1.900/0.395 ms
 PING 192.168.56.20 (192.168.56.20) 56(84) bytes of data.
-64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=1.90 ms
-64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=1.70 ms
+64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=2.41 ms
+64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=1.65 ms
 
 --- 192.168.56.20 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1042ms
-rtt min/avg/max/mdev = 1.695/1.795/1.895/0.100 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1008ms
+rtt min/avg/max/mdev = 1.648/2.028/2.409/0.380 ms
 --- target to kali and sensor
 PING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
-64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.577 ms
-64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.680 ms
+64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.563 ms
+64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.633 ms
 
 --- 192.168.56.10 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.577/0.628/0.680/0.057 ms
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 0.563/0.598/0.633/0.035 ms
 PING 192.168.56.30 (192.168.56.30) 56(84) bytes of data.
-64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=0.497 ms
-64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=1.26 ms
+64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=1.32 ms
+64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=1.43 ms
 
 --- 192.168.56.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.497/0.882/1.268/0.386 ms
-### target firewall 11:57:26
+2 packets transmitted, 2 received, 0% packet loss, time 1000ms
+rtt min/avg/max/mdev = 1.329/1.381/1.434/0.064 ms
+### target firewall 12:45:11
 apache2:  * Starting web server apache2  *  
 mysql: start: Job failed to start 
 smbd: start: Job is already running: smbd 
 nmbd: start: Job is already running: nmbd 
 proftpd: Starting proftpd. 
-unrealircd: Starting UnrealIRCd  _   _                      _ ___________  _____     _  | | | |                    | |_   _| ___ \/  __ \   | | | | | |_ __  _ __ ___  __ _| | | | | |_/ /| /  \/ __| | | | | | '_ \| '__/ _ \/ _` | | | | |    / | |    / _` | | |_| | | | | | |  __/ (_| | |_| |_| |\ \ | \__/\ (_| |  \___/|_| |_|_|  \___|\__,_|_|\___/\_| \_| \____/\__,_|                            v3.2.8.1                      using TRE 0.7.5 (LGPL)  * Loading IRCd configuration .. [warning] unrealircd.conf:188: listen with SSL flag enabled on a non SSL compile * unrealircd.conf:28: illegal oper::class, unknown class 'clients' using default of class 'default' * Configuration loaded without any problems .. * Dynamic configuration initialized .. booting IRCd. --------------------------------------------------------------------- Possible error encountered (IRCd seemingly not started) ===================================================== Check above for possible errors, and this output of   ircd.log. If you cannot solve the problem, read Unreal.nfo on where to get support ===================================================== [Thu Oct 29 19:37:01 2020] - TIME SYNCH: timeserver=1604000221, our=1604000221, offset = 0 [old offset: 0]  [Sat Dec 26 11:54:36 2026] - TIME SYNCH: timeserver=1798286077, our=1798286077, offset = 0 [old offset: 0]  [Sat Dec 26 11:57:27 2026] - Error binding stream socket to IP 0.0.0.0 port 6667 - irc.TestIRC.net[]:Address already in use 
+unrealircd: Starting UnrealIRCd  _   _                      _ ___________  _____     _  | | | |                    | |_   _| ___ \/  __ \   | | | | | |_ __  _ __ ___  __ _| | | | | |_/ /| /  \/ __| | | | | | '_ \| '__/ _ \/ _` | | | | |    / | |    / _` | | |_| | | | | | |  __/ (_| | |_| |_| |\ \ | \__/\ (_| |  \___/|_| |_|_|  \___|\__,_|_|\___/\_| \_| \____/\__,_|                            v3.2.8.1                      using TRE 0.7.5 (LGPL)  * Loading IRCd configuration .. [warning] unrealircd.conf:188: listen with SSL flag enabled on a non SSL compile * unrealircd.conf:28: illegal oper::class, unknown class 'clients' using default of class 'default' * Configuration loaded without any problems .. * Dynamic configuration initialized .. booting IRCd. --------------------------------------------------------------------- Possible error encountered (IRCd seemingly not started) ===================================================== Check above for possible errors, and this output of   ircd.log. If you cannot solve the problem, read Unreal.nfo on where to get support ===================================================== [Thu Oct 29 19:37:01 2020] - TIME SYNCH: timeserver=1604000221, our=1604000221, offset = 0 [old offset: 0]  [Sat Dec 26 12:42:29 2026] - TIME SYNCH: timeserver=1798288951, our=1798288949, offset = 2 [old offset: 0]  [Sat Dec 26 12:45:12 2026] - Error binding stream socket to IP 0.0.0.0 port 6667 - irc.TestIRC.net[]:Address already in use 
 continuum: Starting Apache Continuum... Apache Continuum is already running. 
 chatbot: start: Job is already running: chatbot 
 sinatra: start: Job is already running: sinatra 
@@ -155,16 +155,16 @@ LISTEN     0      50                        *:3306                     *:*
 LISTEN     0      5                         *:6667                     *:*     
 LISTEN     0      50                        *:139                      *:*     
 LISTEN     0      128                       *:3500                     *:*     
-LISTEN     0      128                       *:37004                    *:*     
 LISTEN     0      128                       *:111                      *:*     
+LISTEN     0      128                       *:57425                    *:*     
 LISTEN     0      128                      :::22                      :::*     
 LISTEN     0      128                      :::631                     :::*     
 LISTEN     0      50                       :::445                     :::*     
-LISTEN     0      128                      :::45152                   :::*     
 LISTEN     0      50                       :::139                     :::*     
 LISTEN     0      128                      :::111                     :::*     
 LISTEN     0      50                       :::8080                    :::*     
 LISTEN     0      128                      :::80                      :::*     
+LISTEN     0      128                      :::40882                   :::*     
 --- http probe from the target itself
 http://127.0.0.1/                          200
 http://127.0.0.1/drupal/                   200
@@ -199,81 +199,81 @@ LAB_IF=eth1
 192.168.56.20 dev eth1 src 192.168.56.10 uid 1000 
     cache 
 192.168.56.0/24 dev eth1 scope link src 192.168.56.10 
-### tcp reachability from the attacker 11:57:41
+### tcp reachability from the attacker 12:45:26
 port 21 open
 port 22 open
 port 445 open
 port 6697 open
 port 8080 open
 --- frames seen on the target eth1:
-11:57:42.125883 IP 192.168.56.10.50850 > 192.168.56.20.21: Flags [S], seq 4164219944, win 64240, options [mss 1460,sackOK,TS val 3429140695 ecr 0,nop,wscale 9], length 0
-11:57:42.126013 IP 192.168.56.20.21 > 192.168.56.10.50850: Flags [S.], seq 2342101819, ack 4164219945, win 28960, options [mss 1460,sackOK,TS val 4294940663 ecr 3429140695,nop,wscale 7], length 0
-11:57:42.126551 IP 192.168.56.10.50850 > 192.168.56.20.21: Flags [.], ack 1, win 126, options [nop,nop,TS val 3429140696 ecr 4294940663], length 0
-11:57:42.127084 IP 192.168.56.10.50850 > 192.168.56.20.21: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 3429140696 ecr 4294940663], length 0
-11:57:42.128688 IP 192.168.56.20.21 > 192.168.56.10.50850: Flags [.], ack 2, win 227, options [nop,nop,TS val 4294940664 ecr 3429140696], length 0
-11:57:42.131209 IP 192.168.56.10.38620 > 192.168.56.20.22: Flags [S], seq 140499981, win 64240, options [mss 1460,sackOK,TS val 361957527 ecr 0,nop,wscale 9], length 0
-11:57:42.131258 IP 192.168.56.20.22 > 192.168.56.10.38620: Flags [S.], seq 3671608901, ack 140499982, win 28960, options [mss 1460,sackOK,TS val 4294940664 ecr 361957527,nop,wscale 7], length 0
-11:57:42.131515 IP 192.168.56.10.38620 > 192.168.56.20.22: Flags [.], ack 1, win 126, options [nop,nop,TS val 361957528 ecr 4294940664], length 0
-11:57:42.131866 IP 192.168.56.10.38620 > 192.168.56.20.22: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 361957528 ecr 4294940664], length 0
-11:57:42.132713 IP 192.168.56.20.22 > 192.168.56.10.38620: Flags [.], ack 2, win 227, options [nop,nop,TS val 4294940665 ecr 361957528], length 0
-11:57:42.136726 IP 192.168.56.10.56266 > 192.168.56.20.445: Flags [S], seq 116373848, win 64240, options [mss 1460,sackOK,TS val 574643903 ecr 0,nop,wscale 9], length 0
-11:57:42.136776 IP 192.168.56.20.445 > 192.168.56.10.56266: Flags [S.], seq 1555549408, ack 116373849, win 28960, options [mss 1460,sackOK,TS val 4294940666 ecr 574643903,nop,wscale 7], length 0
-11:57:42.137118 IP 192.168.56.10.56266 > 192.168.56.20.445: Flags [.], ack 1, win 126, options [nop,nop,TS val 574643903 ecr 4294940666], length 0
-11:57:42.137485 IP 192.168.56.10.56266 > 192.168.56.20.445: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 574643904 ecr 4294940666], length 0
-11:57:42.140882 IP 192.168.56.20.445 > 192.168.56.10.56266: Flags [.], ack 2, win 227, options [nop,nop,TS val 4294940667 ecr 574643904], length 0
-11:57:42.142111 IP 192.168.56.10.50572 > 192.168.56.20.6697: Flags [S], seq 939306778, win 64240, options [mss 1460,sackOK,TS val 3013929371 ecr 0,nop,wscale 9], length 0
-11:57:42.142165 IP 192.168.56.20.6697 > 192.168.56.10.50572: Flags [S.], seq 2660470302, ack 939306779, win 7240, options [mss 1460,sackOK,TS val 4294940667 ecr 3013929371,nop,wscale 0], length 0
-11:57:42.142548 IP 192.168.56.10.50572 > 192.168.56.20.6697: Flags [.], ack 1, win 126, options [nop,nop,TS val 3013929372 ecr 4294940667], length 0
-11:57:42.143081 IP 192.168.56.10.50572 > 192.168.56.20.6697: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 3013929372 ecr 4294940667], length 0
-11:57:42.145035 IP 192.168.56.20.6697 > 192.168.56.10.50572: Flags [.], ack 2, win 7239, options [nop,nop,TS val 4294940668 ecr 3013929372], length 0
-34
+12:45:27.142811 IP 192.168.56.10.34666 > 192.168.56.20.21: Flags [S], seq 2839115222, win 64240, options [mss 1460,sackOK,TS val 3256936973 ecr 0,nop,wscale 9], length 0
+12:45:27.142874 IP 192.168.56.20.21 > 192.168.56.10.34666: Flags [S.], seq 1368207176, ack 2839115223, win 28960, options [mss 1460,sackOK,TS val 4294939035 ecr 3256936973,nop,wscale 7], length 0
+12:45:27.143427 IP 192.168.56.10.34666 > 192.168.56.20.21: Flags [.], ack 1, win 126, options [nop,nop,TS val 3256936974 ecr 4294939035], length 0
+12:45:27.143505 IP 192.168.56.10.34666 > 192.168.56.20.21: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 3256936974 ecr 4294939035], length 0
+12:45:27.143574 IP 192.168.56.20.21 > 192.168.56.10.34666: Flags [.], ack 2, win 227, options [nop,nop,TS val 4294939036 ecr 3256936974], length 0
+12:45:27.149149 IP 192.168.56.10.43682 > 192.168.56.20.22: Flags [S], seq 1130141476, win 64240, options [mss 1460,sackOK,TS val 3291595545 ecr 0,nop,wscale 9], length 0
+12:45:27.149196 IP 192.168.56.20.22 > 192.168.56.10.43682: Flags [S.], seq 2895747245, ack 1130141477, win 28960, options [mss 1460,sackOK,TS val 4294939037 ecr 3291595545,nop,wscale 7], length 0
+12:45:27.149645 IP 192.168.56.10.43682 > 192.168.56.20.22: Flags [.], ack 1, win 126, options [nop,nop,TS val 3291595545 ecr 4294939037], length 0
+12:45:27.149847 IP 192.168.56.10.43682 > 192.168.56.20.22: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 3291595546 ecr 4294939037], length 0
+12:45:27.151485 IP 192.168.56.20.22 > 192.168.56.10.43682: Flags [.], ack 2, win 227, options [nop,nop,TS val 4294939038 ecr 3291595546], length 0
+12:45:27.155156 IP 192.168.56.10.34154 > 192.168.56.20.445: Flags [S], seq 794113120, win 64240, options [mss 1460,sackOK,TS val 3045608907 ecr 0,nop,wscale 9], length 0
+12:45:27.155173 IP 192.168.56.20.445 > 192.168.56.10.34154: Flags [S.], seq 993947834, ack 794113121, win 28960, options [mss 1460,sackOK,TS val 4294939038 ecr 3045608907,nop,wscale 7], length 0
+12:45:27.155613 IP 192.168.56.10.34154 > 192.168.56.20.445: Flags [.], ack 1, win 126, options [nop,nop,TS val 3045608907 ecr 4294939038], length 0
+12:45:27.155947 IP 192.168.56.10.34154 > 192.168.56.20.445: Flags [F.], seq 1, ack 1, win 126, options [nop,nop,TS val 3045608908 ecr 4294939038], length 0
+12:45:27.158920 IP 192.168.56.20.21 > 192.168.56.10.34666: Flags [P.], seq 1:74, ack 2, win 227, options [nop,nop,TS val 4294939039 ecr 3256936974], length 73
+12:45:27.159194 IP 192.168.56.20.21 > 192.168.56.10.34666: Flags [F.], seq 74, ack 2, win 227, options [nop,nop,TS val 4294939039 ecr 3256936974], length 0
+12:45:27.159504 IP 192.168.56.20.445 > 192.168.56.10.34154: Flags [.], ack 2, win 227, options [nop,nop,TS val 4294939040 ecr 3045608908], length 0
+12:45:27.161195 IP 192.168.56.10.40760 > 192.168.56.20.6697: Flags [S], seq 3898226445, win 64240, options [mss 1460,sackOK,TS val 511406106 ecr 0,nop,wscale 9], length 0
+12:45:27.161216 IP 192.168.56.20.6697 > 192.168.56.10.40760: Flags [S.], seq 2312543977, ack 3898226446, win 7240, options [mss 1460,sackOK,TS val 4294939040 ecr 511406106,nop,wscale 0], length 0
+12:45:27.161440 IP 192.168.56.10.34666 > 192.168.56.20.21: Flags [R], seq 2839115224, win 0, length 0
+36
 ### counters and arp
 3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
     link/ether 08:00:27:1a:2b:02 brd ff:ff:ff:ff:ff:ff
     RX: bytes  packets  errors  dropped overrun mcast   
-    7166       46       0       0       0       0      
+    6902       46       0       0       0       0      
     TX: bytes  packets  errors  dropped carrier collsns 
-    9962       74       0       0       0       0      
+    9776       72       0       0       0       0      
 Address                  HWtype  HWaddress           Flags Mask            Iface
-10.0.2.2                 ether   52:55:0a:00:02:02   C                     eth0
-10.0.2.3                 ether   52:55:0a:00:02:03   C                     eth0
 192.168.56.10            ether   08:00:27:1a:2b:12   C                     eth1
+10.0.2.3                 ether   52:55:0a:00:02:03   C                     eth0
 192.168.56.30            ether   08:00:27:1a:2b:22   C                     eth1
+10.0.2.2                 ether   52:55:0a:00:02:02   C                     eth0
 3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
     link/ether 08:00:27:1a:2b:12 brd ff:ff:ff:ff:ff:ff
     RX:  bytes packets errors dropped  missed   mcast           
-          2325      27      0       0       0       0 
+          2234      27      0       0       0       0 
     TX:  bytes packets errors dropped carrier collsns           
-          9488      76      0       0       0       0 
+          9164      75      0       0       0       0 
 Address                  HWtype  HWaddress           Flags Mask            Iface
-10.0.2.2                 ether   52:55:0a:00:02:02   C                     eth0
 10.0.2.3                 ether   52:55:0a:00:02:03   C                     eth0
-192.168.56.30            ether   08:00:27:1a:2b:22   C                     eth1
+10.0.2.2                 ether   52:55:0a:00:02:02   C                     eth0
 192.168.56.20            ether   08:00:27:1a:2b:02   C                     eth1
+192.168.56.30            ether   08:00:27:1a:2b:22   C                     eth1
 ### promiscuous visibility check
 capture started on enp0s8 -> /tmp/promisc.pcap
-1861 tcpdump -i enp0s8 -w /tmp/promisc.pcap -U -s 0 -n
+1848 tcpdump -i enp0s8 -w /tmp/promisc.pcap -U -s 0 -n
 --- 192.168.56.20 ping statistics ---
-5 packets transmitted, 5 received, 0% packet loss, time 6427ms
-rtt min/avg/max/mdev = 0.574/0.924/1.581/0.354 ms
+5 packets transmitted, 5 received, 0% packet loss, time 4578ms
+rtt min/avg/max/mdev = 0.585/0.721/0.842/0.104 ms
 pings sent
 capture stopped
--rw-r--r-- 1 tcpdump tcpdump 1164 Dec 26 11:58 /tmp/promisc.pcap
+-rw-r--r-- 1 tcpdump tcpdump 1164 Dec 26 12:45 /tmp/promisc.pcap
 [rsh sens try 1 rc=1: ]
 [rsh sens try 2 rc=1: ]
 [rsh sens try 3 rc=1: ]
 
 --- frames the sensor saw
-11:57:56.695931 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 34674, seq 1, length 64
-11:57:56.695932 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 34674, seq 1, length 64
-11:57:57.697111 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 34674, seq 2, length 64
-11:57:57.697112 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 34674, seq 2, length 64
-11:58:00.231074 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 34674, seq 3, length 64
-11:58:00.231386 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 34674, seq 3, length 64
-11:58:02.100954 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 34674, seq 4, length 64
-11:58:02.100955 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 34674, seq 4, length 64
-11:58:03.121540 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 34674, seq 5, length 64
-11:58:03.122503 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 34674, seq 5, length 64
+12:45:39.997103 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 60165, seq 1, length 64
+12:45:39.997104 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 60165, seq 1, length 64
+12:45:41.002228 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 60165, seq 2, length 64
+12:45:41.002228 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 60165, seq 2, length 64
+12:45:42.478516 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 60165, seq 3, length 64
+12:45:42.480143 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 60165, seq 3, length 64
+12:45:43.540172 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 60165, seq 4, length 64
+12:45:43.540173 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 60165, seq 4, length 64
+12:45:44.575316 IP 192.168.56.10 > 192.168.56.20: ICMP echo request, id 60165, seq 5, length 64
+12:45:44.575317 IP 192.168.56.20 > 192.168.56.10: ICMP echo reply, id 60165, seq 5, length 64
 PROMISC_CHECK done
-### gate 11:58:29
+### gate 12:46:12
 open ports counted: 4

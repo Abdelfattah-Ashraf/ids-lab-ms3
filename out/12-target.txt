@@ -1,6 +1,1 @@
-[rsh tgt try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.]
-[rsh tgt try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.]
-[rsh tgt try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.]
-Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
-bash: connect: No route to host
-bash: /dev/tcp/192.168.56.10/4444: No route to host
+

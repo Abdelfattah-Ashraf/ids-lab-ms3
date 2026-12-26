@@ -1,6 +1,12 @@
 pcap=ok
-snort rc=1
+snort rc=0
 suricata rc=0
 zeek rc=0
-selftest lines: snort=0 suricata=3 zeek_conn=1
-SELFTEST snort=FAIL suricata=PASS zeek=PASS
+--- snort said:
+--- suricata said:
+Notice: suricata: This is Suricata version 7.0.3 RELEASE running in USER mode
+Info: cpu: CPUs/cores online: 2
+Info: suricata: Setting engine mode to IDS mode by default
+Info: suricata: No 'host-mode': suricata is in IDS mode, using default setting 'sniffer-only'
+selftest lines: snort=3 suricata=3 zeek_conn=1
+SELFTEST snort=PASS suricata=PASS zeek=PASS

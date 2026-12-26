@@ -1,6 +1,31 @@
-[rsh kali try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
-[rsh kali try 2 rc=124: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
-[rsh kali try 3 rc=124: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 [sudo] password for kali: === listener on 4444 ===
 listening on [any] 4444 ...
+connect to [192.168.56.10] from (UNKNOWN) [192.168.56.20] 35359
+bash: cannot set terminal process group (2886): Inappropriate ioctl for device
+bash: no job control in this shell
+vagrant@ubuntu:~$ whoami
+vagrant
+vagrant@ubuntu:~$ id
+uid=900(vagrant) gid=900(vagrant) groups=900(vagrant),27(sudo)
+vagrant@ubuntu:~$ hostname
+ubuntu
+vagrant@ubuntu:~$ uname -a
+Linux ubuntu 3.13.0-24-generic #46-Ubuntu SMP Thu Apr 10 19:11:08 UTC 2014 x86_64 x86_64 x86_64 GNU/Linux
+vagrant@ubuntu:~$ ls -l /etc/passwd
+-rw-r--r-- 1 root root 2174 Oct 29  2020 /etc/passwd
+vagrant@ubuntu:~$ cat /etc/hostname
+ubuntu
+vagrant@ubuntu:~$ exit
+exit
+File name:           /home/kali/ms3/pcaps/part1-netcat.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   46
+File size:           4,439 bytes
+Data size:           3,679 bytes
+Capture duration:    0.131664 seconds
+Earliest packet time: 2026-12-26 07:50:58.689282
+Latest packet time:   2026-12-26 07:50:58.820946
+Data byte rate:      27 kBps

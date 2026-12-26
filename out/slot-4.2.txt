@@ -1,0 +1,2 @@
+nikto rc=0
+nikto findings: 0

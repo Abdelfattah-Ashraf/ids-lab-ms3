@@ -1,0 +1,5 @@
+[*] 192.168.56.20:6697 - Sending IRC backdoor command
+[*] Exploit completed, but no session was created.
+beacon connections observed on the attacker:
+0
+beacon file on the attacker: 0 bytes

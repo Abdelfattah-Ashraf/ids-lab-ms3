@@ -1,4 +1,3 @@
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 File name:           /tmp/part3.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet

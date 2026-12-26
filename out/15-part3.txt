@@ -1,6 +1,4 @@
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 pcap=ok
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 File name:           /tmp/part3.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
@@ -33,9 +31,8 @@ p3 configs written
 ### snort offline
 ### suricata offline
 ### zeek offline
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 snort_rc=0
-10 /tmp/p3snort/alert
+11 /tmp/p3snort/alert
 10/14-21:45:59.030182  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.5.55:42587 -> 192.168.6.1:80
 10/14-21:46:59.160953  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.5.55:42588 -> 192.168.6.1:80
 10/14-21:47:12.167741  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.5.55:42595 -> 192.168.6.1:80
@@ -46,20 +43,21 @@ snort_rc=0
 10/14-21:47:12.189479  [**] [1:2000020:1] MS3LAB connection to reverse shell port 4444 [**] [Priority: 0] {TCP} 192.168.5.55:38012 -> 192.168.6.1:4444
 10/14-21:52:52.228426  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.6.40:1099 -> 192.168.5.55:21
 10/14-21:53:56.268525  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.6.40:1102 -> 192.168.5.55:21
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+10/14-21:54:14.799780  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Priority: 0] {TCP} 192.168.6.40:1107 -> 192.168.5.55:48319
 suri_rc=0
-10 /tmp/p3suri/fast.log
+12 /tmp/p3suri/fast.log
+10/14/2014-21:47:12.169866  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:53030 -> 192.168.6.1:21
 10/14/2014-21:45:59.030182  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42587 -> 192.168.6.1:80
+10/14/2014-21:47:12.181744  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:44460 -> 192.168.6.1:2525
+10/14/2014-21:52:52.228426  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1099 -> 192.168.5.55:21
 10/14/2014-21:46:59.160953  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42588 -> 192.168.6.1:80
 10/14/2014-21:47:12.167741  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42595 -> 192.168.6.1:80
 10/14/2014-21:47:12.169730  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:38301 -> 192.168.6.1:445
-10/14/2014-21:47:12.169866  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:53030 -> 192.168.6.1:21
-10/14/2014-21:47:12.177175  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:56733 -> 192.168.6.1:1100
+10/14/2014-21:47:12.181730  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:43523 -> 192.168.6.1:9003
 10/14/2014-21:47:12.185553  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:33253 -> 192.168.6.1:4446
 10/14/2014-21:47:12.189479  [**] [1:2000020:1] MS3LAB connection to reverse shell port 4444 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:38012 -> 192.168.6.1:4444
-10/14/2014-21:52:52.228426  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1099 -> 192.168.5.55:21
 10/14/2014-21:53:56.268525  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1102 -> 192.168.5.55:21
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+10/14/2014-21:54:14.799780  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1107 -> 192.168.5.55:48319
 capture_loss.log
 conn.log
 files.log
@@ -79,9 +77,6 @@ stats.log
 #set_separator	,
 #empty_field	(empty)
 #unset_field	-
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-r--r-- 1 root root 15589 Dec 26 08:32 /tmp/p3zeek.tgz
-Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+#path	conn
+
+-rw-r--r-- 1 root root 15580 Dec 26 13:07 /tmp/p3zeek.tgz

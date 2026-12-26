@@ -1,3 +1,2 @@
-[rsh kali try 1 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
-Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[rsh kali try 1 rc=255: [sudo] password for kali: ]
 [sudo] password for kali: 
