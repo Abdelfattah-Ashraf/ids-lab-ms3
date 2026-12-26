@@ -4,11 +4,13 @@ ovf=/tmp/ms3/box.ovf
     change controller port with "--vsys 0 --unit 10 --port <n>";
     disable with "--vsys 0 --unit 10 --ignore")
 Successfully imported the appliance.
+### move the disk from the PIIX4 IDE controller to SATA (the 3.x kernel panics on the IDE path here)
+disk=/home/runner/VirtualBox VMs/MS3-Target/metasploitable3-ub1404-disk001.vmdk
 Warning: --audio is deprecated and will be removed soon. Use --audio-driver instead!
-storagecontrollername0="IDE Controller"
-storagecontrollertype0="PIIX4"
+storagecontrollername0="SATA"
+storagecontrollertype0="IntelAhci"
 storagecontrollerinstance0="0"
-storagecontrollermaxportcount0="2"
+storagecontrollermaxportcount0="30"
 storagecontrollerportcount0="2"
 storagecontrollerbootable0="on"
 nic1="nat"
@@ -18,10 +20,10 @@ kaliname=kali-linux-2026.4-virtualbox-amd64
 ### sensor
 convert=0
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: 9fdd2b68-7fb6-4277-a5ed-88e70727dbd6
+UUID: c66a2c72-41e9-48cf-9541-7e119d7e5619
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
-"MS3-Target" {0e2d9a7f-934a-4861-ab7e-4b2dba5be185}
+"MS3-Target" {bf20f469-1195-45d0-8430-6f661853a003}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {9fdd2b68-7fb6-4277-a5ed-88e70727dbd6}
+"Ubuntu-Sensor" {c66a2c72-41e9-48cf-9541-7e119d7e5619}
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/root       146G   65G   81G  45% /

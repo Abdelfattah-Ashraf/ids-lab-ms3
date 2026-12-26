@@ -1,0 +1,69 @@
+===== MS3-Target
+memory=2048
+cpus=1
+VMState="running"
+nic1="nat"
+Forwarding(0)="ssh,tcp,,2220,,22"
+nic2="intnet"
+-rw------- 1 runner runner 2055 Dec 26 05:36 artifacts/diag-MS3-Target.png
+===== Ubuntu-Sensor
+memory=2048
+cpus=1
+VMState="running"
+nic1="nat"
+Forwarding(0)="ssh,tcp,,2230,,22"
+nic2="intnet"
+-rw------- 1 runner runner 5453 Dec 26 05:36 artifacts/diag-Ubuntu-Sensor.png
+===== kali-linux-2026.4-virtualbox-amd64
+memory=3072
+cpus=2
+VMState="running"
+nic1="nat"
+Forwarding(0)="ssh,tcp,,2222,,22"
+nic2="intnet"
+-rw------- 1 runner runner 594532 Dec 26 05:36 artifacts/diag-kali-linux-2026.4-virtualbox-amd64.png
+===== ms3 serial
+===== sensor serial
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Started [0;1;39msnapd.service[0m - Snap Daemon.
+         Starting [0;1;39msystemd-timedated.service[0m - Time & Date Service...
+[[0;32m  OK  [0m] Finished [0;1;39mpollinate.service[0m - Polli…the pseudo random number generator.
+[   16.694120] cloud-init[961]: Cloud-init v. 26.2-0ubuntu1~24.04.3 running 'modules:config' at Sat, 26 Dec 2026 05:34:05 +0000. Up 16.59 seconds.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-timedated.service[0m - Time & Date Service.
+[[0;32m  OK  [0m] Finished [0;1;39mcloud-config.service[0m - Cloud-init: Config Stage.
+[[0;32m  OK  [0m] Finished [0;1;39msnapd.seeded.service[0m - Wait until snapd is fully seeded.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39mcloud-final.service[0m - Cloud-init: Final Stage...
+         Starting [0;1;39msystemd-update-utmp-runle…[0m- Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp-runle…e[0m - Record Runlevel Change in UTMP.
+[   18.418391] cloud-init[991]: Cloud-init v. 26.2-0ubuntu1~24.04.3 running 'modules:final' at Sat, 26 Dec 2026 05:34:07 +0000. Up 18.38 seconds.
+[   19.024508] cloud-init[991]: Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+[   19.035358] cloud-init[991]: Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
+[   19.514256] cloud-init[991]: Created symlink /etc/systemd/system/sshd.service → /usr/lib/systemd/system/ssh.service.
+[   19.518585] cloud-init[991]: Created symlink /etc/systemd/system/multi-user.target.wants/ssh.service → /usr/lib/systemd/system/ssh.service.
+         Starting [0;1;39mssh.service[0m - OpenBSD Secure Shell server...
+[[0;32m  OK  [0m] Started [0;1;39mssh.service[0m - OpenBSD Secure Shell server.
+ci-info: no authorized SSH keys fingerprints found for user lab.
+<14>Dec 26 05:34:09 cloud-init: #############################################################
+<14>Dec 26 05:34:09 cloud-init: -----BEGIN SSH HOST KEY FINGERPRINTS-----
+<14>Dec 26 05:34:09 cloud-init: 256 SHA256:KSwukIeVeJW3/4DGlGFuDGaqRnekMtIPlLKDm5i7BZ0 root@sensor (ECDSA)
+<14>Dec 26 05:34:09 cloud-init: 256 SHA256:PcAr0bNzb7UmR7eWNVBNBvJ/yJAxdeYtmjnrhHzPhWA root@sensor (ED25519)
+<14>Dec 26 05:34:09 cloud-init: 3072 SHA256:0bJSk9vYNR0XQWy3Q8BTmJif62rT+KxE3Soa4x5Jwd0 root@sensor (RSA)
+<14>Dec 26 05:34:09 cloud-init: -----END SSH HOST KEY FINGERPRINTS-----
+<14>Dec 26 05:34:09 cloud-init: #############################################################
+-----BEGIN SSH HOST KEY KEYS-----
+ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEOpvfyC3eo2RwmO0BA7F7WgHb6Trd3/GK9ZYMm2BjV+xBAmxV+t/DZOOkIePXgQI29TNsNHYdhKrfb/seH5GrI= root@sensor
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEr0XvZjFj6wzBOZ+ihehIgRNTzbYiaN0hfn5EOrFk2l root@sensor
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDAyxd2N2/8LzWALpm//CvrPxxxcdCsaQ+qOHu6b/KmFGyLxMyvt5dWd6e725dD/bKC0HhTR8Lu5iSuT6E9xllavjMyl7wOYM3P7V2j8S2m/3FlM6nnCXEJvpz/mJyWWwvM7KCN8I4WcYStyFtjA6YIlwWlBzR8Gt6RJrm+LvYtNZa9IkcitG54IiyNxWdAUHzH0afFxUwfBSJWzM/tkeFgCw3uk1VriMqBQ29YMkvRAfn8IcDjJb/AKhZ08Bjd4oQPCddGpPFb+PZGNKK6P3xf6G2BhddLA/q3kNAtaKLp3Ol2G9FlaWCSG8DmRwgvDP1c/Xb5qNaABpSqhk9ieqdVyuBeMqXSk1ww7uAqUpzJT+rUEJovoE+XFNtccUEMuG9Xh6XbtPG4zbx8G59Wt8cr4H50uaXd7uSFTKV1MZAHxvfz1wujEG6DIGRrUz/EKT01w/gi49qhj6rGW+aW11ujbb2NXJFcJBxKvBBEWUuKA3lfnQEs5vDBW7qq3YcUf80= root@sensor
+-----END SSH HOST KEY KEYS-----
+[   19.862245] cloud-init[991]: Cloud-init v. 26.2-0ubuntu1~24.04.3 finished at Sat, 26 Dec 2026 05:34:09 +0000. Datasource DataSourceNoCloud [seed=/dev/sr0].  Up 19.85 seconds
+
+Ubuntu 24.04.5 LTS sensor ttyS0
+
+sensor login:                                                    ===== ssh probes
+2220 open
+2222 open
+2230 open
