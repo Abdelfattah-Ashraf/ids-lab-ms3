@@ -1,26 +1,26 @@
 ### before
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
-docker0   Link encap:Ethernet  HWaddr 02:42:4e:d8:7f:67  
+docker0   Link encap:Ethernet  HWaddr 02:42:29:89:88:50  
           inet addr:172.17.0.1  Bcast:172.17.255.255  Mask:255.255.0.0
-          inet6 addr: fe80::42:4eff:fed8:7f67/64 Scope:Link
+          inet6 addr: fe80::42:29ff:fe89:8850/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:39 errors:0 dropped:0 overruns:0 carrier:0
+          TX packets:52 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:0 (0.0 B)  TX bytes:5787 (5.7 KB)
+          RX bytes:0 (0.0 B)  TX bytes:7593 (7.5 KB)
 
-eth0      Link encap:Ethernet  HWaddr 08:00:27:c9:74:86  
+eth0      Link encap:Ethernet  HWaddr 08:00:27:1a:2b:01  
           inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
-          inet6 addr: fd17:625c:f037:2:a00:27ff:fec9:7486/64 Scope:Global
-          inet6 addr: fd17:625c:f037:2:2171:52ab:637d:461b/64 Scope:Global
-          inet6 addr: fe80::a00:27ff:fec9:7486/64 Scope:Link
+          inet6 addr: fe80::a00:27ff:fe1a:2b01/64 Scope:Link
+          inet6 addr: fd17:625c:f037:2:5167:415c:a371:d2ad/64 Scope:Global
+          inet6 addr: fd17:625c:f037:2:a00:27ff:fe1a:2b01/64 Scope:Global
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:5126 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:705 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:5127 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:511 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
-          RX bytes:7348643 (7.3 MB)  TX bytes:63646 (63.6 KB)
+          RX bytes:7355862 (7.3 MB)  TX bytes:51178 (51.1 KB)
 
-eth1      Link encap:Ethernet  HWaddr 08:00:27:87:07:8e  
+eth1      Link encap:Ethernet  HWaddr 08:00:27:1a:2b:02  
           BROADCAST MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
           TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
@@ -31,23 +31,23 @@ lo        Link encap:Local Loopback
           inet addr:127.0.0.1  Mask:255.0.0.0
           inet6 addr: ::1/128 Scope:Host
           UP LOOPBACK RUNNING  MTU:65536  Metric:1
-          RX packets:605 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:605 errors:0 dropped:0 overruns:0 carrier:0
+          RX packets:664 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:664 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:0 
-          RX bytes:130405 (130.4 KB)  TX bytes:130405 (130.4 KB)
+          RX bytes:145808 (145.8 KB)  TX bytes:145808 (145.8 KB)
 
-vethfbfc471 Link encap:Ethernet  HWaddr 32:4c:bf:06:65:0b  
-          inet6 addr: fe80::304c:bfff:fe06:650b/64 Scope:Link
+veth6326501 Link encap:Ethernet  HWaddr 52:d7:05:9d:8e:ad  
+          inet6 addr: fe80::50d7:5ff:fe9d:8ead/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:0 errors:0 dropped:0 overruns:0 frame:0
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-eth0             UP             10.0.2.15/24 fd17:625c:f037:2:9916:49a6:243f:337b/64 fe80::e647:5ec8:d434:bc05/64 
-eth1             UP             fe80::dc61:14ff:88d:1f42/64 
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:4bbe:275:d3ef:19f4/64 fe80::ec2a:9d12:ef5d:2064/64 
+eth1             UP             fe80::7126:59be:f990:e7fb/64 
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe37:5238/64 fe80::a00:27ff:fe37:5238/64 
-enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe13:b075/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe1a:2b21/64 fe80::a00:27ff:fe1a:2b21/64 
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe1a:2b22/64 
 ### copy helper scripts
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
@@ -69,8 +69,8 @@ default via 10.0.2.2 dev eth0
 ### sensor
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe37:5238/64 fe80::a00:27ff:fe37:5238/64 
-enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe13:b075/64 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe1a:2b21/64 fe80::a00:27ff:fe1a:2b21/64 
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe1a:2b22/64 
 network:
   version: 2
   ethernets:
@@ -83,56 +83,56 @@ network:
       optional: true
 ### sensor fallback address
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe13:b075/64 
+enp0s8           UP             192.168.56.30/24 fe80::a00:27ff:fe1a:2b22/64 
 ### ping matrix
 --- kali to target and sensor
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 PING 192.168.56.20 (192.168.56.20) 56(84) bytes of data.
-64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=1.27 ms
-64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.841 ms
+64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=0.731 ms
+64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.382 ms
 
 --- 192.168.56.20 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1214ms
-rtt min/avg/max/mdev = 0.841/1.054/1.267/0.213 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1016ms
+rtt min/avg/max/mdev = 0.382/0.556/0.731/0.174 ms
 PING 192.168.56.30 (192.168.56.30) 56(84) bytes of data.
-64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=2.07 ms
-64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=2.11 ms
+64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=1.60 ms
+64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=1.13 ms
 
 --- 192.168.56.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1010ms
-rtt min/avg/max/mdev = 2.068/2.088/2.109/0.020 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 1.132/1.367/1.602/0.235 ms
 --- sensor to kali and target
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 PING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
-64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=1.58 ms
-64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.965 ms
+64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.508 ms
+64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.757 ms
 
 --- 192.168.56.10 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.965/1.270/1.575/0.305 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1028ms
+rtt min/avg/max/mdev = 0.508/0.632/0.757/0.124 ms
 PING 192.168.56.20 (192.168.56.20) 56(84) bytes of data.
-64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=0.766 ms
-64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.724 ms
+64 bytes from 192.168.56.20: icmp_seq=1 ttl=64 time=0.537 ms
+64 bytes from 192.168.56.20: icmp_seq=2 ttl=64 time=0.388 ms
 
 --- 192.168.56.20 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.724/0.745/0.766/0.021 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1018ms
+rtt min/avg/max/mdev = 0.388/0.462/0.537/0.074 ms
 --- target to kali and sensor
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
 PING 192.168.56.10 (192.168.56.10) 56(84) bytes of data.
-64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.547 ms
-64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.668 ms
+64 bytes from 192.168.56.10: icmp_seq=1 ttl=64 time=0.326 ms
+64 bytes from 192.168.56.10: icmp_seq=2 ttl=64 time=0.330 ms
 
 --- 192.168.56.10 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 999ms
-rtt min/avg/max/mdev = 0.547/0.607/0.668/0.065 ms
+rtt min/avg/max/mdev = 0.326/0.328/0.330/0.002 ms
 PING 192.168.56.30 (192.168.56.30) 56(84) bytes of data.
-64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=1.66 ms
-64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=0.453 ms
+64 bytes from 192.168.56.30: icmp_seq=1 ttl=64 time=0.849 ms
+64 bytes from 192.168.56.30: icmp_seq=2 ttl=64 time=0.370 ms
 
 --- 192.168.56.30 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.453/1.060/1.668/0.608 ms
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 0.370/0.609/0.849/0.240 ms
 ### target firewall
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
 apache2:  * Starting web server apache2  *  
@@ -140,7 +140,7 @@ mysql: start: Job failed to start
 smbd: start: Job is already running: smbd 
 nmbd: start: Job is already running: nmbd 
 proftpd: Starting proftpd. 
-unrealircd: Starting UnrealIRCd  _   _                      _ ___________  _____     _  | | | |                    | |_   _| ___ \/  __ \   | | | | | |_ __  _ __ ___  __ _| | | | | |_/ /| /  \/ __| | | | | | '_ \| '__/ _ \/ _` | | | | |    / | |    / _` | | |_| | | | | | |  __/ (_| | |_| |_| |\ \ | \__/\ (_| |  \___/|_| |_|_|  \___|\__,_|_|\___/\_| \_| \____/\__,_|                            v3.2.8.1                      using TRE 0.7.5 (LGPL)  * Loading IRCd configuration .. [warning] unrealircd.conf:188: listen with SSL flag enabled on a non SSL compile * unrealircd.conf:28: illegal oper::class, unknown class 'clients' using default of class 'default' * Configuration loaded without any problems .. * Dynamic configuration initialized .. booting IRCd. --------------------------------------------------------------------- Possible error encountered (IRCd seemingly not started) ===================================================== Check above for possible errors, and this output of   ircd.log. If you cannot solve the problem, read Unreal.nfo on where to get support ===================================================== [Thu Oct 29 19:37:01 2020] - TIME SYNCH: timeserver=1604000221, our=1604000221, offset = 0 [old offset: 0]  [Sat Dec 26 07:18:11 2026] - TIME SYNCH: timeserver=1798269493, our=1798269491, offset = 2 [old offset: 0]  [Sat Dec 26 07:20:31 2026] - Error binding stream socket to IP 0.0.0.0 port 6667 - irc.TestIRC.net[]:Address already in use 
+unrealircd: Starting UnrealIRCd  _   _                      _ ___________  _____     _  | | | |                    | |_   _| ___ \/  __ \   | | | | | |_ __  _ __ ___  __ _| | | | | |_/ /| /  \/ __| | | | | | '_ \| '__/ _ \/ _` | | | | |    / | |    / _` | | |_| | | | | | |  __/ (_| | |_| |_| |\ \ | \__/\ (_| |  \___/|_| |_|_|  \___|\__,_|_|\___/\_| \_| \____/\__,_|                            v3.2.8.1                      using TRE 0.7.5 (LGPL)  * Loading IRCd configuration .. [warning] unrealircd.conf:188: listen with SSL flag enabled on a non SSL compile * unrealircd.conf:28: illegal oper::class, unknown class 'clients' using default of class 'default' * Configuration loaded without any problems .. * Dynamic configuration initialized .. booting IRCd. --------------------------------------------------------------------- Possible error encountered (IRCd seemingly not started) ===================================================== Check above for possible errors, and this output of   ircd.log. If you cannot solve the problem, read Unreal.nfo on where to get support ===================================================== [Thu Oct 29 19:37:01 2020] - TIME SYNCH: timeserver=1604000221, our=1604000221, offset = 0 [old offset: 0]  [Sat Dec 26 07:39:03 2026] - TIME SYNCH: timeserver=1798270745, our=1798270744, offset = 1 [old offset: 0]  [Sat Dec 26 07:41:26 2026] - Error binding stream socket to IP 0.0.0.0 port 6667 - irc.TestIRC.net[]:Address already in use 
 continuum: Starting Apache Continuum... Apache Continuum is already running. 
 chatbot: start: Job is already running: chatbot 
 sinatra: start: Job is already running: sinatra 
@@ -155,17 +155,17 @@ LISTEN     0      128               127.0.0.1:3000                     *:*
 LISTEN     0      50                        *:445                      *:*     
 LISTEN     0      1                 127.0.0.1:32000                    *:*     
 LISTEN     0      5                         *:8067                     *:*     
+LISTEN     0      128                       *:43491                    *:*     
 LISTEN     0      5                         *:6697                     *:*     
 LISTEN     0      50                        *:3306                     *:*     
 LISTEN     0      5                         *:6667                     *:*     
 LISTEN     0      50                        *:139                      *:*     
 LISTEN     0      128                       *:3500                     *:*     
-LISTEN     0      128                       *:54092                    *:*     
 LISTEN     0      128                       *:111                      *:*     
+LISTEN     0      128                      :::35573                   :::*     
 LISTEN     0      128                      :::22                      :::*     
 LISTEN     0      128                      :::631                     :::*     
 LISTEN     0      50                       :::445                     :::*     
-LISTEN     0      128                      :::45604                   :::*     
 LISTEN     0      50                       :::139                     :::*     
 LISTEN     0      128                      :::111                     :::*     
 LISTEN     0      50                       :::8080                    :::*     
@@ -186,11 +186,11 @@ port 8080 blocked
 ### promiscuous visibility check
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 capture started on enp0s8 -> /tmp/promisc.pcap
-1810 tcpdump -i enp0s8 -w /tmp/promisc.pcap -U -s 0 -n
+1800 tcpdump -i enp0s8 -w /tmp/promisc.pcap -U -s 0 -n
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 pings sent
 capture stopped
--rw-r--r-- 1 tcpdump tcpdump 312 Dec 26 07:21 /tmp/promisc.pcap
+-rw-r--r-- 1 tcpdump tcpdump 250 Dec 26 07:42 /tmp/promisc.pcap
 [rsh sens try 1 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 [rsh sens try 2 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
 [rsh sens try 3 rc=1: Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.]
