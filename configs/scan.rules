@@ -1,0 +1,6 @@
+# ms3lab scan.rules - rate based scan detection for Snort 2.9 and Suricata 7
+alert tcp any any -> $HOME_NET any (msg:"MS3LAB TCP SYN scan from one source"; flags:S; threshold: type both, track by_src, count 25, seconds 5; sid:2000030; rev:1;)
+alert icmp any any -> $HOME_NET any (msg:"MS3LAB ICMP sweep from one source"; itype:8; threshold: type both, track by_src, count 10, seconds 5; sid:2000031; rev:1;)
+alert tcp $HOME_NET any -> any any (msg:"MS3LAB reset flood towards one destination"; flags:R; threshold: type both, track by_dst, count 25, seconds 5; sid:2000032; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"MS3LAB Nikto scanner user agent"; content:"Nikto"; nocase; sid:2000033; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"MS3LAB Nmap scripting engine probe"; content:"Nmap Scripting Engine"; nocase; sid:2000034; rev:1;)
