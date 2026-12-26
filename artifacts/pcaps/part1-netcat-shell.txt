@@ -1,4 +1,4 @@
-bash: cannot set terminal process group (3324): Inappropriate ioctl for device
+bash: cannot set terminal process group (2858): Inappropriate ioctl for device
 bash: no job control in this shell
 vagrant@ubuntu:~$ whoami
 vagrant

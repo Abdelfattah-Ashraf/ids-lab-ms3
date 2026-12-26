@@ -1,6 +1,6 @@
-# Nmap 7.991 scan initiated Sat Dec 26 11:57:06 2026 as: /usr/lib/nmap/nmap -sS -Pn -T4 --min-rate 800 -p- -oN /tmp/p4-nmap.txt 192.168.56.20
+# Nmap 7.991 scan initiated Sat Dec 26 14:15:54 2026 as: /usr/lib/nmap/nmap -sS -Pn -T4 --min-rate 800 -p- -oN /tmp/p4-nmap.txt 192.168.56.20
 Nmap scan report for 192.168.56.20
-Host is up (0.0016s latency).
+Host is up (0.0011s latency).
 Not shown: 65521 closed tcp ports (reset)
 PORT      STATE SERVICE
 21/tcp    open  ftp
@@ -16,7 +16,7 @@ PORT      STATE SERVICE
 6697/tcp  open  ircs-u
 8067/tcp  open  infi-async
 8080/tcp  open  http-proxy
-58593/tcp open  unknown
+54550/tcp open  unknown
 MAC Address: 08:00:27:1A:2B:02 (Oracle VirtualBox virtual NIC)
 
-# Nmap done at Sat Dec 26 11:57:13 2026 -- 1 IP address (1 host up) scanned in 6.52 seconds
+# Nmap done at Sat Dec 26 14:16:06 2026 -- 1 IP address (1 host up) scanned in 11.97 seconds

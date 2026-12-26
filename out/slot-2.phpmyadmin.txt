@@ -1,0 +1,25 @@
+msf_rc=0 (phpmyadmin)
+[+] The target appears to be vulnerable. phpMyAdmin version 3.5.8 appears vulnerable (3.5.x < 3.5.8.1).
+[+] Retrieved token
+[-] Exploit aborted due to failure: no-access: Authentication failed
+[*] Exploit completed, but no session was created.
+--- phpmyadmin full log tail
+[*] phpMyAdmin version: 3.5.8
+[+] The target appears to be vulnerable. phpMyAdmin version 3.5.8 appears vulnerable (3.5.x < 3.5.8.1).
+[*] phpMyAdmin version: 3.5.8
+[*] The target appears to be vulnerable. phpMyAdmin version 3.5.8 appears vulnerable (3.5.x < 3.5.8.1).
+[*] Grabbing CSRF token...
+[+] Retrieved token
+[*] Authenticating...
+[-] Exploit aborted due to failure: no-access: Authentication failed
+[*] Exploit completed, but no session was created.
+resource (/tmp/p2/phpmyadmin.rc)> sleep 30
+resource (/tmp/p2/phpmyadmin.rc)> sessions -l
+
+Active sessions
+===============
+
+No active sessions.
+
+resource (/tmp/p2/phpmyadmin.rc)> exit -y
+
