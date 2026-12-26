@@ -1,14 +1,14 @@
 suri_rc=0
 12 /tmp/p3suri/fast.log
-10/14/2014-21:45:59.030182  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42587 -> 192.168.6.1:80
-10/14/2014-21:46:59.160953  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42588 -> 192.168.6.1:80
 10/14/2014-21:47:12.167741  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42595 -> 192.168.6.1:80
 10/14/2014-21:47:12.169730  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:38301 -> 192.168.6.1:445
-10/14/2014-21:47:12.181708  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:39860 -> 192.168.6.1:6699
+10/14/2014-21:47:12.181780  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:37184 -> 192.168.6.1:8300
+10/14/2014-21:45:59.030182  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42587 -> 192.168.6.1:80
+10/14/2014-21:52:52.228426  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1099 -> 192.168.5.55:21
+10/14/2014-21:46:59.160953  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:42588 -> 192.168.6.1:80
+10/14/2014-21:47:12.169866  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:53030 -> 192.168.6.1:21
+10/14/2014-21:47:12.181722  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:41162 -> 192.168.6.1:3013
 10/14/2014-21:47:12.185553  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:33253 -> 192.168.6.1:4446
 10/14/2014-21:47:12.189479  [**] [1:2000020:1] MS3LAB connection to reverse shell port 4444 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:38012 -> 192.168.6.1:4444
-10/14/2014-21:47:12.169866  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:53030 -> 192.168.6.1:21
-10/14/2014-21:47:12.189458  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.5.55:58306 -> 192.168.6.1:5952
 10/14/2014-21:53:56.268525  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1102 -> 192.168.5.55:21
-10/14/2014-21:52:52.228426  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1099 -> 192.168.5.55:21
 10/14/2014-21:54:14.799780  [**] [1:2000027:1] MS3LAB UnrealIRCd backdoor command prefix seen [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.6.40:1107 -> 192.168.5.55:48319

@@ -1,8 +1,8 @@
 [+] 192.168.56.20         - 192.168.56.20:22 - TCP OPEN
 [+] 192.168.56.20         - 192.168.56.20:80 - TCP OPEN
 [+] 192.168.56.20         - 192.168.56.20:445 - TCP OPEN
-[+] 192.168.56.20         - 192.168.56.20:8080 - TCP OPEN
 [+] 192.168.56.20         - 192.168.56.20:21 - TCP OPEN
+[+] 192.168.56.20         - 192.168.56.20:8080 - TCP OPEN
 [*] 192.168.56.20:445     - SMB Detected (versions: 1, 2, 3) (preferred dialect: SMB 3.1.1) (compression capabilities: ) (encryption capabilities: AES-128-CCM) (signatures: optional) (guid: {6e756275-7574-0000-0000-000000000000}) (authentication domain: UBUNTU)
 [+] 192.168.56.20:445     -   Host is running Version 6.1.0 (unknown OS)
 [*] 192.168.56.20:445     -   SMB signing is not required

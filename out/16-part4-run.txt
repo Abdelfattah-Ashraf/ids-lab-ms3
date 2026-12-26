@@ -4,7 +4,7 @@ http://127.0.0.1/                          200
 http://127.0.0.1/drupal/                   200
 http://127.0.0.1/phpmyadmin/               200
 http://127.0.0.1:8080/continuum/           302
-/dev/sda1           2409  2046       348  86% /
+/dev/sda1           2409  2027       366  85% /
 ### engines live
 --- what the engine paths look like
 ls: cannot access '/usr/sbin/suricata': No such file or directory
@@ -13,25 +13,25 @@ ls: cannot access '/usr/sbin/suricata': No such file or directory
 /usr/sbin/snort
 /usr/bin/suricata
 --- processes
-  11662 snort           snort -c /etc/snort/snort.conf -i enp0s8 -A fast -q -l /tmp/ids
-  11663 Suricata-Main   suricata -c /etc/suricata/suricata.yaml -i enp0s8 -l /tmp/ids
-  11664 zeek            /opt/zeek/bin/zeek -i enp0s8 local
+  12662 snort           snort -c /etc/snort/snort.conf -i enp0s8 -A fast -q -l /tmp/ids
+  12663 Suricata-Main   suricata -c /etc/suricata/suricata.yaml -i enp0s8 -l /tmp/ids
+  12664 zeek            /opt/zeek/bin/zeek -i enp0s8 local
 --- files in /tmp/ids
-total 168
--rw-r--r-- 1 root root      0 Dec 26 20:24 alert
--rw-r--r-- 1 root root 103564 Dec 26 20:17 eve.json
--rw-r--r-- 1 root root      0 Dec 26 20:24 fast.log
--rw-r--r-- 1 root root  35796 Dec 26 20:24 loaded_scripts.log
--rw-r--r-- 1 root root    251 Dec 26 20:24 packet_filter.log
--rw-r--r-- 1 root root      0 Dec 26 20:24 snort-run.log
--rw------- 1 root root   5365 Dec 26 20:17 snort.log.1798315483
--rw------- 1 root root      0 Dec 26 20:24 snort.log.1798316675
--rw-r--r-- 1 root root    708 Dec 26 20:24 stats.log
--rw-r--r-- 1 root root   2837 Dec 26 20:24 suricata-run.log
--rw-r--r-- 1 root root     21 Dec 26 20:24 zeek-run.log
+total 188
+-rw-r--r-- 1 root root      0 Dec 26 21:33 alert
+-rw-r--r-- 1 root root 122892 Dec 26 21:26 eve.json
+-rw-r--r-- 1 root root      0 Dec 26 21:33 fast.log
+-rw-r--r-- 1 root root  35796 Dec 26 21:33 loaded_scripts.log
+-rw-r--r-- 1 root root    251 Dec 26 21:33 packet_filter.log
+-rw-r--r-- 1 root root      0 Dec 26 21:33 snort-run.log
+-rw------- 1 root root   5365 Dec 26 21:26 snort.log.1798319417
+-rw------- 1 root root      0 Dec 26 21:33 snort.log.1798320801
+-rw-r--r-- 1 root root    708 Dec 26 21:33 stats.log
+-rw-r--r-- 1 root root   2837 Dec 26 21:33 suricata-run.log
+-rw-r--r-- 1 root root     21 Dec 26 21:33 zeek-run.log
 --- memory
                total        used        free      shared  buff/cache   available
-Mem:            3915         692        2572           1         888        3223
+Mem:            3915         687        2603           1         860        3228
 --- snort log:
 --- suricata log:
 Notice: suricata: This is Suricata version 7.0.3 RELEASE running in SYSTEM mode
@@ -50,13 +50,13 @@ Info: detect: 33 signatures processed. 0 are IP-only rules, 14 are inspecting pa
 listening on enp0s8
 
 --- kernel messages
-[  541.658672] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
-[ 1246.372844] hrtimer: interrupt took 650701 ns
-[ 1432.745871] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 8 times, consider switching to WQ_UNBOUND
-[ 1635.972868] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 16 times, consider switching to WQ_UNBOUND
+[  457.372017] e1000 0000:00:08.0 enp0s8: entered promiscuous mode
+[  479.083894] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[  702.808410] hrtimer: interrupt took 1404008 ns
+[  721.202592] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 8 times, consider switching to WQ_UNBOUND
 ### capture started
 capture started on enp0s8 -> /tmp/part4-sensor.pcap
-11774 tcpdump -i enp0s8 -w /tmp/part4-sensor.pcap -U -s 0 -n
+12770 tcpdump -i enp0s8 -w /tmp/part4-sensor.pcap -U -s 0 -n
 ### the chain
 [sudo] password for kali: === 4.1 reconnaissance ===
 open ports found: 14
@@ -73,19 +73,19 @@ open ports found: 14
 6697/tcp  open  ircs-u
 8067/tcp  open  infi-async
 8080/tcp  open  http-proxy
-57128/tcp open  unknown
+58232/tcp open  unknown
 === 4.2 web enumeration ===
 nikto rc=0
 nikto findings: 32
 + Target Host: 192.168.56.20
 + Target Port: 80
 + GET /: Directory indexing found. See: CWE-548: 
-+ OPTIONS OPTIONS: Allowed HTTP Methods: GET, HEAD, POST, OPTIONS .
-+ GET /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy: 
++ OPTIONS OPTIONS: Allowed HTTP Methods: OPTIONS, GET, HEAD, POST .
 + GET /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security: 
 + GET /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy: 
-+ GET /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP: 
 + GET /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options: 
++ GET /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy: 
++ GET /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP: 
 + HEAD Apache/2.4.7 appears to be outdated (current is at least 2.4.68).
 + GET /./: Directory indexing found. See: CWE-548: 
 + GET /./: Appending '/./' to a directory allows indexing.
@@ -93,8 +93,8 @@ nikto findings: 32
 [+] 192.168.56.20         - 192.168.56.20:22 - TCP OPEN
 [+] 192.168.56.20         - 192.168.56.20:80 - TCP OPEN
 [+] 192.168.56.20         - 192.168.56.20:445 - TCP OPEN
-[+] 192.168.56.20         - 192.168.56.20:8080 - TCP OPEN
 [+] 192.168.56.20         - 192.168.56.20:21 - TCP OPEN
+[+] 192.168.56.20         - 192.168.56.20:8080 - TCP OPEN
 [*] 192.168.56.20:445     - SMB Detected (versions: 1, 2, 3) (preferred dialect: SMB 3.1.1) (compression capabilities: ) (encryption capabilities: AES-128-CCM) (signatures: optional) (guid: {6e756275-7574-0000-0000-000000000000}) (authentication domain: UBUNTU)
 [+] 192.168.56.20:445     -   Host is running Version 6.1.0 (unknown OS)
 [*] 192.168.56.20:445     -   SMB signing is not required
@@ -116,7 +116,7 @@ nikto findings: 32
   encryption.hmac          umac-64@openssh.com
   encryption.hmac          umac-128@openssh.com
 === 4.4 to 4.7 foothold, post exploitation, C2 and exfiltration in one console ===
-[*] Meterpreter session 1 opened (192.168.56.10:4446 -> 192.168.56.20:44783) at 2026-12-26 15:25:45 -0500
+[*] Meterpreter session 1 opened (192.168.56.10:4446 -> 192.168.56.20:44641) at 2026-12-26 16:35:09 -0500
 resource (/tmp/p4/chain.rc)> sessions -i 1 -c "id; hostname; uname -a; pwd; ls /home; head -3 /etc/passwd; ls -ld /var/www/html"
 [*] Running 'id; hostname; uname -a; pwd; ls /home; head -3 /etc/passwd; ls -ld /var/www/html' on meterpreter session 1 (192.168.56.20)
 uid=0(root) gid=0(root) groups=0(root)
@@ -124,17 +124,18 @@ Linux ubuntu 3.13.0-24-generic #46-Ubuntu SMP Thu Apr 10 19:11:08 UTC 2014 x86_6
 root:x:0:0:root:/root:/bin/bash
 resource (/tmp/p4/chain.rc)> sessions -i 1 -c "ls -l /tmp/ms3lab-exfil.bin; head -c 40 /tmp/ms3lab-exfil.bin | strings | head -2"
 [*] Running 'ls -l /tmp/ms3lab-exfil.bin; head -c 40 /tmp/ms3lab-exfil.bin | strings | head -2' on meterpreter session 1 (192.168.56.20)
--rw-r--r-- 1 root root 180013 Dec 26 20:26 /tmp/ms3lab-exfil.bin
+-rw-r--r-- 1 root root 180013 Dec 26 21:36 /tmp/ms3lab-exfil.bin
 foothold sessions: 1
 beacon connections observed on the attacker: 0
 0
 beacon bytes on the attacker: 172
 exfil bytes received on the attacker: 180013
 MS3LAB-EXFIL
+7QNj
 === END PART 4 ===
 ### stop capture
 capture stopped
--rw-r--r-- 1 tcpdump tcpdump 22530810 Dec 26 20:28 /tmp/part4-sensor.pcap
+-rw-r--r-- 1 tcpdump tcpdump 22535079 Dec 26 21:38 /tmp/part4-sensor.pcap
 File name:           /tmp/part4-sensor.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
@@ -143,96 +144,97 @@ Packet size limit:   file hdr: 262144 bytes
 Number of packets:   150 k
 File size:           22 MB
 Data size:           20 MB
-Capture duration:    231.544267 seconds
-First packet time:   2026-12-26 20:25:05.700834
-Last packet time:    2026-12-26 20:28:57.245101
-Data byte rate:      86 kBps
+Capture duration:    284.051815 seconds
+First packet time:   2026-12-26 21:33:51.535097
+Last packet time:    2026-12-26 21:38:35.586912
+Data byte rate:      70 kBps
 ### stop engines
---- snort alerts: 250 lines
-12/26-20:25:28.101786  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42698 -> 192.168.56.20:80
-12/26-20:25:28.345660  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42704 -> 192.168.56.20:80
-12/26-20:25:28.656920  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42706 -> 192.168.56.20:80
-12/26-20:25:28.945293  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42722 -> 192.168.56.20:80
-12/26-20:25:29.091602  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42734 -> 192.168.56.20:80
-12/26-20:25:29.299127  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42738 -> 192.168.56.20:80
-12/26-20:25:29.405053  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42750 -> 192.168.56.20:80
-12/26-20:25:29.783242  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42754 -> 192.168.56.20:80
-12/26-20:25:30.034343  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42762 -> 192.168.56.20:80
-12/26-20:25:30.221805  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42766 -> 192.168.56.20:80
-12/26-20:25:30.408121  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42774 -> 192.168.56.20:80
-12/26-20:25:30.416545  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
-12/26-20:25:30.416545  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
-12/26-20:25:30.565164  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
-12/26-20:25:30.568820  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42796 -> 192.168.56.20:80
-12/26-20:25:30.574325  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42810 -> 192.168.56.20:80
-12/26-20:25:30.755561  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42816 -> 192.168.56.20:80
-12/26-20:25:30.946213  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
-12/26-20:25:31.133865  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
-12/26-20:25:31.136203  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
-12/26-20:25:31.137870  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
-12/26-20:25:31.139407  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
-12/26-20:25:31.141387  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
-12/26-20:25:34.730400  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42505 -> 192.168.56.20:22
-12/26-20:25:34.733651  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45763 -> 192.168.56.20:80
-12/26-20:25:34.733651  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:33269 -> 192.168.56.20:445
-12/26-20:25:34.735329  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:43727 -> 192.168.56.20:8080
-12/26-20:25:34.738727  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:44735 -> 192.168.56.20:21
-12/26-20:25:35.499493  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:38017 -> 192.168.56.20:445
-12/26-20:25:36.341505  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:37907 -> 192.168.56.20:445
-12/26-20:25:36.406718  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42475 -> 192.168.56.20:445
-12/26-20:25:36.439633  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:46599 -> 192.168.56.20:445
-12/26-20:25:36.560735  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:38171 -> 192.168.56.20:80
-12/26-20:25:36.608823  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42312 -> 192.168.56.20:22
-12/26-20:25:45.005502  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:39593 -> 192.168.56.20:8080
-12/26-20:25:45.074447  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44783 -> 192.168.56.10:4446
-12/26-20:26:50.841870  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Priority: 0] {TCP} 192.168.56.20:42316 -> 192.168.56.10:4445
-12/26-20:28:06.487654  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Priority: 0] {TCP} 192.168.56.20:58925 -> 192.168.56.10:9001
-12/26-20:28:06.489701  [**] [1:2000024:1] MS3LAB exfiltration marker leaving the segment [**] [Priority: 0] {TCP} 192.168.56.20:58925 -> 192.168.56.10:9001
-12/26-20:28:52.970390  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44788 -> 192.168.56.10:4446
---- suricata fast.log: 250 lines
-12/26/2026-20:25:28.101786  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42698 -> 192.168.56.20:80
-12/26/2026-20:25:28.345660  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42704 -> 192.168.56.20:80
-12/26/2026-20:25:28.656920  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42706 -> 192.168.56.20:80
-12/26/2026-20:25:28.945293  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42722 -> 192.168.56.20:80
-12/26/2026-20:25:29.091602  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42734 -> 192.168.56.20:80
-12/26/2026-20:25:29.299127  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42738 -> 192.168.56.20:80
-12/26/2026-20:25:29.405053  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42750 -> 192.168.56.20:80
-12/26/2026-20:25:29.783242  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42754 -> 192.168.56.20:80
-12/26/2026-20:25:30.034343  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42762 -> 192.168.56.20:80
-12/26/2026-20:25:30.221805  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42766 -> 192.168.56.20:80
-12/26/2026-20:25:30.408121  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42774 -> 192.168.56.20:80
-12/26/2026-20:25:30.416545  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
-12/26/2026-20:25:30.566719  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
-12/26/2026-20:25:30.568820  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42796 -> 192.168.56.20:80
-12/26/2026-20:25:30.574325  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42810 -> 192.168.56.20:80
-12/26/2026-20:25:30.755561  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42816 -> 192.168.56.20:80
-12/26/2026-20:25:30.755561  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42816 -> 192.168.56.20:80
-12/26/2026-20:25:30.946213  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
-12/26/2026-20:25:31.135694  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
-12/26/2026-20:25:31.137870  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
-12/26/2026-20:25:31.137870  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
-12/26/2026-20:25:31.140478  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
-12/26/2026-20:25:31.143306  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
-12/26/2026-20:25:34.730400  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42505 -> 192.168.56.20:22
-12/26/2026-20:25:34.733651  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45763 -> 192.168.56.20:80
-12/26/2026-20:25:34.733651  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:33269 -> 192.168.56.20:445
-12/26/2026-20:25:34.735329  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:43727 -> 192.168.56.20:8080
-12/26/2026-20:25:34.738727  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44735 -> 192.168.56.20:21
-12/26/2026-20:25:35.499493  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38017 -> 192.168.56.20:445
-12/26/2026-20:25:36.341505  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:37907 -> 192.168.56.20:445
-12/26/2026-20:25:36.406718  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42475 -> 192.168.56.20:445
-12/26/2026-20:25:36.439633  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:46599 -> 192.168.56.20:445
-12/26/2026-20:25:36.560735  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38171 -> 192.168.56.20:80
-12/26/2026-20:25:36.608823  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42312 -> 192.168.56.20:22
-12/26/2026-20:25:45.005502  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:39593 -> 192.168.56.20:8080
-12/26/2026-20:25:45.074447  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:44783 -> 192.168.56.10:4446
-12/26/2026-20:26:50.841870  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:42316 -> 192.168.56.10:4445
-12/26/2026-20:28:06.487654  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:58925 -> 192.168.56.10:9001
-12/26/2026-20:28:06.491105  [**] [1:2000024:1] MS3LAB exfiltration marker leaving the segment [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:58925 -> 192.168.56.10:9001
-12/26/2026-20:28:52.970390  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:44788 -> 192.168.56.10:4446
+--- snort alerts: 251 lines
+12/26-21:34:31.185508  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45592 -> 192.168.56.20:80
+12/26-21:34:31.523028  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45594 -> 192.168.56.20:80
+12/26-21:34:31.861683  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45596 -> 192.168.56.20:80
+12/26-21:34:32.171103  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45598 -> 192.168.56.20:80
+12/26-21:34:32.435395  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45604 -> 192.168.56.20:80
+12/26-21:34:32.783373  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45606 -> 192.168.56.20:80
+12/26-21:34:33.157830  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45614 -> 192.168.56.20:80
+12/26-21:34:33.278331  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45620 -> 192.168.56.20:80
+12/26-21:34:33.614513  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45632 -> 192.168.56.20:80
+12/26-21:34:33.997049  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45636 -> 192.168.56.20:80
+12/26-21:34:34.337815  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45646 -> 192.168.56.20:80
+12/26-21:34:34.617140  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45658 -> 192.168.56.20:80
+12/26-21:34:34.621769  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45672 -> 192.168.56.20:80
+12/26-21:34:35.057240  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:45672 -> 192.168.56.20:80
+12/26-21:34:35.065852  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45682 -> 192.168.56.20:80
+12/26-21:34:35.071050  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45684 -> 192.168.56.20:80
+12/26-21:34:35.450930  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45698 -> 192.168.56.20:80
+12/26-21:34:35.763391  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45706 -> 192.168.56.20:80
+12/26-21:34:36.056047  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:45706 -> 192.168.56.20:80
+12/26-21:34:36.064457  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:45706 -> 192.168.56.20:80
+12/26-21:34:36.078366  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49460 -> 192.168.56.20:80
+12/26-21:34:36.079466  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49460 -> 192.168.56.20:80
+12/26-21:34:36.083570  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49460 -> 192.168.56.20:80
+12/26-21:34:42.316750  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:34533 -> 192.168.56.20:22
+12/26-21:34:42.316751  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:44457 -> 192.168.56.20:80
+12/26-21:34:42.318524  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:44411 -> 192.168.56.20:445
+12/26-21:34:42.326349  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:43457 -> 192.168.56.20:21
+12/26-21:34:42.326349  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:45915 -> 192.168.56.20:8080
+12/26-21:34:43.464242  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:37209 -> 192.168.56.20:445
+12/26-21:34:54.919580  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:37529 -> 192.168.56.20:445
+12/26-21:34:55.073392  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:38585 -> 192.168.56.20:445
+12/26-21:34:55.112360  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:41801 -> 192.168.56.20:445
+12/26-21:34:55.335232  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42687 -> 192.168.56.20:80
+12/26-21:34:55.434056  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:51292 -> 192.168.56.20:22
+12/26-21:35:08.246856  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:34259 -> 192.168.56.20:8080
+12/26-21:35:08.377253  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44641 -> 192.168.56.10:4446
+12/26-21:36:14.167628  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Priority: 0] {TCP} 192.168.56.20:52968 -> 192.168.56.10:4445
+12/26-21:37:29.875224  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Priority: 0] {TCP} 192.168.56.20:36455 -> 192.168.56.10:9001
+12/26-21:37:29.878153  [**] [1:2000024:1] MS3LAB exfiltration marker leaving the segment [**] [Priority: 0] {TCP} 192.168.56.20:36455 -> 192.168.56.10:9001
+12/26-21:38:16.499288  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44646 -> 192.168.56.10:4446
+--- suricata fast.log: 251 lines
+12/26/2026-21:34:31.185508  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45592 -> 192.168.56.20:80
+12/26/2026-21:34:31.523028  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45594 -> 192.168.56.20:80
+12/26/2026-21:34:31.861683  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45596 -> 192.168.56.20:80
+12/26/2026-21:34:32.171103  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45598 -> 192.168.56.20:80
+12/26/2026-21:34:32.435395  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45604 -> 192.168.56.20:80
+12/26/2026-21:34:32.783373  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45606 -> 192.168.56.20:80
+12/26/2026-21:34:33.157830  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45614 -> 192.168.56.20:80
+12/26/2026-21:34:33.278331  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45620 -> 192.168.56.20:80
+12/26/2026-21:34:33.614513  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45632 -> 192.168.56.20:80
+12/26/2026-21:34:33.997049  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45636 -> 192.168.56.20:80
+12/26/2026-21:34:34.337815  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45646 -> 192.168.56.20:80
+12/26/2026-21:34:34.617140  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45658 -> 192.168.56.20:80
+12/26/2026-21:34:34.621769  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45672 -> 192.168.56.20:80
+12/26/2026-21:34:35.061567  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45672 -> 192.168.56.20:80
+12/26/2026-21:34:35.065852  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45682 -> 192.168.56.20:80
+12/26/2026-21:34:35.071050  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45684 -> 192.168.56.20:80
+12/26/2026-21:34:35.450930  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45698 -> 192.168.56.20:80
+12/26/2026-21:34:35.763391  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45706 -> 192.168.56.20:80
+12/26/2026-21:34:36.063105  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45706 -> 192.168.56.20:80
+12/26/2026-21:34:36.074744  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45706 -> 192.168.56.20:80
+12/26/2026-21:34:36.078366  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:49460 -> 192.168.56.20:80
+12/26/2026-21:34:36.082620  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:49460 -> 192.168.56.20:80
+12/26/2026-21:34:36.093039  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:49460 -> 192.168.56.20:80
+12/26/2026-21:34:42.316751  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44457 -> 192.168.56.20:80
+12/26/2026-21:34:42.316750  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:34533 -> 192.168.56.20:22
+12/26/2026-21:34:42.318524  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:44411 -> 192.168.56.20:445
+12/26/2026-21:34:42.326349  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:45915 -> 192.168.56.20:8080
+12/26/2026-21:34:42.326349  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:43457 -> 192.168.56.20:21
+12/26/2026-21:34:43.464242  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:37209 -> 192.168.56.20:445
+12/26/2026-21:34:54.919580  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:37529 -> 192.168.56.20:445
+12/26/2026-21:34:55.073392  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:38585 -> 192.168.56.20:445
+12/26/2026-21:34:55.112360  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:41801 -> 192.168.56.20:445
+12/26/2026-21:34:55.335232  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:42687 -> 192.168.56.20:80
+12/26/2026-21:34:55.434056  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:51292 -> 192.168.56.20:22
+12/26/2026-21:35:08.246856  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.10:34259 -> 192.168.56.20:8080
+12/26/2026-21:35:08.377253  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:44641 -> 192.168.56.10:4446
+12/26/2026-21:36:14.167628  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:52968 -> 192.168.56.10:4445
+12/26/2026-21:37:29.875224  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:36455 -> 192.168.56.10:9001
+12/26/2026-21:37:29.880754  [**] [1:2000024:1] MS3LAB exfiltration marker leaving the segment [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:36455 -> 192.168.56.10:9001
+12/26/2026-21:38:16.499288  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Classification: (null)] [Priority: 3] {TCP} 192.168.56.20:44646 -> 192.168.56.10:4446
 --- zeek logs
 /tmp/ids/capture_loss.log
 /tmp/ids/conn.log
+/tmp/ids/dns.log
 /tmp/ids/fast.log
 /tmp/ids/files.log
 /tmp/ids/ftp.log
@@ -240,49 +242,48 @@ Data byte rate:      86 kBps
 /tmp/ids/known_hosts.log
 /tmp/ids/known_services.log
 /tmp/ids/loaded_scripts.log
-/tmp/ids/notice.log
 --- zeek notice.log
-1798316713.994909	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.220865	CYiB7i3KxtKKhQUB93	192.168.56.10	48820	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/details.idc	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.350504	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/iisadmin/bdir.htr	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.351954	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/iisadmin/ism.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.353468	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/tools/ctss.idc	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.362454	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/no-such-file.pl	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.387564	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/Carello/Carello.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.390523	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/tools/dsnform.exe	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.392914	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/tools/dsnform	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.402896	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/httpodbc.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.404813	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/proxy/w3proxy.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.409145	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/root.exe?/c+dir+c:\\+/OG	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.412950	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/author.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.414716	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/filesize.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.416369	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/filetime.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.417894	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/queryhit.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.419538	Cs19Cg2wJqaXj715g8	192.168.56.10	48832	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/simple.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.486390	C83PBG3O9949o2NDK1	192.168.56.10	48850	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/cpshost.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.487752	C83PBG3O9949o2NDK1	192.168.56.10	48850	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/repost.asp	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798316715.980867	CRGNRahHsgHJTupr6	192.168.56.10	48894	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/db4web_c.exe/dbdirname/c%3A%5CWindows/win.ini	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320845.616722	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320847.851500	C35WCf2zLPmqxxczyb	192.168.56.10	48214	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/details.idc	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.085971	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/iisadmin/bdir.htr	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.090881	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/iisadmin/ism.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.093279	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/tools/ctss.idc	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.126503	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/no-such-file.pl	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.159887	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/Carello/Carello.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.166618	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/tools/dsnform.exe	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.168971	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/tools/dsnform	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.182396	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/httpodbc.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.188470	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/proxy/w3proxy.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.193993	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/root.exe?/c+dir+c:\\+/OG	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.198296	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/author.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.200242	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/filesize.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.202292	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/filetime.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.204392	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/queryhit.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.206301	C87Yos847JRBXbBF3	192.168.56.10	48216	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/samples/search/simple.idq	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.338436	Cv1Mgq34xUJjRaOs2k	192.168.56.10	48244	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/cpshost.dll	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320848.340913	Cv1Mgq34xUJjRaOs2k	192.168.56.10	48244	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/repost.asp	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798320849.303404	CEJfrd2RGxgWUvv2X2	192.168.56.10	48302	192.168.56.20	80	-	-	-	tcp	MS3LAB::Jenkins_Script_Console	Jenkins script console request: GET /scripts/db4web_c.exe/dbdirname/c%3A%5CWindows/win.ini	-	192.168.56.10	192.168.56.20	80	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
 --- zeek http.log (first rows)
-1798316713.765690	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	1	GET	192.168.56.20	/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	1554	200	OK	-	-	(empty)	-	-	-	-	-	-	FuKNX52fw5padlPKs5	-	text/html
-1798316713.927462	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	2	GET	192.168.56.20	/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	1554	200	OK	-	-	(empty)	-	-	-	-	-	-	F5owTOszogPDTeQS5	-	text/html
-1798316713.930336	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	3	GET	192.168.56.20	/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	1554	200	OK	-	-	(empty)	-	-	-	-	-	-	F4zMte3qApJ355AUSc	-	text/html
-1798316713.934723	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	4	GET	192.168.56.20	/server-status	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	293	403	Forbidden	-	-	(empty)	-	-	-	-	-	-	FgjwZT1LRJKGTZF66l	-	text/html
-1798316713.938958	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	5	GET	192.168.56.20	/icons/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	286	403	Forbidden	-	-	(empty)	-	-	-	-	-	-	FgTPkn2iYXmKIucQ8h	-	text/html
-1798316713.948434	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	6	GET	192.168.56.20	/trace.axd	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	285	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FNumNj1uqrC5PPkNjj	-	text/html
-1798316713.952397	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	7	GET	192.168.56.20	/nosuchfile.asp	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	290	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FSYSo2cOlOosYwkv4	-	text/html
-1798316713.953905	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	8	GET	192.168.56.20	/nosuchfile.aspx	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	291	404	Not Found	-	-	(empty)	-	-	-	-	-	-	Fltsyg3bzOEpQd5CP	-	text/html
-1798316713.955246	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	9	GET	192.168.56.20	/localstart.asp	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	290	404	Not Found	-	-	(empty)	-	-	-	-	-	-	Fzab8j20q82QGn3xng	-	text/html
-1798316713.956765	CJsrSbXw2rPZf6Gkl	192.168.56.10	51036	192.168.56.20	80	10	GET	192.168.56.20	/docs/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	281	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FJJ3GK3CwHI7FAVOp6	-	text/html
--rw-r--r-- 1 root root     415 Dec 26 20:29 smb_mapping.log
--rw-r--r-- 1 root root   38135 Dec 26 20:29 snort-alerts.txt
--rw-r--r-- 1 root root       0 Dec 26 20:29 snort-run.log
--rw-r--r-- 1 root root    1398 Dec 26 20:29 software.log
--rw-r--r-- 1 root root    1073 Dec 26 20:29 ssh.log
--rw-r--r-- 1 root root     857 Dec 26 20:29 stats.log
--rw-r--r-- 1 root root       0 Dec 26 20:29 suricata-alerts.txt
--rw-r--r-- 1 root root    3005 Dec 26 20:29 suricata-run.log
--rw-r--r-- 1 root root    2742 Dec 26 20:29 weird.log
--rw-r--r-- 1 root root     173 Dec 26 20:29 zeek-run.log
+1798320845.297636	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	1	GET	192.168.56.20	/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	1552	200	OK	-	-	(empty)	-	-	-	-	-	-	F3Uygj2xWXFon9Of59	-	text/html
+1798320845.472374	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	2	GET	192.168.56.20	/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	1552	200	OK	-	-	(empty)	-	-	-	-	-	-	FdOX5j13VWQsi4WzXa	-	text/html
+1798320845.476440	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	3	GET	192.168.56.20	/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	1552	200	OK	-	-	(empty)	-	-	-	-	-	-	FQPxhi4FfIlcDLjxPe	-	text/html
+1798320845.482018	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	4	GET	192.168.56.20	/server-status	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	293	403	Forbidden	-	-	(empty)	-	-	-	-	-	-	FCrBLv6eaDzBprwb1	-	text/html
+1798320845.484414	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	5	GET	192.168.56.20	/icons/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	286	403	Forbidden	-	-	(empty)	-	-	-	-	-	-	FFInFO2uZ9CZxM29qa	-	text/html
+1798320845.499226	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	6	GET	192.168.56.20	/trace.axd	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	285	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FqNGCo4XR5OTF7Ezh9	-	text/html
+1798320845.503825	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	7	GET	192.168.56.20	/nosuchfile.asp	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	290	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FJrEnr2Xcja2Shg2Uh	-	text/html
+1798320845.506366	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	8	GET	192.168.56.20	/nosuchfile.aspx	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	291	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FAPef20L1PxdeDq1b	-	text/html
+1798320845.508442	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	9	GET	192.168.56.20	/localstart.asp	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	290	404	Not Found	-	-	(empty)	-	-	-	-	-	-	FwIbAk36phcxJy7Bx2	-	text/html
+1798320845.510623	CUd9AN3HIM2b8YWiV7	192.168.56.10	57168	192.168.56.20	80	10	GET	192.168.56.20	/docs/	-	1.1	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6280.45 Safari/537.36	-	0	281	404	Not Found	-	-	(empty)	-	-	-	-	-	-	Fvg4fQbevTCwQkWDk	-	text/html
+-rw-r--r-- 1 root root     415 Dec 26 21:38 smb_mapping.log
+-rw-r--r-- 1 root root   38280 Dec 26 21:38 snort-alerts.txt
+-rw-r--r-- 1 root root       0 Dec 26 21:38 snort-run.log
+-rw-r--r-- 1 root root    1371 Dec 26 21:38 software.log
+-rw-r--r-- 1 root root    1074 Dec 26 21:38 ssh.log
+-rw-r--r-- 1 root root     949 Dec 26 21:38 stats.log
+-rw-r--r-- 1 root root       0 Dec 26 21:38 suricata-alerts.txt
+-rw-r--r-- 1 root root    3007 Dec 26 21:38 suricata-run.log
+-rw-r--r-- 1 root root    2612 Dec 26 21:38 weird.log
+-rw-r--r-- 1 root root     178 Dec 26 21:38 zeek-run.log
 bash: /tmp/zeek-txt.sh: No such file or directory
 chmod: cannot access '/tmp/ids4/logs-zeek.txt': No such file or directory
 scp: /tmp/ids4/logs-zeek.txt: No such file or directory
@@ -292,4 +293,4 @@ scp: /tmp/ids4/logs-zeek.txt: No such file or directory
 scp: /tmp/ids4/logs-zeek.txt: No such file or directory
 scp: /tmp/ids4/logs-zeek.txt: No such file or directory
 [rget sens /tmp/ids4/logs-zeek.txt failed]
--rw-rw-r-- 1 lab lab 2733006 Dec 26 20:30 /tmp/ids4-zeek.tgz
+-rw-rw-r-- 1 lab lab 2518725 Dec 26 21:39 /tmp/ids4-zeek.tgz

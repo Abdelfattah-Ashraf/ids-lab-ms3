@@ -23,6 +23,7 @@ No active sessions.
 resource (/tmp/p2/drb.rc)> exit -y
 
 === all sessions across the consoles ===
-[*] Meterpreter session 1 opened (192.168.56.10:4446 -> 192.168.56.20:44753) at 2026-12-26 15:09:42 -0500
-[*] SSH session 1 opened (192.168.56.10:36193 -> 192.168.56.20:22) at 2026-12-26 15:08:51 -0500
+[*] Meterpreter session 1 opened (192.168.56.10:4446 -> 192.168.56.20:44607) at 2026-12-26 16:16:18 -0500
+[*] Command shell session 1 opened (192.168.56.10:4449 -> 192.168.56.20:45648) at 2026-12-26 16:18:23 -0500
+[*] SSH session 1 opened (192.168.56.10:42231 -> 192.168.56.20:22) at 2026-12-26 16:15:16 -0500
 === END PART 2 ===

