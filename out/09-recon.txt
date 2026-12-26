@@ -1,44 +1,48 @@
 ### target interfaces
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
           inet addr:172.17.0.1  Bcast:172.17.255.255  Mask:255.255.0.0
-eth0      Link encap:Ethernet  HWaddr 08:00:27:5f:a4:0f  
+eth0      Link encap:Ethernet  HWaddr 08:00:27:c9:74:86  
           inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
-eth1      Link encap:Ethernet  HWaddr 08:00:27:92:67:65  
+eth1      Link encap:Ethernet  HWaddr 08:00:27:87:07:8e  
           inet addr:192.168.56.20  Bcast:192.168.56.255  Mask:255.255.255.0
           inet addr:127.0.0.1  Mask:255.0.0.0
 ### listening sockets on the target
 Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
 State      Recv-Q Send-Q        Local Address:Port          Peer Address:Port 
-LISTEN     0      32                        *:21                       *:*      users:(("proftpd",1280,0))
-LISTEN     0      128                       *:22                       *:*      users:(("sshd",1163,3))
-LISTEN     0      128                       *:47862                    *:*      users:(("rpc.statd",629,8))
-LISTEN     0      128                       *:631                      *:*      users:(("cupsd",1840,10))
-LISTEN     0      128               127.0.0.1:3000                     *:*      users:(("nodejs",1196,11))
+LISTEN     0      32                        *:21                       *:*      users:(("proftpd",1288,0))
+LISTEN     0      128                       *:22                       *:*      users:(("sshd",1166,3))
+LISTEN     0      128                       *:631                      *:*      users:(("cupsd",1855,10))
+LISTEN     0      128               127.0.0.1:3000                     *:*      users:(("nodejs",1194,11))
 LISTEN     0      50                        *:445                      *:*      users:(("smbd",795,34))
-LISTEN     0      1                 127.0.0.1:32000                    *:*      users:(("java",1528,4))
-LISTEN     0      5                         *:8067                     *:*      users:(("ircd",1294,2))
-LISTEN     0      5                         *:6697                     *:*      users:(("ircd",1294,3))
-LISTEN     0      50                        *:3306                     *:*      users:(("mysqld",1167,10))
-LISTEN     0      5                         *:6667                     *:*      users:(("ircd",1294,1))
+LISTEN     0      1                 127.0.0.1:32000                    *:*      users:(("java",1542,4))
+LISTEN     0      5                         *:8067                     *:*      users:(("ircd",1309,2))
+LISTEN     0      5                         *:6697                     *:*      users:(("ircd",1309,3))
+LISTEN     0      50                        *:3306                     *:*      users:(("mysqld",1168,10))
+LISTEN     0      5                         *:6667                     *:*      users:(("ircd",1309,1))
 LISTEN     0      50                        *:139                      *:*      users:(("smbd",795,35))
-LISTEN     0      128                       *:3500                     *:*      users:(("ruby2.3",1593,8))
-LISTEN     0      128                       *:111                      *:*      users:(("rpcbind",591,8))
-LISTEN     0      128                      :::22                      :::*      users:(("sshd",1163,4))
-LISTEN     0      128                      :::631                     :::*      users:(("cupsd",1840,11))
-LISTEN     0      128                      :::53820                   :::*      users:(("rpc.statd",629,10))
+LISTEN     0      128                       *:3500                     *:*      users:(("ruby2.3",1642,8))
+LISTEN     0      128                       *:54092                    *:*      users:(("rpc.statd",663,8))
+LISTEN     0      128                       *:111                      *:*      users:(("rpcbind",626,8))
+LISTEN     0      128                      :::22                      :::*      users:(("sshd",1166,4))
+LISTEN     0      128                      :::631                     :::*      users:(("cupsd",1855,11))
 LISTEN     0      50                       :::445                     :::*      users:(("smbd",795,32))
+LISTEN     0      128                      :::45604                   :::*      users:(("rpc.statd",663,10))
 LISTEN     0      50                       :::139                     :::*      users:(("smbd",795,33))
-LISTEN     0      128                      :::111                     :::*      users:(("rpcbind",591,11))
-LISTEN     0      50                       :::8080                    :::*      users:(("java",1528,406))
-LISTEN     0      128                      :::80                      :::*      users:(("apache2",1796,4),("apache2",1795,4),("apache2",1775,4),("apache2",1631,4),("apache2",1630,4),("apache2",1629,4),("apache2",1628,4),("apache2",1627,4),("apache2",1613,4))
+LISTEN     0      128                      :::111                     :::*      users:(("rpcbind",626,11))
+LISTEN     0      50                       :::8080                    :::*      users:(("java",1542,406))
+LISTEN     0      128                      :::80                      :::*      users:(("apache2",1823,4),("apache2",1822,4),("apache2",1819,4),("apache2",1631,4),("apache2",1629,4),("apache2",1628,4),("apache2",1627,4),("apache2",1625,4),("apache2",1616,4))
 ### full tcp scan with versions
-[rsh kali try 1 rc=124: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
-[rsh kali try 2 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
-[rsh kali try 3 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
-Timeout, server 127.0.0.1 not responding.
+# Nmap 7.991 scan initiated Sat Dec 26 02:22:21 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -p- -T4 --min-rate 800 --max-retries 2 -oN /tmp/recon-nmap.txt 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up (0.25s latency).
+All 65535 scanned ports on 192.168.56.20 are in ignored states.
+Not shown: 37281 filtered tcp ports (no-response), 28254 filtered tcp ports (net-unreach)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 26 02:24:33 2026 -- 1 IP address (1 host up) scanned in 132.57 seconds
 ### http probes
-[rsh kali try 1 rc=255: ssh: connect to host 127.0.0.1 port 2222: Connection timed out]
+[rsh kali try 1 rc=28: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
 [rsh kali try 2 rc=28: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
 [rsh kali try 3 rc=28: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
