@@ -1,285 +1,250 @@
-12/26-19:15:55.077309  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:80
-12/26-19:15:55.077309  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:22
-12/26-19:15:55.079940  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:21
-12/26-19:15:55.079996  [**] [1:2000008:1] MS3LAB NetBIOS session connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:139
-12/26-19:15:55.079996  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:8080
-12/26-19:15:55.079996  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:23
-12/26-19:15:55.080067  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:445
-12/26-19:15:55.263122  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:4446
-12/26-19:15:59.059915  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:6697
-12/26-19:16:00.004495  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:60970
-12/26-19:16:00.065493  [**] [1:2000006:1] MS3LAB connection to the Jenkins console on 8484 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:8484
-12/26-19:16:00.460454  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:9001
-12/26-19:16:02.751797  [**] [1:2000007:1] MS3LAB connection to the Ruby DRb service on 9000 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:9000
-12/26-19:16:03.111464  [**] [1:2000020:1] MS3LAB connection to reverse shell port 4444 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:4444
-12/26-19:16:04.557001  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:4445
-12/26-19:16:05.002144  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:45802
-12/26-19:16:05.117625  [**] [1:2000028:1] MS3LAB UnrealIRCd service connection on 6667 [**] [Priority: 0] {TCP} 192.168.56.10:49222 -> 192.168.56.20:6667
-12/26-19:16:07.696969  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58818 -> 192.168.56.20:80
-12/26-19:16:07.948285  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58834 -> 192.168.56.20:80
-12/26-19:16:07.952753  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58844 -> 192.168.56.20:80
-12/26-19:16:07.956782  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58856 -> 192.168.56.20:80
-12/26-19:16:07.961294  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58870 -> 192.168.56.20:80
-12/26-19:16:07.965104  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:58870 -> 192.168.56.20:80
-12/26-19:16:07.970432  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:58870 -> 192.168.56.20:80
-12/26-19:16:07.976484  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58874 -> 192.168.56.20:80
-12/26-19:16:07.979694  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:58874 -> 192.168.56.20:80
-12/26-19:16:07.988873  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58876 -> 192.168.56.20:80
-12/26-19:16:07.992247  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:58876 -> 192.168.56.20:80
-12/26-19:16:07.996132  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58886 -> 192.168.56.20:80
-12/26-19:16:08.255668  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58902 -> 192.168.56.20:80
-12/26-19:16:08.514161  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58906 -> 192.168.56.20:80
-12/26-19:16:08.780594  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58912 -> 192.168.56.20:80
-12/26-19:16:09.057007  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58914 -> 192.168.56.20:80
-12/26-19:16:09.389580  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58924 -> 192.168.56.20:80
-12/26-19:16:09.575114  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58932 -> 192.168.56.20:80
-12/26-19:16:09.580981  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58942 -> 192.168.56.20:80
-12/26-19:16:09.584031  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:58942 -> 192.168.56.20:80
-12/26-19:16:09.588609  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58944 -> 192.168.56.20:80
-12/26-19:16:09.594494  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58958 -> 192.168.56.20:80
-12/26-19:16:09.628602  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:58958 -> 192.168.56.20:80
-12/26-19:16:09.909737  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58962 -> 192.168.56.20:80
-12/26-19:16:10.596432  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58974 -> 192.168.56.20:80
-12/26-19:16:10.609704  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58984 -> 192.168.56.20:80
-12/26-19:16:11.223479  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:58998 -> 192.168.56.20:80
-12/26-19:16:11.554947  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59006 -> 192.168.56.20:80
-12/26-19:16:11.731027  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59016 -> 192.168.56.20:80
-12/26-19:16:11.736642  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59032 -> 192.168.56.20:80
-12/26-19:16:11.790743  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59046 -> 192.168.56.20:80
-12/26-19:16:11.904689  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59046 -> 192.168.56.20:80
-12/26-19:16:11.909814  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59046 -> 192.168.56.20:80
-12/26-19:16:12.122480  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59058 -> 192.168.56.20:80
-12/26-19:16:12.176134  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59060 -> 192.168.56.20:80
-12/26-19:16:12.276943  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59070 -> 192.168.56.20:80
-12/26-19:16:12.301824  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59070 -> 192.168.56.20:80
-12/26-19:16:12.771584  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59076 -> 192.168.56.20:80
-12/26-19:16:12.829952  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59082 -> 192.168.56.20:80
-12/26-19:16:12.840102  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59090 -> 192.168.56.20:80
-12/26-19:16:12.845746  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:59094 -> 192.168.56.20:80
-12/26-19:16:12.968643  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59094 -> 192.168.56.20:80
-12/26-19:16:12.974293  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59094 -> 192.168.56.20:80
-12/26-19:16:13.728255  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59094 -> 192.168.56.20:80
-12/26-19:16:13.816280  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:59094 -> 192.168.56.20:80
-12/26-19:16:15.043259  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36578 -> 192.168.56.20:80
-12/26-19:16:15.102802  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36578 -> 192.168.56.20:80
-12/26-19:16:15.346584  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36588 -> 192.168.56.20:80
-12/26-19:16:15.693325  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36592 -> 192.168.56.20:80
-12/26-19:16:15.953942  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36592 -> 192.168.56.20:80
-12/26-19:16:15.962972  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36604 -> 192.168.56.20:80
-12/26-19:16:16.070064  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36606 -> 192.168.56.20:80
-12/26-19:16:16.375081  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36606 -> 192.168.56.20:80
-12/26-19:16:16.377959  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.379397  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.550904  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.552426  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.554189  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.557726  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.561979  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.561980  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.566633  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.571144  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.577624  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.582802  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.587034  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.588996  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.639837  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.640625  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.643766  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.648061  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.654006  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.654006  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.657760  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.665806  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.672741  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.677507  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.677507  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.683123  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:36620 -> 192.168.56.20:80
-12/26-19:16:16.732059  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36632 -> 192.168.56.20:80
-12/26-19:16:17.120264  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36640 -> 192.168.56.20:80
-12/26-19:16:17.160066  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36648 -> 192.168.56.20:80
-12/26-19:16:17.508043  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36662 -> 192.168.56.20:80
-12/26-19:16:17.820699  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36664 -> 192.168.56.20:80
-12/26-19:16:18.253895  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36668 -> 192.168.56.20:80
-12/26-19:16:18.568736  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36680 -> 192.168.56.20:80
-12/26-19:16:18.905696  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36690 -> 192.168.56.20:80
-12/26-19:16:19.196172  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36700 -> 192.168.56.20:80
-12/26-19:16:19.205516  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36710 -> 192.168.56.20:80
-12/26-19:16:19.210243  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36718 -> 192.168.56.20:80
-12/26-19:16:19.217181  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36720 -> 192.168.56.20:80
-12/26-19:16:19.225402  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36724 -> 192.168.56.20:80
-12/26-19:16:19.233398  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36734 -> 192.168.56.20:80
-12/26-19:16:19.241370  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36750 -> 192.168.56.20:80
-12/26-19:16:19.246435  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36754 -> 192.168.56.20:80
-12/26-19:16:19.250715  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36770 -> 192.168.56.20:80
-12/26-19:16:19.257578  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36778 -> 192.168.56.20:80
-12/26-19:16:19.261461  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:36780 -> 192.168.56.20:80
-12/26-19:16:19.261461  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36780 -> 192.168.56.20:80
-12/26-19:16:19.265930  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36790 -> 192.168.56.20:80
-12/26-19:16:19.275514  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36806 -> 192.168.56.20:80
-12/26-19:16:19.281019  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36818 -> 192.168.56.20:80
-12/26-19:16:19.506596  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36832 -> 192.168.56.20:80
-12/26-19:16:19.512825  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36846 -> 192.168.56.20:80
-12/26-19:16:19.522051  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36856 -> 192.168.56.20:80
-12/26-19:16:19.528941  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36858 -> 192.168.56.20:80
-12/26-19:16:19.537911  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36872 -> 192.168.56.20:80
-12/26-19:16:19.540831  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36876 -> 192.168.56.20:80
-12/26-19:16:19.547244  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36878 -> 192.168.56.20:80
-12/26-19:16:19.550677  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36884 -> 192.168.56.20:80
-12/26-19:16:19.561581  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36892 -> 192.168.56.20:80
-12/26-19:16:19.587173  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36900 -> 192.168.56.20:80
-12/26-19:16:19.593789  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36908 -> 192.168.56.20:80
-12/26-19:16:19.599620  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36916 -> 192.168.56.20:80
-12/26-19:16:19.603772  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36922 -> 192.168.56.20:80
-12/26-19:16:19.610127  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36936 -> 192.168.56.20:80
-12/26-19:16:19.621531  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36940 -> 192.168.56.20:80
-12/26-19:16:19.628553  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36952 -> 192.168.56.20:80
-12/26-19:16:19.634512  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36960 -> 192.168.56.20:80
-12/26-19:16:19.640756  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36970 -> 192.168.56.20:80
-12/26-19:16:19.647990  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36976 -> 192.168.56.20:80
-12/26-19:16:19.654713  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36990 -> 192.168.56.20:80
-12/26-19:16:19.663564  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37006 -> 192.168.56.20:80
-12/26-19:16:19.670296  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37022 -> 192.168.56.20:80
-12/26-19:16:19.676839  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37036 -> 192.168.56.20:80
-12/26-19:16:19.683519  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37048 -> 192.168.56.20:80
-12/26-19:16:19.690808  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37058 -> 192.168.56.20:80
-12/26-19:16:19.700181  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37066 -> 192.168.56.20:80
-12/26-19:16:19.705652  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37076 -> 192.168.56.20:80
-12/26-19:16:19.712609  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37078 -> 192.168.56.20:80
-12/26-19:16:19.717305  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37080 -> 192.168.56.20:80
-12/26-19:16:19.723777  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37088 -> 192.168.56.20:80
-12/26-19:16:19.730571  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37102 -> 192.168.56.20:80
-12/26-19:16:19.737671  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37104 -> 192.168.56.20:80
-12/26-19:16:19.776452  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37120 -> 192.168.56.20:80
-12/26-19:16:19.780652  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37124 -> 192.168.56.20:80
-12/26-19:16:19.784372  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37134 -> 192.168.56.20:80
-12/26-19:16:19.792552  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37138 -> 192.168.56.20:80
-12/26-19:16:19.794084  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37142 -> 192.168.56.20:80
-12/26-19:16:19.798879  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37148 -> 192.168.56.20:80
-12/26-19:16:19.803884  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37164 -> 192.168.56.20:80
-12/26-19:16:19.807545  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37176 -> 192.168.56.20:80
-12/26-19:16:19.810569  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37180 -> 192.168.56.20:80
-12/26-19:16:19.817411  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37182 -> 192.168.56.20:80
-12/26-19:16:19.820559  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37192 -> 192.168.56.20:80
-12/26-19:16:19.827457  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37200 -> 192.168.56.20:80
-12/26-19:16:19.831545  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37204 -> 192.168.56.20:80
-12/26-19:16:19.834666  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37214 -> 192.168.56.20:80
-12/26-19:16:19.844874  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37224 -> 192.168.56.20:80
-12/26-19:16:19.901378  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:37224 -> 192.168.56.20:80
-12/26-19:16:19.906358  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:37224 -> 192.168.56.20:80
-12/26-19:16:20.284658  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37236 -> 192.168.56.20:80
-12/26-19:16:20.361608  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37252 -> 192.168.56.20:80
-12/26-19:16:20.370507  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37264 -> 192.168.56.20:80
-12/26-19:16:20.374487  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37280 -> 192.168.56.20:80
-12/26-19:16:20.382165  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37290 -> 192.168.56.20:80
-12/26-19:16:20.392240  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37300 -> 192.168.56.20:80
-12/26-19:16:20.404477  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37312 -> 192.168.56.20:80
-12/26-19:16:20.407162  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37320 -> 192.168.56.20:80
-12/26-19:16:20.417803  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37322 -> 192.168.56.20:80
-12/26-19:16:20.426413  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37338 -> 192.168.56.20:80
-12/26-19:16:20.430316  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37340 -> 192.168.56.20:80
-12/26-19:16:20.437270  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37344 -> 192.168.56.20:80
-12/26-19:16:20.445576  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37356 -> 192.168.56.20:80
-12/26-19:16:20.450493  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37364 -> 192.168.56.20:80
-12/26-19:16:21.673796  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37378 -> 192.168.56.20:80
-12/26-19:16:21.923776  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37384 -> 192.168.56.20:80
-12/26-19:16:22.162500  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37396 -> 192.168.56.20:80
-12/26-19:16:22.179125  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37412 -> 192.168.56.20:80
-12/26-19:16:22.194572  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37428 -> 192.168.56.20:80
-12/26-19:16:22.210806  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37432 -> 192.168.56.20:80
-12/26-19:16:22.227040  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37448 -> 192.168.56.20:80
-12/26-19:16:22.241494  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37450 -> 192.168.56.20:80
-12/26-19:16:22.555205  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37462 -> 192.168.56.20:80
-12/26-19:16:22.960701  [**] [1:2000017:1] MS3LAB PHP-CGI query string starting with an option [**] [Priority: 0] {TCP} 192.168.56.10:37462 -> 192.168.56.20:80
-12/26-19:16:23.049628  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37470 -> 192.168.56.20:80
-12/26-19:16:23.412268  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:37480 -> 192.168.56.20:80
-12/26-19:16:23.412268  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37480 -> 192.168.56.20:80
-12/26-19:16:23.448558  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:37480 -> 192.168.56.20:80
-12/26-19:16:23.452836  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:37480 -> 192.168.56.20:80
-12/26-19:16:23.718819  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:37486 -> 192.168.56.20:80
-12/26-19:16:25.396001  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33874 -> 192.168.56.20:80
-12/26-19:16:25.866527  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33876 -> 192.168.56.20:80
-12/26-19:16:26.270116  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33880 -> 192.168.56.20:80
-12/26-19:16:26.553943  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33882 -> 192.168.56.20:80
-12/26-19:16:26.827566  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:33882 -> 192.168.56.20:80
-12/26-19:16:26.860087  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33894 -> 192.168.56.20:80
-12/26-19:16:27.441052  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33898 -> 192.168.56.20:80
-12/26-19:16:27.717844  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33914 -> 192.168.56.20:80
-12/26-19:16:28.004902  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33922 -> 192.168.56.20:80
-12/26-19:16:30.417619  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33924 -> 192.168.56.20:80
-12/26-19:16:31.529977  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:33936 -> 192.168.56.20:80
-12/26-19:16:31.534965  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:33936 -> 192.168.56.20:80
-12/26-19:16:31.882357  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:33936 -> 192.168.56.20:80
-12/26-19:16:34.237536  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43138 -> 192.168.56.20:80
-12/26-19:16:34.500355  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43148 -> 192.168.56.20:80
-12/26-19:16:34.975309  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43150 -> 192.168.56.20:80
-12/26-19:16:35.270236  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43150 -> 192.168.56.20:80
-12/26-19:16:35.299181  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43154 -> 192.168.56.20:80
-12/26-19:16:35.436481  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43154 -> 192.168.56.20:80
-12/26-19:16:35.438435  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43154 -> 192.168.56.20:80
-12/26-19:16:35.554346  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43160 -> 192.168.56.20:80
-12/26-19:16:35.850118  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43174 -> 192.168.56.20:80
-12/26-19:16:36.151622  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43186 -> 192.168.56.20:80
-12/26-19:16:36.245215  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43186 -> 192.168.56.20:80
-12/26-19:16:36.269257  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43186 -> 192.168.56.20:80
-12/26-19:16:36.362157  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43186 -> 192.168.56.20:80
-12/26-19:16:36.446602  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43200 -> 192.168.56.20:80
-12/26-19:16:36.727582  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43212 -> 192.168.56.20:80
-12/26-19:16:37.031470  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43212 -> 192.168.56.20:80
-12/26-19:16:37.034113  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43228 -> 192.168.56.20:80
-12/26-19:16:37.311643  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43230 -> 192.168.56.20:80
-12/26-19:16:37.579680  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43240 -> 192.168.56.20:80
-12/26-19:16:37.837517  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43240 -> 192.168.56.20:80
-12/26-19:16:37.862599  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43252 -> 192.168.56.20:80
-12/26-19:16:38.187630  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43254 -> 192.168.56.20:80
-12/26-19:16:38.482030  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43260 -> 192.168.56.20:80
-12/26-19:16:38.767152  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43264 -> 192.168.56.20:80
-12/26-19:16:38.837036  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:43264 -> 192.168.56.20:80
-12/26-19:16:39.042484  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43280 -> 192.168.56.20:80
-12/26-19:16:39.708826  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43292 -> 192.168.56.20:80
-12/26-19:16:40.129996  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43298 -> 192.168.56.20:80
-12/26-19:16:41.497757  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43310 -> 192.168.56.20:80
-12/26-19:16:41.727923  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43322 -> 192.168.56.20:80
-12/26-19:16:41.731126  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43324 -> 192.168.56.20:80
-12/26-19:16:42.731708  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43328 -> 192.168.56.20:80
-12/26-19:16:43.281616  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43332 -> 192.168.56.20:80
-12/26-19:16:43.338924  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43338 -> 192.168.56.20:80
-12/26-19:16:43.717667  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:43348 -> 192.168.56.20:80
-12/26-19:16:43.998444  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50474 -> 192.168.56.20:80
-12/26-19:16:44.273608  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50486 -> 192.168.56.20:80
-12/26-19:16:44.553826  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50492 -> 192.168.56.20:80
-12/26-19:16:44.838898  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50498 -> 192.168.56.20:80
-12/26-19:16:45.199572  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50504 -> 192.168.56.20:80
-12/26-19:16:45.491487  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50510 -> 192.168.56.20:80
-12/26-19:16:45.595782  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50524 -> 192.168.56.20:80
-12/26-19:16:45.922383  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50532 -> 192.168.56.20:80
-12/26-19:16:46.243633  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50542 -> 192.168.56.20:80
-12/26-19:16:47.110100  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50548 -> 192.168.56.20:80
-12/26-19:16:47.666130  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50550 -> 192.168.56.20:80
-12/26-19:16:47.672849  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50566 -> 192.168.56.20:80
-12/26-19:16:47.924014  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:50566 -> 192.168.56.20:80
-12/26-19:16:47.929869  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50578 -> 192.168.56.20:80
-12/26-19:16:47.939819  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50580 -> 192.168.56.20:80
-12/26-19:16:48.404215  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50596 -> 192.168.56.20:80
-12/26-19:16:48.675753  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50606 -> 192.168.56.20:80
-12/26-19:16:48.939658  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:50606 -> 192.168.56.20:80
-12/26-19:16:48.945319  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:50606 -> 192.168.56.20:80
-12/26-19:16:48.947589  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:50610 -> 192.168.56.20:80
-12/26-19:16:48.949662  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:50610 -> 192.168.56.20:80
-12/26-19:16:48.953709  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:50610 -> 192.168.56.20:80
-12/26-19:16:55.791404  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:46077 -> 192.168.56.20:22
-12/26-19:16:55.791404  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:38383 -> 192.168.56.20:80
-12/26-19:16:55.794761  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:40895 -> 192.168.56.20:8080
-12/26-19:16:55.794761  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:33029 -> 192.168.56.20:445
-12/26-19:16:55.794761  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:35067 -> 192.168.56.20:21
-12/26-19:16:57.031923  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:33283 -> 192.168.56.20:445
-12/26-19:16:58.638467  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:35111 -> 192.168.56.20:445
-12/26-19:16:58.775417  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:35001 -> 192.168.56.20:445
-12/26-19:16:58.813797  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:45789 -> 192.168.56.20:445
-12/26-19:16:59.026209  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:36001 -> 192.168.56.20:80
-12/26-19:16:59.125864  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:38664 -> 192.168.56.20:22
-12/26-19:17:12.814575  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:33699 -> 192.168.56.20:8080
-12/26-19:17:12.929364  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:39098 -> 192.168.56.10:4446
-12/26-19:18:32.778654  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Priority: 0] {TCP} 192.168.56.20:45367 -> 192.168.56.10:4445
-12/26-19:20:01.910710  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Priority: 0] {TCP} 192.168.56.20:60406 -> 192.168.56.10:9001
-12/26-19:20:01.913836  [**] [1:2000024:1] MS3LAB exfiltration marker leaving the segment [**] [Priority: 0] {TCP} 192.168.56.20:60406 -> 192.168.56.10:9001
-12/26-19:20:57.067633  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:39103 -> 192.168.56.10:4446
+12/26-20:25:06.256165  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:445
+12/26-20:25:06.256777  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:80
+12/26-20:25:06.257137  [**] [1:2000008:1] MS3LAB NetBIOS session connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:139
+12/26-20:25:06.258221  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:22
+12/26-20:25:06.259642  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:21
+12/26-20:25:06.260563  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:8080
+12/26-20:25:06.260563  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:8080
+12/26-20:25:08.676878  [**] [1:2000006:1] MS3LAB connection to the Jenkins console on 8484 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:8484
+12/26-20:25:09.291514  [**] [1:2000028:1] MS3LAB UnrealIRCd service connection on 6667 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:6667
+12/26-20:25:09.723836  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:4446
+12/26-20:25:10.422945  [**] [1:2000026:1] MS3LAB UnrealIRCd service connection on 6697 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:6697
+12/26-20:25:10.999513  [**] [1:2000020:1] MS3LAB connection to reverse shell port 4444 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:4444
+12/26-20:25:11.002195  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:33296
+12/26-20:25:11.377967  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:9001
+12/26-20:25:11.694499  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:4445
+12/26-20:25:12.063500  [**] [1:2000007:1] MS3LAB connection to the Ruby DRb service on 9000 [**] [Priority: 0] {TCP} 192.168.56.10:62744 -> 192.168.56.20:9000
+12/26-20:25:13.763871  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:51036 -> 192.168.56.20:80
+12/26-20:25:14.020224  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48706 -> 192.168.56.20:80
+12/26-20:25:14.023635  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48716 -> 192.168.56.20:80
+12/26-20:25:14.026951  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48720 -> 192.168.56.20:80
+12/26-20:25:14.028542  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48728 -> 192.168.56.20:80
+12/26-20:25:14.028622  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48728 -> 192.168.56.20:80
+12/26-20:25:14.031343  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48728 -> 192.168.56.20:80
+12/26-20:25:14.034132  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48734 -> 192.168.56.20:80
+12/26-20:25:14.035189  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48734 -> 192.168.56.20:80
+12/26-20:25:14.037857  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48740 -> 192.168.56.20:80
+12/26-20:25:14.038810  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48740 -> 192.168.56.20:80
+12/26-20:25:14.043917  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48754 -> 192.168.56.20:80
+12/26-20:25:14.241187  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48768 -> 192.168.56.20:80
+12/26-20:25:14.382335  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48780 -> 192.168.56.20:80
+12/26-20:25:14.519754  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48788 -> 192.168.56.20:80
+12/26-20:25:14.682793  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48790 -> 192.168.56.20:80
+12/26-20:25:14.852217  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48806 -> 192.168.56.20:80
+12/26-20:25:15.005600  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48808 -> 192.168.56.20:80
+12/26-20:25:15.010008  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48812 -> 192.168.56.20:80
+12/26-20:25:15.011595  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48812 -> 192.168.56.20:80
+12/26-20:25:15.015479  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48818 -> 192.168.56.20:80
+12/26-20:25:15.020995  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48820 -> 192.168.56.20:80
+12/26-20:25:15.050372  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48820 -> 192.168.56.20:80
+12/26-20:25:15.258288  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48832 -> 192.168.56.20:80
+12/26-20:25:15.468812  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48838 -> 192.168.56.20:80
+12/26-20:25:15.477831  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48850 -> 192.168.56.20:80
+12/26-20:25:15.575606  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48864 -> 192.168.56.20:80
+12/26-20:25:15.778628  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48868 -> 192.168.56.20:80
+12/26-20:25:15.867288  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48872 -> 192.168.56.20:80
+12/26-20:25:15.873532  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48880 -> 192.168.56.20:80
+12/26-20:25:15.907521  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48894 -> 192.168.56.20:80
+12/26-20:25:15.963110  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48894 -> 192.168.56.20:80
+12/26-20:25:15.964392  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48894 -> 192.168.56.20:80
+12/26-20:25:16.001303  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48896 -> 192.168.56.20:80
+12/26-20:25:16.007545  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48912 -> 192.168.56.20:80
+12/26-20:25:16.017752  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48928 -> 192.168.56.20:80
+12/26-20:25:16.023866  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48928 -> 192.168.56.20:80
+12/26-20:25:16.149815  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48942 -> 192.168.56.20:80
+12/26-20:25:16.166783  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48958 -> 192.168.56.20:80
+12/26-20:25:16.180177  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48964 -> 192.168.56.20:80
+12/26-20:25:16.185871  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48974 -> 192.168.56.20:80
+12/26-20:25:16.213361  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48974 -> 192.168.56.20:80
+12/26-20:25:16.214924  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48974 -> 192.168.56.20:80
+12/26-20:25:16.370346  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48974 -> 192.168.56.20:80
+12/26-20:25:16.374533  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48974 -> 192.168.56.20:80
+12/26-20:25:16.456274  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:48990 -> 192.168.56.20:80
+12/26-20:25:16.503924  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:48990 -> 192.168.56.20:80
+12/26-20:25:16.615072  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49006 -> 192.168.56.20:80
+12/26-20:25:16.765956  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49020 -> 192.168.56.20:80
+12/26-20:25:16.905880  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49020 -> 192.168.56.20:80
+12/26-20:25:16.907484  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49024 -> 192.168.56.20:80
+12/26-20:25:16.967239  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49034 -> 192.168.56.20:80
+12/26-20:25:17.138117  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49034 -> 192.168.56.20:80
+12/26-20:25:17.139778  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49040 -> 192.168.56.20:80
+12/26-20:25:17.142807  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49040 -> 192.168.56.20:80
+12/26-20:25:17.270380  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49054 -> 192.168.56.20:80
+12/26-20:25:17.389737  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49062 -> 192.168.56.20:80
+12/26-20:25:17.416224  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49078 -> 192.168.56.20:80
+12/26-20:25:17.588473  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49084 -> 192.168.56.20:80
+12/26-20:25:17.713952  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49088 -> 192.168.56.20:80
+12/26-20:25:17.923715  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49100 -> 192.168.56.20:80
+12/26-20:25:18.073246  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49114 -> 192.168.56.20:80
+12/26-20:25:18.239140  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49116 -> 192.168.56.20:80
+12/26-20:25:18.497257  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49118 -> 192.168.56.20:80
+12/26-20:25:18.503240  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49122 -> 192.168.56.20:80
+12/26-20:25:18.505744  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49134 -> 192.168.56.20:80
+12/26-20:25:18.508790  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:49150 -> 192.168.56.20:80
+12/26-20:25:18.508790  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49150 -> 192.168.56.20:80
+12/26-20:25:18.515287  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49156 -> 192.168.56.20:80
+12/26-20:25:18.521136  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49170 -> 192.168.56.20:80
+12/26-20:25:18.524556  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49184 -> 192.168.56.20:80
+12/26-20:25:18.529181  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49186 -> 192.168.56.20:80
+12/26-20:25:18.534801  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49196 -> 192.168.56.20:80
+12/26-20:25:18.537678  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49206 -> 192.168.56.20:80
+12/26-20:25:18.544128  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49210 -> 192.168.56.20:80
+12/26-20:25:18.547188  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49220 -> 192.168.56.20:80
+12/26-20:25:18.553907  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49236 -> 192.168.56.20:80
+12/26-20:25:18.558255  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49242 -> 192.168.56.20:80
+12/26-20:25:18.703215  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49258 -> 192.168.56.20:80
+12/26-20:25:18.710337  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49260 -> 192.168.56.20:80
+12/26-20:25:18.710740  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49276 -> 192.168.56.20:80
+12/26-20:25:18.713824  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49280 -> 192.168.56.20:80
+12/26-20:25:18.717783  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49290 -> 192.168.56.20:80
+12/26-20:25:18.722108  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49292 -> 192.168.56.20:80
+12/26-20:25:18.726797  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49302 -> 192.168.56.20:80
+12/26-20:25:18.730356  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49304 -> 192.168.56.20:80
+12/26-20:25:18.735733  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49314 -> 192.168.56.20:80
+12/26-20:25:18.740743  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49328 -> 192.168.56.20:80
+12/26-20:25:18.744186  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49336 -> 192.168.56.20:80
+12/26-20:25:18.751161  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49338 -> 192.168.56.20:80
+12/26-20:25:18.756600  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49350 -> 192.168.56.20:80
+12/26-20:25:18.758956  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49356 -> 192.168.56.20:80
+12/26-20:25:18.766200  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49364 -> 192.168.56.20:80
+12/26-20:25:18.768355  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49380 -> 192.168.56.20:80
+12/26-20:25:18.773307  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49384 -> 192.168.56.20:80
+12/26-20:25:18.776484  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49398 -> 192.168.56.20:80
+12/26-20:25:18.782439  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49402 -> 192.168.56.20:80
+12/26-20:25:18.785798  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49406 -> 192.168.56.20:80
+12/26-20:25:18.789135  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49410 -> 192.168.56.20:80
+12/26-20:25:18.791550  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49412 -> 192.168.56.20:80
+12/26-20:25:18.797622  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49416 -> 192.168.56.20:80
+12/26-20:25:18.801448  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49422 -> 192.168.56.20:80
+12/26-20:25:18.806337  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49432 -> 192.168.56.20:80
+12/26-20:25:18.809446  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49434 -> 192.168.56.20:80
+12/26-20:25:18.813048  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49438 -> 192.168.56.20:80
+12/26-20:25:18.817292  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49442 -> 192.168.56.20:80
+12/26-20:25:18.821376  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49448 -> 192.168.56.20:80
+12/26-20:25:18.827225  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49464 -> 192.168.56.20:80
+12/26-20:25:18.832134  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49476 -> 192.168.56.20:80
+12/26-20:25:18.834589  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49482 -> 192.168.56.20:80
+12/26-20:25:18.852673  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49490 -> 192.168.56.20:80
+12/26-20:25:18.854658  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49492 -> 192.168.56.20:80
+12/26-20:25:18.863920  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49504 -> 192.168.56.20:80
+12/26-20:25:18.867605  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49506 -> 192.168.56.20:80
+12/26-20:25:18.874478  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49512 -> 192.168.56.20:80
+12/26-20:25:18.884426  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49526 -> 192.168.56.20:80
+12/26-20:25:18.890298  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49540 -> 192.168.56.20:80
+12/26-20:25:18.896655  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49542 -> 192.168.56.20:80
+12/26-20:25:18.902970  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49558 -> 192.168.56.20:80
+12/26-20:25:18.908522  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49564 -> 192.168.56.20:80
+12/26-20:25:18.909944  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49568 -> 192.168.56.20:80
+12/26-20:25:18.912430  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49582 -> 192.168.56.20:80
+12/26-20:25:18.914738  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49588 -> 192.168.56.20:80
+12/26-20:25:18.925527  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49590 -> 192.168.56.20:80
+12/26-20:25:18.929732  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49604 -> 192.168.56.20:80
+12/26-20:25:18.972671  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49604 -> 192.168.56.20:80
+12/26-20:25:18.975470  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49604 -> 192.168.56.20:80
+12/26-20:25:19.058446  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49616 -> 192.168.56.20:80
+12/26-20:25:19.070209  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49624 -> 192.168.56.20:80
+12/26-20:25:19.073956  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49632 -> 192.168.56.20:80
+12/26-20:25:19.077081  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49648 -> 192.168.56.20:80
+12/26-20:25:19.079001  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49660 -> 192.168.56.20:80
+12/26-20:25:19.082868  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49674 -> 192.168.56.20:80
+12/26-20:25:19.085028  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49688 -> 192.168.56.20:80
+12/26-20:25:19.095678  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49692 -> 192.168.56.20:80
+12/26-20:25:19.100659  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49694 -> 192.168.56.20:80
+12/26-20:25:19.101088  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49700 -> 192.168.56.20:80
+12/26-20:25:19.103818  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49716 -> 192.168.56.20:80
+12/26-20:25:19.109183  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49718 -> 192.168.56.20:80
+12/26-20:25:19.112523  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49724 -> 192.168.56.20:80
+12/26-20:25:19.116349  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49726 -> 192.168.56.20:80
+12/26-20:25:19.263619  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49736 -> 192.168.56.20:80
+12/26-20:25:19.430521  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49744 -> 192.168.56.20:80
+12/26-20:25:19.607707  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49746 -> 192.168.56.20:80
+12/26-20:25:19.610243  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49754 -> 192.168.56.20:80
+12/26-20:25:19.612705  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49766 -> 192.168.56.20:80
+12/26-20:25:19.619282  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49770 -> 192.168.56.20:80
+12/26-20:25:19.621868  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49782 -> 192.168.56.20:80
+12/26-20:25:19.626207  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49786 -> 192.168.56.20:80
+12/26-20:25:19.882734  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49802 -> 192.168.56.20:80
+12/26-20:25:20.167535  [**] [1:2000017:1] MS3LAB PHP-CGI query string starting with an option [**] [Priority: 0] {TCP} 192.168.56.10:49802 -> 192.168.56.20:80
+12/26-20:25:20.214417  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49814 -> 192.168.56.20:80
+12/26-20:25:20.480596  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49816 -> 192.168.56.20:80
+12/26-20:25:20.509513  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49816 -> 192.168.56.20:80
+12/26-20:25:20.509513  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49816 -> 192.168.56.20:80
+12/26-20:25:20.672272  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49826 -> 192.168.56.20:80
+12/26-20:25:20.983603  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49840 -> 192.168.56.20:80
+12/26-20:25:21.317995  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49846 -> 192.168.56.20:80
+12/26-20:25:21.588562  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49848 -> 192.168.56.20:80
+12/26-20:25:21.748638  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49862 -> 192.168.56.20:80
+12/26-20:25:21.905028  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49868 -> 192.168.56.20:80
+12/26-20:25:22.064959  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49884 -> 192.168.56.20:80
+12/26-20:25:22.212160  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49898 -> 192.168.56.20:80
+12/26-20:25:22.465470  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49900 -> 192.168.56.20:80
+12/26-20:25:22.650691  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49912 -> 192.168.56.20:80
+12/26-20:25:22.844120  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49926 -> 192.168.56.20:80
+12/26-20:25:23.067874  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49942 -> 192.168.56.20:80
+12/26-20:25:23.298448  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49958 -> 192.168.56.20:80
+12/26-20:25:23.455783  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49964 -> 192.168.56.20:80
+12/26-20:25:23.618139  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49970 -> 192.168.56.20:80
+12/26-20:25:23.727282  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49970 -> 192.168.56.20:80
+12/26-20:25:23.728824  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:49970 -> 192.168.56.20:80
+12/26-20:25:23.824333  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:49972 -> 192.168.56.20:80
+12/26-20:25:24.049395  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42516 -> 192.168.56.20:80
+12/26-20:25:24.264370  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42518 -> 192.168.56.20:80
+12/26-20:25:24.587165  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42532 -> 192.168.56.20:80
+12/26-20:25:24.990834  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42538 -> 192.168.56.20:80
+12/26-20:25:25.250590  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42542 -> 192.168.56.20:80
+12/26-20:25:25.426144  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42546 -> 192.168.56.20:80
+12/26-20:25:25.595321  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42558 -> 192.168.56.20:80
+12/26-20:25:25.816272  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42564 -> 192.168.56.20:80
+12/26-20:25:26.039804  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42580 -> 192.168.56.20:80
+12/26-20:25:26.235362  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42584 -> 192.168.56.20:80
+12/26-20:25:26.446212  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42586 -> 192.168.56.20:80
+12/26-20:25:26.617398  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42592 -> 192.168.56.20:80
+12/26-20:25:26.775369  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42604 -> 192.168.56.20:80
+12/26-20:25:26.964442  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42610 -> 192.168.56.20:80
+12/26-20:25:27.140218  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42626 -> 192.168.56.20:80
+12/26-20:25:27.262788  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42632 -> 192.168.56.20:80
+12/26-20:25:27.265324  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42644 -> 192.168.56.20:80
+12/26-20:25:27.440821  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42656 -> 192.168.56.20:80
+12/26-20:25:27.668559  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42660 -> 192.168.56.20:80
+12/26-20:25:27.696905  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42666 -> 192.168.56.20:80
+12/26-20:25:27.876681  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42682 -> 192.168.56.20:80
+12/26-20:25:28.101786  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42698 -> 192.168.56.20:80
+12/26-20:25:28.345660  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42704 -> 192.168.56.20:80
+12/26-20:25:28.656920  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42706 -> 192.168.56.20:80
+12/26-20:25:28.945293  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42722 -> 192.168.56.20:80
+12/26-20:25:29.091602  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42734 -> 192.168.56.20:80
+12/26-20:25:29.299127  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42738 -> 192.168.56.20:80
+12/26-20:25:29.405053  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42750 -> 192.168.56.20:80
+12/26-20:25:29.783242  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42754 -> 192.168.56.20:80
+12/26-20:25:30.034343  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42762 -> 192.168.56.20:80
+12/26-20:25:30.221805  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42766 -> 192.168.56.20:80
+12/26-20:25:30.408121  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42774 -> 192.168.56.20:80
+12/26-20:25:30.416545  [**] [1:2000030:1] MS3LAB TCP SYN scan from one source [**] [Priority: 0] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
+12/26-20:25:30.416545  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
+12/26-20:25:30.565164  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42780 -> 192.168.56.20:80
+12/26-20:25:30.568820  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42796 -> 192.168.56.20:80
+12/26-20:25:30.574325  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42810 -> 192.168.56.20:80
+12/26-20:25:30.755561  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42816 -> 192.168.56.20:80
+12/26-20:25:30.946213  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
+12/26-20:25:31.133865  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
+12/26-20:25:31.136203  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42828 -> 192.168.56.20:80
+12/26-20:25:31.137870  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
+12/26-20:25:31.139407  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
+12/26-20:25:31.141387  [**] [1:2000033:1] MS3LAB Nikto scanner user agent [**] [Priority: 0] {TCP} 192.168.56.10:42836 -> 192.168.56.20:80
+12/26-20:25:34.730400  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42505 -> 192.168.56.20:22
+12/26-20:25:34.733651  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:45763 -> 192.168.56.20:80
+12/26-20:25:34.733651  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:33269 -> 192.168.56.20:445
+12/26-20:25:34.735329  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:43727 -> 192.168.56.20:8080
+12/26-20:25:34.738727  [**] [1:2000003:1] MS3LAB FTP control connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:44735 -> 192.168.56.20:21
+12/26-20:25:35.499493  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:38017 -> 192.168.56.20:445
+12/26-20:25:36.341505  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:37907 -> 192.168.56.20:445
+12/26-20:25:36.406718  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42475 -> 192.168.56.20:445
+12/26-20:25:36.439633  [**] [1:2000009:1] MS3LAB SMB connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:46599 -> 192.168.56.20:445
+12/26-20:25:36.560735  [**] [1:2000004:1] MS3LAB HTTP connection to the target web server [**] [Priority: 0] {TCP} 192.168.56.10:38171 -> 192.168.56.20:80
+12/26-20:25:36.608823  [**] [1:2000002:1] MS3LAB SSH connection to the target [**] [Priority: 0] {TCP} 192.168.56.10:42312 -> 192.168.56.20:22
+12/26-20:25:45.005502  [**] [1:2000005:1] MS3LAB connection to the Tomcat connector on 8080 [**] [Priority: 0] {TCP} 192.168.56.10:39593 -> 192.168.56.20:8080
+12/26-20:25:45.074447  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44783 -> 192.168.56.10:4446
+12/26-20:26:50.841870  [**] [1:2000021:1] MS3LAB connection to the C2 port 4445 [**] [Priority: 0] {TCP} 192.168.56.20:42316 -> 192.168.56.10:4445
+12/26-20:28:06.487654  [**] [1:2000023:1] MS3LAB connection to the exfiltration port 9001 [**] [Priority: 0] {TCP} 192.168.56.20:58925 -> 192.168.56.10:9001
+12/26-20:28:06.489701  [**] [1:2000024:1] MS3LAB exfiltration marker leaving the segment [**] [Priority: 0] {TCP} 192.168.56.20:58925 -> 192.168.56.10:9001
+12/26-20:28:52.970390  [**] [1:2000022:1] MS3LAB meterpreter C2 channel on 4446 [**] [Priority: 0] {TCP} 192.168.56.20:44788 -> 192.168.56.10:4446

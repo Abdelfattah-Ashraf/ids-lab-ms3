@@ -1,14 +1,12 @@
 sensorids=ok
 ### packages and configuration
-[rsh sens try 1 rc=124: ### sensor interface: enp0s8]
 ### sensor interface: enp0s8
-install snort rc=100
-install suricata rc=100
-install tshark rc=100
+install snort rc=0
+install suricata rc=0
+install tshark rc=0
 ### zeek
-zeek from xUbuntu_24.04 failed: E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 4773 (apt-get) E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it? 
-zeek-core installed from xUbuntu_22.04
--rwxr-xr-x 1 root root 48762488 Jan 28  2015 /opt/zeek/bin/zeek
+zeek-core installed from xUbuntu_24.04
+-rwxr-xr-x 1 root root 49489528 Jan 28  2015 /opt/zeek/bin/zeek
 ### versions
   o"  )~   Version 2.9.20 GRE (Build 82) 
 This is Suricata version 7.0.3 RELEASE

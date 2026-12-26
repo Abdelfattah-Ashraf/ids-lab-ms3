@@ -1,0 +1,44 @@
+[sudo] password for kali: === 2.webroot start ===
+--- the share as an anonymous client sees it
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	public          Disk      WWW
+	IPC$            IPC       IPC Service (ubuntu server (Samba, Ubuntu))
+Reconnecting with SMB1 for workgroup listing.
+
+	Server               Comment
+	---------            -------
+
+	Workgroup            Master
+--- write a php file into the public share
+tree connect failed: NT_STATUS_ACCESS_DENIED
+--- request it and run three commands through it
+command: id
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL /ms3lab.php was not found on this server.</p>
+
+command: hostname
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL /ms3lab.php was not found on this server.</p>
+
+command: uname -a
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL /ms3lab.php was not found on this server.</p>
+
+--- proof the file is really on the target
+tree connect failed: NT_STATUS_ACCESS_DENIED
+=== END 2.webroot ===

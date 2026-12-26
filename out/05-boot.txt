@@ -7,10 +7,10 @@ VM "Ubuntu-Sensor" has been successfully started.
 ### enable ssh inside kali
 Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
 kali ssh up
-"MS3-Target" {74fb10e1-8b5f-44a7-94d4-78eecf5a71fa}
+"MS3-Target" {8a8b3982-222c-45e3-98f8-152ac8d35403}
 "kali-linux-2026.4-virtualbox-amd64" {52c09d79-28b4-4a27-aaa3-32f187f641fd}
-"Ubuntu-Sensor" {7bc3a515-63ce-45c5-8670-52c8ee979e8c}
+"Ubuntu-Sensor" {b366bbd8-d6d9-4acd-894b-46b4f5540b90}
 VMState="running"
 Forwarding(0)="ssh,tcp,,2220,,22"
 try 1 tgt=ok kali=ok sens=ok
--rw-r--r-- 1 runner runner 2043 Dec 26 18:40 artifacts/ms3-console.png
+-rw-r--r-- 1 runner runner 2055 Dec 26 19:58 artifacts/ms3-console.png

@@ -1,8 +1,8 @@
 [sudo] password for kali: capture interface: eth1
 === nmap -sV -O 192.168.56.20 ===
-Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 13:46 -0500
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-26 15:02 -0500
 Nmap scan report for 192.168.56.20
-Host is up (0.00082s latency).
+Host is up (0.00076s latency).
 Not shown: 990 closed tcp ports (reset)
 PORT     STATE SERVICE     VERSION
 21/tcp   open  ftp         ProFTPD 1.3.5
@@ -16,28 +16,41 @@ PORT     STATE SERVICE     VERSION
 6667/tcp open  irc         UnrealIRCd (Admin email admin@TestIRC.net)
 8080/tcp open  http        Jetty 8.1.7.v20120910
 MAC Address: 08:00:27:1A:2B:02 (Oracle VirtualBox virtual NIC)
-Aggressive OS guesses: Linux 3.8 - 3.16 (97%), Linux 3.2 - 4.14 (97%), Linux 3.10 - 4.11 (95%), Linux 3.13 - 4.4 (95%), Linux 3.13 (94%), Linux 3.13 - 3.16 (94%), OpenWrt Chaos Calmer 15.05 (Linux 3.18) or Designated Driver (Linux 4.1 or 4.4) (94%), Linux 4.10 (94%), Android 5.0 - 6.0.1 (Linux 3.4) (94%), Android 8 - 9 (Linux 3.18 - 4.4) (94%)
-No exact OS matches for host (test conditions non-ideal).
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.991%E=4%D=12/26%OT=21%CT=1%CU=34022%PV=Y%DS=1%DC=D%G=Y%M=080027
+OS:%TM=6B301D73%P=x86_64-pc-linux-gnu)SEQ(SP=101%GCD=1%ISR=10A%TI=Z%CI=I%TS
+OS:=8)SEQ(SP=102%GCD=1%ISR=10C%TI=Z%CI=I%TS=8)SEQ(SP=103%GCD=1%ISR=105%TI=Z
+OS:%CI=I%TS=8)SEQ(SP=107%GCD=1%ISR=108%TI=Z%CI=I%TS=8)SEQ(SP=108%GCD=1%ISR=
+OS:10A%TI=Z%CI=I%II=I%TS=8)OPS(O1=M5B4ST11NW7%O2=M5B4ST11NW7%O3=M5B4NNT11NW
+OS:7%O4=M5B4ST11NW7%O5=M5B4ST11NW7%O6=M5B4ST11)WIN(W1=7120%W2=7120%W3=7120%
+OS:W4=7120%W5=7120%W6=7120)ECN(R=Y%DF=Y%T=40%W=7210%O=M5B4NNSNW7%CC=Y%Q=)T1
+OS:(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0%
+OS:S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B
+OS:1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=Y%DF=
+OS:Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B1C2A1A3%Q=)U1(R=Y%DF=N%T=40%IPL=164%UN=0
+OS:%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(R=Y%DFI=N%T=40%CD=S)
+
 Network Distance: 1 hop
 Service Info: Hosts: 127.0.1.1, UBUNTU; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 17.54 seconds
+Nmap done: 1 IP address (1 host up) scanned in 23.49 seconds
 nmap_rc=0
-total 224
--rw-r--r-- 1 tcpdump tcpdump 225171 Dec 26 13:47 part1-nmap.pcap
--rw-r--r-- 1 root    root      1650 Dec 26 13:47 part1-nmap-scan.txt
+total 244
+-rw-r--r-- 1 tcpdump tcpdump 245699 Dec 26 15:03 part1-nmap.pcap
+-rw-r--r-- 1 root    root      2272 Dec 26 15:02 part1-nmap-scan.txt
 File name:           /home/kali/ms3/pcaps/part1-nmap.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   2,478
-File size:           225 kB
-Data size:           185 kB
-Capture duration:    17.852397 seconds
-Earliest packet time: 2026-12-26 13:46:48.991839
-Latest packet time:   2026-12-26 13:47:06.844236
-Data byte rate:      10 kBps
-Data bit rate:       83 kbps
-Average packet size: 74.86 bytes
+Number of packets:   2,644
+File size:           245 kB
+Data size:           203 kB
+Capture duration:    23.319374 seconds
+Earliest packet time: 2026-12-26 15:02:36.607641
+Latest packet time:   2026-12-26 15:02:59.927015
+Data byte rate:      8,721 bytes/s
+Data bit rate:       69 kbps
+Average packet size: 76.92 bytes
