@@ -354,7 +354,7 @@ jobs:
             echo "### tcp check $(date -u +%T)"
             rsh kali 'ip -4 addr show dev $(cut -d= -f2 /tmp/lab_if); for p in 21 22 445 6697; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             echo "### engines live"
-            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -8
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -60
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/netval.pcap" 2>&1 | tail -3
             echo "### one exploit: unreal ircd backdoor $(date -u +%T)"
             RSH_TIMEOUT=600 RSH_RETRIES=1 rsh kali "echo kali | sudo -S timeout -k 10 480 msfconsole -q -r /tmp/netval.rc 2>&1 | tail -45"
@@ -365,6 +365,8 @@ jobs:
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh stop /tmp/ids" 2>&1 | tail -30
             echo "### frames the sensor captured"
             rsh sens "echo labpass | sudo -S tcpdump -r /tmp/netval.pcap -n 2>/dev/null | head -25"
+            echo "### offline replay of the same capture against the rule set"
+            rsh sens "echo labpass | sudo -S bash -c 'rm -rf /tmp/rep; mkdir -p /tmp/rep; snort -c /etc/snort/snort.conf -r /tmp/netval.pcap -A fast -q -l /tmp/rep > /tmp/rep/snort.out 2>&1; suricata -c /etc/suricata/suricata.yaml -r /tmp/netval.pcap -l /tmp/rep > /tmp/rep/suri.out 2>&1; echo snort_replay=$(wc -l < /tmp/rep/alert 2>/dev/null || echo 0) suricata_replay=$(wc -l < /tmp/rep/fast.log 2>/dev/null || echo 0); tail -6 /tmp/rep/alert 2>/dev/null; tail -4 /tmp/rep/fast.log 2>/dev/null; head -3 /tmp/rep/snort.out; head -3 /tmp/rep/suri.out'" 2>&1 | tail -25
           } 2>&1 | tee out/09b-netval.txt
 
       - name: 10 part 1 nmap scan with capture on kali
@@ -438,7 +440,7 @@ jobs:
             echo "### tcp check"
             rsh kali 'for p in 21 22 445 6697; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             echo "### engines live"
-            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -12
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -60
             echo "### capture started on the sensor"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/part2-sensor.pcap" 2>&1 | tail -4
             echo "### msfconsole"
@@ -463,6 +465,10 @@ jobs:
             rget sens /tmp/ids2-zeek.tgz artifacts/ids/Part2/zeek-logs.tgz
             rget sens /tmp/part2-sensor.pcap artifacts/pcaps/part2-attacks.pcap
             ls -l artifacts/ids/Part2 artifacts/pcaps
+            echo "### offline replay of the part 2 capture against the same rules"
+            rsh sens "echo labpass | sudo -S bash -c 'rm -rf /tmp/rep2; mkdir -p /tmp/rep2; snort -c /etc/snort/snort.conf -r /tmp/part2-sensor.pcap -A fast -q -l /tmp/rep2 > /tmp/rep2/snort.out 2>&1; suricata -c /etc/suricata/suricata.yaml -r /tmp/part2-sensor.pcap -l /tmp/rep2 > /tmp/rep2/suri.out 2>&1; echo snort_replay=$(wc -l < /tmp/rep2/alert 2>/dev/null || echo 0) suricata_replay=$(wc -l < /tmp/rep2/fast.log 2>/dev/null || echo 0); chmod -R a+r /tmp/rep2'" 2>&1 | tail -6
+            rget sens /tmp/rep2/alert artifacts/ids/Part2/replay-snort.txt
+            rget sens /tmp/rep2/fast.log artifacts/ids/Part2/replay-suricata.txt
           } 2>&1 | tee out/13-part2.txt
           for sec in $(grep -oE '^=== [0-9.]+ [a-z0-9_]+' out/13-msf.txt | awk '{print $2}'); do
             awk -v m="=== $sec " 'index($0,m)==1{f=1;next} f && /^=== [0-9]/{exit} f' out/13-msf.txt > out/slot-$sec.txt
@@ -529,7 +535,7 @@ jobs:
             rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-fw.sh" 2>&1 | tail -6
             rsh sens "echo labpass | sudo -S bash -c 'rm -rf /tmp/p3snort /tmp/p3suri; rm -f /var/log/suricata/eve.json; apt-get clean; df -m /tmp | tail -1'"
             echo "### engines live"
-            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -10
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -60
             echo "### capture started"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/part4-sensor.pcap" 2>&1 | tail -4
             echo "### the chain"

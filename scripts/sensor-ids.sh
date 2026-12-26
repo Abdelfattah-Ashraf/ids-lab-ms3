@@ -157,23 +157,25 @@ start(){
   mkdir -p "$D"; rm -f "$D/alert" "$D/fast.log" "$D"/*.log
   ip link set dev "$IF" promisc on 2>/dev/null
   chmod 777 "$D"
-  nohup snort -c /etc/snort/snort.conf -i "$IF" -A fast -q -l "$D" > "$D/snort-run.log" 2>&1 &
-  nohup suricata -c /etc/suricata/suricata.yaml -i "$IF" -l "$D" > "$D/suricata-run.log" 2>&1 &
-  ( cd "$D" && nohup /opt/zeek/bin/zeek -i "$IF" local > "$D/zeek-run.log" 2>&1 & )
-  sleep 20
-  echo "engines on $IF, logs in $D"
-  pgrep -af 'snort|suricata|zeek' | head -6
-  ls -l "$D" | head -12
+  setsid bash -c "exec snort -c /etc/snort/snort.conf -i $IF -A fast -q -l $D" > "$D/snort-run.log" 2>&1 &
+  setsid bash -c "exec suricata -c /etc/suricata/suricata.yaml -i $IF -l $D" > "$D/suricata-run.log" 2>&1 &
+  setsid bash -c "cd $D && exec /opt/zeek/bin/zeek -i $IF local" > "$D/zeek-run.log" 2>&1 &
+  sleep 25
+  echo "--- what the engine paths look like"
+  ls -l /usr/sbin/snort /usr/sbin/suricata /opt/zeek/bin/zeek 2>&1 | head -6
+  command -v snort suricata 2>&1 | head -4
+  echo "--- processes"
+  ps -eo pid,comm,args 2>/dev/null | grep -E 'snort|suricata|zeek' | grep -v grep | head -6
+  echo "--- files in $D"
+  ls -l "$D" | head -14
   echo "--- memory"
   free -m | head -2
   for e in snort suricata zeek; do
-    if ! pgrep -f "$e" >/dev/null 2>&1; then
-      echo "--- $e is not running, its log says:"
-      cat "$D/$e-run.log" 2>/dev/null | head -15
-      echo "--- kernel messages"
-      dmesg 2>/dev/null | tail -6
-    fi
+    echo "--- $e log:"
+    head -12 "$D/$e-run.log" 2>/dev/null
   done
+  echo "--- kernel messages"
+  dmesg 2>/dev/null | tail -4
 }
 
 stop(){
