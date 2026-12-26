@@ -1,22 +1,29 @@
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2220' (ED25519) to the list of known hosts.
+LISTEN     0      128                      :::54449                   :::*     
+--- http probe from the target itself
+http://127.0.0.1/                          200
+http://127.0.0.1/drupal/                   200
+http://127.0.0.1/phpmyadmin/               200
+http://127.0.0.1:8080/continuum/           302
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-/dev/sda1           2409  2059       335  87% /
+/dev/sda1           2409  2049       345  86% /
 ### engines live
--rw-r--r-- 1 root root 53422 Dec 26 06:35 eve.json
--rw-r--r-- 1 root root     0 Dec 26 06:35 fast.log
--rw-r--r-- 1 root root 35796 Dec 26 06:35 loaded_scripts.log
--rw-r--r-- 1 root root   251 Dec 26 06:35 packet_filter.log
--rw-r--r-- 1 root root     0 Dec 26 06:35 snort-run.log
--rw------- 1 root root     0 Dec 26 06:31 snort.log.1798266702
--rw------- 1 root root     0 Dec 26 06:33 snort.log.1798266828
--rw------- 1 root root     0 Dec 26 06:35 snort.log.1798266953
--rw-r--r-- 1 root root   708 Dec 26 06:35 stats.log
--rw-r--r-- 1 root root  2598 Dec 26 06:35 suricata-run.log
+-rw-r--r-- 1 root root 38786 Dec 26 08:35 eve.json
+-rw-r--r-- 1 root root     0 Dec 26 08:37 fast.log
+-rw-r--r-- 1 root root 35796 Dec 26 08:37 loaded_scripts.log
+-rw-r--r-- 1 root root   251 Dec 26 08:37 packet_filter.log
+-rw-r--r-- 1 root root     0 Dec 26 08:37 snort-run.log
+-rw------- 1 root root     0 Dec 26 08:33 snort.log.1798273989
+-rw------- 1 root root     0 Dec 26 08:35 snort.log.1798274114
+-rw------- 1 root root     0 Dec 26 08:37 snort.log.1798274240
+-rw-r--r-- 1 root root   708 Dec 26 08:37 stats.log
+-rw-r--r-- 1 root root  2598 Dec 26 08:37 suricata-run.log
 ### capture started
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 capture started on enp0s8 -> /tmp/part4-sensor.pcap
-15930 tcpdump -i enp0s8 -w /tmp/part4-sensor.pcap -U -s 0 -n
+11511 tcpdump -i enp0s8 -w /tmp/part4-sensor.pcap -U -s 0 -n
 ### the chain
 [rsh kali try 1 rc=255: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.]
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
@@ -25,20 +32,20 @@ Timeout, server 127.0.0.1 not responding.
 ### stop capture
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 capture stopped
--rw-r--r-- 1 tcpdump tcpdump 102 Dec 26 06:38 /tmp/part4-sensor.pcap
+-rw-r--r-- 1 tcpdump tcpdump 6071 Dec 26 08:43 /tmp/part4-sensor.pcap
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 File name:           /tmp/part4-sensor.pcap
 File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   1
-File size:           102 bytes
-Data size:           62 bytes
-Capture duration:    0.000000 seconds
-First packet time:   2026-12-26 06:38:05.683400
-Last packet time:    2026-12-26 06:38:05.683400
-Data byte rate:      0 bytes/s
+Number of packets:   32
+File size:           6071 bytes
+Data size:           5535 bytes
+Capture duration:    209.855681 seconds
+First packet time:   2026-12-26 08:39:32.869552
+Last packet time:    2026-12-26 08:43:02.725233
+Data byte rate:      26 bytes/s
 ### stop engines
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 --- snort alerts: 0 lines
@@ -55,19 +62,19 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 /tmp/ids/snort-run.log
 /tmp/ids/stats.log
 --- zeek notice.log
-1798267015.117735	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
-1798267340.520990	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798274302.030856	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
+1798274617.394603	-	-	-	-	-	-	-	-	-	CaptureLoss::Too_Little_Traffic	Only observed 0 TCP ACKs and was expecting at least 1.	-	-	-	-	-	-	Notice::ACTION_LOG	(empty)	3600.000000	-	-	-	-	-
 --- zeek http.log (first rows)
--rw-r--r-- 1 root root 35823 Dec 26 06:42 loaded_scripts.log
--rw-r--r-- 1 root root   964 Dec 26 06:42 notice.log
--rw-r--r-- 1 root root   278 Dec 26 06:42 packet_filter.log
--rw-r--r-- 1 root root   396 Dec 26 06:42 reporter.log
--rw-r--r-- 1 root root     0 Dec 26 06:42 snort-alerts.txt
--rw-r--r-- 1 root root     0 Dec 26 06:42 snort-run.log
--rw-r--r-- 1 root root   916 Dec 26 06:42 stats.log
--rw-r--r-- 1 root root     0 Dec 26 06:42 suricata-alerts.txt
--rw-r--r-- 1 root root  2762 Dec 26 06:42 suricata-run.log
--rw-r--r-- 1 root root   169 Dec 26 06:42 zeek-run.log
+-rw-r--r-- 1 root root 35823 Dec 26 08:43 loaded_scripts.log
+-rw-r--r-- 1 root root   964 Dec 26 08:43 notice.log
+-rw-r--r-- 1 root root   278 Dec 26 08:43 packet_filter.log
+-rw-r--r-- 1 root root   396 Dec 26 08:43 reporter.log
+-rw-r--r-- 1 root root     0 Dec 26 08:43 snort-alerts.txt
+-rw-r--r-- 1 root root     0 Dec 26 08:43 snort-run.log
+-rw-r--r-- 1 root root   918 Dec 26 08:43 stats.log
+-rw-r--r-- 1 root root     0 Dec 26 08:43 suricata-alerts.txt
+-rw-r--r-- 1 root root  2762 Dec 26 08:43 suricata-run.log
+-rw-r--r-- 1 root root   169 Dec 26 08:43 zeek-run.log
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 bash: /tmp/zeek-txt.sh: No such file or directory
@@ -86,9 +93,8 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 scp: /tmp/ids4/logs-zeek.txt: No such file or directory
 [rget sens /tmp/ids4/logs-zeek.txt failed]
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-rw-r-- 1 lab lab 6714 Dec 26 06:43 /tmp/ids4-zeek.tgz
+-rw-rw-r-- 1 lab lab 6899 Dec 26 08:44 /tmp/ids4-zeek.tgz
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
-ssh: connect to host 127.0.0.1 port 2222: Connection timed out
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.

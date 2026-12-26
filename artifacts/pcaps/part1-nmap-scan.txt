@@ -1,6 +1,6 @@
-# Nmap 7.991 scan initiated Sat Dec 26 01:05:13 2026 as: /usr/lib/nmap/nmap -sV -O -Pn -T4 --min-rate 500 -oN /home/kali/ms3/pcaps/part1-nmap-scan.txt 192.168.56.20
+# Nmap 7.991 scan initiated Sat Dec 26 03:10:01 2026 as: /usr/lib/nmap/nmap -sV -O -Pn -T4 --min-rate 500 -oN /home/kali/ms3/pcaps/part1-nmap-scan.txt 192.168.56.20
 Nmap scan report for 192.168.56.20
-Host is up (0.0018s latency).
+Host is up (0.0010s latency).
 All 1000 scanned ports on 192.168.56.20 are in ignored states.
 Not shown: 1000 filtered tcp ports (no-response)
 Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
@@ -8,4 +8,4 @@ Aggressive OS guesses: 3Com 4500G switch (86%), H3C Comware 5.20 (86%), Huawei V
 No exact OS matches for host (test conditions non-ideal).
 
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Sat Dec 26 01:05:22 2026 -- 1 IP address (1 host up) scanned in 8.89 seconds
+# Nmap done at Sat Dec 26 03:10:08 2026 -- 1 IP address (1 host up) scanned in 7.46 seconds

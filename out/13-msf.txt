@@ -10,6 +10,15 @@ msf_rc=0 (unreal)
 [-] 192.168.56.20:6697 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:6697) timed out.
 [*] Exploit completed, but no session was created.
 
+=== 2.ssh_login start ===
+msf_rc=0 (ssh_login)
+[*] Auxiliary module execution completed
+
+=== 2.samba_pipename start ===
+msf_rc=0 (samba_pipename)
+[-] 192.168.56.20:445 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:445) timed out.
+[*] Exploit completed, but no session was created.
+
 === 2.continuum start ===
 msf_rc=0 (continuum)
 [*] Exploit completed, but no session was created.
@@ -18,25 +27,12 @@ msf_rc=0 (continuum)
 msf_rc=0 (drupal)
 [*] Exploit completed, but no session was created.
 
-=== 2.ssh_login start ===
-msf_rc=0 (ssh_login)
-[*] Auxiliary module execution completed
-
 === 2.phpmyadmin start ===
 msf_rc=0 (phpmyadmin)
 [*] Exploit completed, but no session was created.
 
-=== 2.drupageddon start ===
-msf_rc=0 (drupageddon)
-[*] Exploit completed, but no session was created.
-
 === 2.phpcgi start ===
 msf_rc=0 (phpcgi)
-[*] Exploit completed, but no session was created.
-
-=== 2.samba start ===
-msf_rc=0 (samba)
-[-] 192.168.56.20:445 - Exploit failed [unreachable]: Rex::ConnectionTimeout The connection with (192.168.56.20:445) timed out.
 [*] Exploit completed, but no session was created.
 
 === 2.drb start ===

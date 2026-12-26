@@ -83,5 +83,5 @@ Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hos
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
--rw-r--r-- 1 root root 15609 Dec 26 06:31 /tmp/p3zeek.tgz
+-rw-r--r-- 1 root root 15589 Dec 26 08:32 /tmp/p3zeek.tgz
 Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.

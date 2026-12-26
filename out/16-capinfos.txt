@@ -4,10 +4,10 @@ File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   1
-File size:           102 bytes
-Data size:           62 bytes
-Capture duration:    0.000000 seconds
-First packet time:   2026-12-26 06:38:05.683400
-Last packet time:    2026-12-26 06:38:05.683400
-Data byte rate:      0 bytes/s
+Number of packets:   32
+File size:           6071 bytes
+Data size:           5535 bytes
+Capture duration:    209.855681 seconds
+First packet time:   2026-12-26 08:39:32.869552
+Last packet time:    2026-12-26 08:43:02.725233
+Data byte rate:      26 bytes/s
