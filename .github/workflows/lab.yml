@@ -453,6 +453,9 @@ jobs:
             cat out/13-msf-start.txt
             rsh kali 'cat /tmp/part2.status; cat /tmp/part2-run.log' > out/13-msf.txt 2>&1
             tail -60 out/13-msf.txt
+            echo "### the writable samba share into the web root"
+            rput kali scripts/part2-webroot.sh /tmp/part2-webroot.sh
+            RSH_TIMEOUT=300 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part2-webroot.sh' 2>&1 | tee out/13b-webroot.txt
             echo "### stop the capture"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh stop /tmp/part2-sensor.pcap" 2>&1 | tail -4
             rsh sens "capinfos /tmp/part2-sensor.pcap 2>/dev/null | head -12" > out/13-capinfos.txt 2>&1
@@ -479,6 +482,7 @@ jobs:
             awk -v m="=== $sec " 'index($0,m)==1{f=1;next} f && /^=== [0-9]/{exit} f' out/13-msf.txt > out/slot-$sec.txt
             [ -s out/slot-$sec.txt ] && bash scripts/shot.sh "$sec" out/slot-$sec.txt 200x45 || echo "### slot $sec empty"
           done
+          bash scripts/shot.sh 2.webroot out/13b-webroot.txt 200x45 || true
           sed -n '/--- snort/,/--- suricata/p' out/13-alerts.txt > out/slot-2.13.txt
           sed -n '/--- suricata/,/--- zeek/p' out/13-alerts.txt > out/slot-2.14.txt
           sed -n '/--- zeek/,$p' out/13-alerts.txt > out/slot-2.15.txt
