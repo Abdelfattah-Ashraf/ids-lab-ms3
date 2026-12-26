@@ -369,7 +369,7 @@ p("Two details in this capture are worth pointing out because they are the kind 
 
 # ---------------------------------------------------------------- 7
 h1("7  Conclusion")
-p("<<CONCLUSION>>")
+p(FACTS.get("conclusion",""))
 
 # ---------------------------------------------------------------- appendices
 h1("Appendix A  Rule and configuration files")
@@ -427,13 +427,13 @@ for e in FACTS.get('p2_exploits', []):
     h3("4.2.%d  %s" % (e['n'], e['title']))
     p(e['text'])
     fig("screenshots/shot-%s.png" % e['slot'], "4.%d" % (e['n'] + 1), e['caption'], 6.2)
-p("<<P2_SHELL_PROOF>>")
+p(FACTS.get("p2_shell_text",""))
 h2("4.3  What the engines saw")
 p("The capture and the alert files are the evidence that the detection stack was working during the attacks "
   "rather than after them. Table 4.2 gives the totals from the three engines for the Part 2 window.")
 table(["Engine", "Output", "Alerts or records"], FACTS.get('p2_totals', [["-", "-", "-"]]),
       "4.2", "Output volume from the three engines during Part 2.")
-p("<<P2_ENGINE_TEXT>>")
+p(FACTS.get("p2_engine_text",""))
 fig("screenshots/shot-2.13.png", "4.7", "Snort's fast alert file after Part 2.", 6.2)
 fig("screenshots/shot-2.14.png", "4.8", "Suricata's fast log after Part 2.", 6.2)
 fig("screenshots/shot-2.15.png", "4.9", "Zeek's notice log after Part 2.", 6.2)
@@ -443,7 +443,7 @@ p("Table 4.3 is the correlation the brief asks for: for each exploit, which engi
   "alerts, so it is discussed underneath the table.")
 table(["Exploit", "Snort", "Suricata", "Zeek", "Basis of the detection"], FACTS.get('p2_corr', [["-", "-", "-", "-", "-"]]),
       "4.3", "Per-exploit detection by engine.")
-p("<<P2_CORR_TEXT>>")
+p(FACTS.get("p2_corr_text",""))
 fig("screenshots/shot-2.16.png", "4.10", "part2-attacks.pcap in Wireshark on the sensor, filtered to the two web application ports.", 6.2)
 
 # ---------------------------------------------------------------- 6
@@ -484,7 +484,7 @@ table(["Stage", "Snort", "Suricata", "Zeek"], FACTS.get('p4_corr', [["-", "-", "
 fig("screenshots/shot-4.11.png", "6.8", "The three engines' output after the custom attack.", 6.2)
 fig("screenshots/shot-4.12.png", "6.9", "part4-custom-attack.pcap in Wireshark on the sensor, filtered to the C2 and exfiltration ports.", 6.2)
 h2("6.4  Comparing the three engines")
-p("<<P4_EVAL>>")
+p(FACTS.get("p4_eval",""))
 
 content = {
     "title_page": TITLE,
