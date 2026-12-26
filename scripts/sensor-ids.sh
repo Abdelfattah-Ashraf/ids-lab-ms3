@@ -140,6 +140,8 @@ selftest(){
   snort -c "$CONF" -r "$D/st.pcap" -A fast -k none -q -l "$D/snort" > "$D/snort.out" 2>&1; echo "snort rc=$?"
   suricata -r "$D/st.pcap" -c "$SURCONF" -S /etc/suricata/rules/ms3lab.rules -l "$D/suri" -k none > "$D/suri.out" 2>&1; echo "suricata rc=$?"
   ( cd "$D/zeek" && /opt/zeek/bin/zeek -C -r "$D/st.pcap" local > "$D/zeek.out" 2>&1 ); echo "zeek rc=$?"
+  echo "--- snort said:"; head -4 "$D/snort.out" 2>/dev/null
+  echo "--- suricata said:"; head -4 "$D/suri.out" 2>/dev/null
   S=$(wc -l < "$D/snort/alert" 2>/dev/null || echo 0)
   U=$(wc -l < "$D/suri/fast.log" 2>/dev/null || echo 0)
   Z=$(grep -vc '^#' "$D/zeek/conn.log" 2>/dev/null || echo 0)
