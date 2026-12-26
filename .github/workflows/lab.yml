@@ -475,7 +475,7 @@ jobs:
             rget sens /tmp/rep2/alert artifacts/ids/Part2/replay-snort.txt
             rget sens /tmp/rep2/fast.log artifacts/ids/Part2/replay-suricata.txt
           } 2>&1 | tee out/13-part2.txt
-          for sec in $(grep -oE '^=== [0-9.]+ [a-z0-9_]+' out/13-msf.txt | awk '{print $2}'); do
+          for sec in $(grep -oE '^=== 2\.[a-z0-9_]+' out/13-msf.txt | awk '{print $2}' | sort -u); do
             awk -v m="=== $sec " 'index($0,m)==1{f=1;next} f && /^=== [0-9]/{exit} f' out/13-msf.txt > out/slot-$sec.txt
             [ -s out/slot-$sec.txt ] && bash scripts/shot.sh "$sec" out/slot-$sec.txt 200x45 || echo "### slot $sec empty"
           done
@@ -564,7 +564,7 @@ jobs:
             rget kali /tmp/p4-nikto.txt artifacts/pcaps/part4-nikto.txt
             rget kali /tmp/p4-nmap.txt artifacts/pcaps/part4-nmap-scan.txt
           } 2>&1 | tee out/16-part4-run.txt
-          for sec in $(grep -oE '^=== [0-9.]+ ' out/16-part4.txt | awk '{print $2}'); do
+          for sec in $(grep -oE '^=== 4\.[0-9]+' out/16-part4.txt | awk '{print $2}' | sort -u); do
             awk -v m="=== $sec " 'index($0,m)==1{f=1;next} f && /^=== [0-9]/{exit} f' out/16-part4.txt | head -45 > out/slot-$sec.txt
             [ -s out/slot-$sec.txt ] && bash scripts/shot.sh "$sec" out/slot-$sec.txt 200x45 || true
           done
