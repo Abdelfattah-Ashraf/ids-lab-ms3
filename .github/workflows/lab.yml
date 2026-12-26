@@ -88,12 +88,14 @@ jobs:
             VBoxManage modifyvm MS3-Target --ostype Ubuntu_64 --memory 2048 --cpus 1 --vram 16 --audio none --paravirtprovider none \
               --nic1 nat --nictype1 82540EM --nic2 intnet --intnet2 ms3lab --nictype2 82540EM --nicpromisc2 allow-all --graphicscontroller vmsvga
             VBoxManage modifyvm MS3-Target --natpf1 'ssh,tcp,,2220,,22'
+            VBoxManage modifyvm MS3-Target --macaddress1 0800271A2B01 --macaddress2 0800271A2B02
             VBoxManage showvminfo MS3-Target --machinereadable | grep -E '^SATA|^storagecontroller|^nic[12]=' | head -12
             echo "### kali"
             KVBOX=$(find /tmp/kali -name '*.vbox' | head -1); VBoxManage registervm "$KVBOX"
             KALINAME=$(basename "$KVBOX" .vbox); echo "kaliname=$KALINAME"
             VBoxManage modifyvm "$KALINAME" --memory 3072 --cpus 2 --nic1 nat --nic2 intnet --intnet2 ms3lab --nictype2 82540EM --nicpromisc2 allow-all
             VBoxManage modifyvm "$KALINAME" --natpf1 'ssh,tcp,,2222,,22'
+            VBoxManage modifyvm "$KALINAME" --macaddress1 0800271A2B11 --macaddress2 0800271A2B12
             echo "### sensor"
             qemu-img convert -O vdi /tmp/noble.img /tmp/ubuntu.vdi; echo "convert=$?"
             VBoxManage createvm --name 'Ubuntu-Sensor' --ostype Ubuntu24_LTS_64 --register
@@ -101,6 +103,9 @@ jobs:
             VBoxManage storagectl 'Ubuntu-Sensor' --name SATA --add sata --controller IntelAhci --portcount 2
             VBoxManage storageattach 'Ubuntu-Sensor' --storagectl SATA --port 0 --device 0 --type hdd --medium /tmp/ubuntu.vdi
             VBoxManage modifyvm 'Ubuntu-Sensor' --natpf1 'ssh,tcp,,2230,,22'
+            VBoxManage modifyvm 'Ubuntu-Sensor' --macaddress1 0800271A2B21 --macaddress2 0800271A2B22
+            echo "### mac addresses"
+            for vm in MS3-Target "$KALINAME" 'Ubuntu-Sensor'; do VBoxManage showvminfo "$vm" --machinereadable | grep -E '^macaddress[12]=' | sed "s|^|$vm |"; done
             VBoxManage list vms; df -h /
           } 2>&1 | tee out/03-build.txt
 
