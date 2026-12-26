@@ -216,8 +216,8 @@ jobs:
             echo "### copy helper scripts"
             rput kali scripts/kali-net.sh /tmp/kali-net.sh
             rput tgt scripts/tgt-net.sh /tmp/tgt-net.sh
-            echo "### kali static"
-            rsh kali "echo kali | sudo -S bash /tmp/kali-net.sh"
+            echo "### kali static $(date -u +%T)"
+            RSH_TIMEOUT=200 RSH_RETRIES=1 rsh kali "echo kali | sudo -S timeout 150 bash /tmp/kali-net.sh"
             echo "### target static"
             rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-net.sh"
             echo "### sensor"
@@ -228,7 +228,7 @@ jobs:
             echo "--- kali to target and sensor"; rsh kali 'ping -c 2 192.168.56.20; ping -c 2 192.168.56.30'
             echo "--- sensor to kali and target"; rsh sens 'ping -c 2 192.168.56.10; ping -c 2 192.168.56.20'
             echo "--- target to kali and sensor"; rsh tgt 'ping -c 2 192.168.56.10; ping -c 2 192.168.56.30'
-            echo "### target firewall"
+            echo "### target firewall $(date -u +%T)"
             rput tgt scripts/tgt-fw.sh /tmp/tgt-fw.sh
             rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-fw.sh" 2>&1 | tail -40
             echo "### adapter settings"
@@ -240,7 +240,7 @@ jobs:
             sleep 3
             echo "### attacker addressing right before the probes"
             rsh kali 'cat /tmp/lab_if; ip -4 addr show dev $(cat /tmp/lab_if); ip route get 192.168.56.20; ip route show 192.168.56.0/24'
-            echo "### tcp reachability from the attacker"
+            echo "### tcp reachability from the attacker $(date -u +%T)"
             rsh kali 'for p in 21 22 445 6697 8080; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             sleep 2
             rsh tgt "echo vagrant | sudo -S pkill -INT tcpdump; sleep 2; echo '--- frames seen on the target eth1:'; tcpdump -r /tmp/tgt-side.pcap -n 2>/dev/null | head -20; tcpdump -r /tmp/tgt-side.pcap -n 2>/dev/null | wc -l"
@@ -258,7 +258,7 @@ jobs:
             echo "--- frames the sensor saw"
             rsh sens 'tcpdump -r /tmp/promisc.pcap -n 2>/dev/null | head -20'
             echo "PROMISC_CHECK done"
-            echo "### gate"
+            echo "### gate $(date -u +%T)"
             OPEN=$(rsh kali 'n=0; for p in 21 22 445 6697; do timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && n=$((n+1)); done; echo COUNT=$n' 2>/dev/null | grep -oE 'COUNT=[0-9]+' | tail -1 | cut -d= -f2 | tr -dc '0-9')
             echo "open ports counted: ${OPEN:-0}"
             if [ "${OPEN:-0}" -lt 1 ]; then echo "### TCP TO THE TARGET IS BLOCKED - stopping for diagnosis"; exit 1; fi
@@ -340,6 +340,32 @@ jobs:
             rsh kali 'ls /usr/share/metasploit-framework/modules/exploits/linux/misc/ | head; echo ---; ls /usr/share/metasploit-framework/modules/exploits/multi/http/ | egrep "tomcat|jenkins|php_cgi|drupal"'
           } 2>&1 | tee out/09-recon.txt
           bash scripts/shot.sh 1.5 out/09-recon.txt 200x60 || true
+
+      - name: 09b net validation single exploit
+        if: github.event.inputs.mode == 'net'
+        run: |
+          set +e
+          . scripts/sshx.sh
+          sshd_wait_all
+          {
+            rput kali scripts/netval.rc /tmp/netval.rc
+            rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
+            rput sens scripts/sensor-ids.sh /tmp/sensor-ids.sh
+            echo "### tcp check $(date -u +%T)"
+            rsh kali 'ip -4 addr show dev $(cat /tmp/lab_if); for p in 21 22 445 6697; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
+            echo "### engines live"
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -8
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/netval.pcap" 2>&1 | tail -3
+            echo "### one exploit: unreal ircd backdoor $(date -u +%T)"
+            RSH_TIMEOUT=600 RSH_RETRIES=1 rsh kali "echo kali | sudo -S timeout -k 10 480 msfconsole -q -r /tmp/netval.rc 2>&1 | tail -45"
+            sleep 5
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh stop /tmp/netval.pcap" 2>&1 | tail -3
+            rsh sens "capinfos /tmp/netval.pcap 2>/dev/null | grep -E 'Number of packets|Capture duration'"
+            echo "### alerts $(date -u +%T)"
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh stop /tmp/ids" 2>&1 | tail -30
+            echo "### frames the sensor captured"
+            rsh sens "echo labpass | sudo -S tcpdump -r /tmp/netval.pcap -n 2>/dev/null | head -25"
+          } 2>&1 | tee out/09b-netval.txt
 
       - name: 10 part 1 nmap scan with capture on kali
         if: github.event.inputs.mode == 'full'
