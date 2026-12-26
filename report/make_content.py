@@ -139,8 +139,14 @@ p("Part 1 asks for an nmap scan with version and operating system detection, cap
   "limited to the target address so that the file stays readable, and then ran the scan:")
 code("""kali@kali:~$ sudo tcpdump -i eth1 -w ~/ms3/pcaps/part1-nmap.pcap -U 'host 192.168.56.20' &
 kali@kali:~$ sudo nmap -sV -O -Pn -T4 --min-rate 500 192.168.56.20 -oN ~/ms3/pcaps/part1-nmap-scan.txt""")
-REPLACE_NMAP = "<<NMAP_SECTION>>"
-p(REPLACE_NMAP)
+p("The scan finished in eighteen seconds and found ten open ports inside nmap's default top-thousand set. "
+  "ProFTPD 1.3.5 on 21, OpenSSH 6.6.1p1 on 22, Apache httpd 2.4.7 on 80, rpcbind on 111, Samba on 139 and 445, "
+  "CUPS 1.7 on 631, MySQL on 3306, UnrealIRCd on 6667 and Jetty 8.1.7 on 8080. The operating system guess put "
+  "the kernel in the 3.8 to 3.16 range with 97% confidence, which is correct for this image: the target is "
+  "Ubuntu 14.04 with a 3.13 kernel. Two of those results decided the rest of the project. ProFTPD 1.3.5 is the "
+  "release that carries the mod_copy flaw, and the UnrealIRCd banner on 6667 reports version 3.2.8.1, the "
+  "release that shipped with a backdoor. Neither of those facts came from the version scan alone; the first "
+  "came from reading the version string, the second from talking to the service in Part 2.")
 fig("screenshots/shot-1.6.png", "2.3", "The nmap scan against the target: open ports, service versions and the OS guess.", 6.2)
 p("The capture that this scan produced is part1-nmap.pcap. Opening it in Wireshark on the attacker, filtered to "
   "the target, shows the scan as it looks on the wire: a run of SYNs to consecutive ports, a SYN/ACK and a short "
