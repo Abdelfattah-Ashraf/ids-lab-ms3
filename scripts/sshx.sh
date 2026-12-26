@@ -2,7 +2,7 @@
 # ssh helpers for the three guests of the ms3lab segment.
 # The Metasploitable 3 guest runs OpenSSH 6.6, so the legacy algorithms are re-enabled client side.
 LEGACY="-oHostKeyAlgorithms=+ssh-rsa -oPubkeyAcceptedAlgorithms=+ssh-rsa -oKexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1 -oCiphers=+aes128-ctr,aes128-cbc,3des-cbc -oMACs=+hmac-sha1"
-SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes $LEGACY"
+SSHO="-o LogLevel=ERROR -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes $LEGACY"
 
 _hn(){ case "$1" in
   tgt)  echo "2220 vagrant vagrant MS3-Target";;

@@ -238,6 +238,8 @@ jobs:
             echo "### capture on the target while the attacker probes"
             rsh tgt "echo vagrant | sudo -S bash -c 'nohup tcpdump -i eth1 -w /tmp/tgt-side.pcap -U -s 0 -n > /tmp/tgt-tcpdump.log 2>&1 & echo started'"
             sleep 3
+            echo "### attacker addressing right before the probes"
+            rsh kali 'cat /tmp/lab_if; ip -4 addr show dev $(cat /tmp/lab_if); ip route get 192.168.56.20; ip route show 192.168.56.0/24'
             echo "### tcp reachability from the attacker"
             rsh kali 'for p in 21 22 445 6697 8080; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             sleep 2
@@ -249,13 +251,15 @@ jobs:
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/promisc.pcap" 2>&1 | tail -2
             sleep 2
-            rsh kali 'ping -c 5 192.168.56.20 > /dev/null; echo pings sent'
+            rsh kali 'ping -c 5 192.168.56.20 | tail -3; echo pings sent'
             sleep 4
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh stop /tmp/promisc.pcap" 2>&1 | tail -2
             rsh sens "capinfos /tmp/promisc.pcap 2>/dev/null | grep -E 'Number of packets|Capture duration'"
+            echo "--- frames the sensor saw"
+            rsh sens 'tcpdump -r /tmp/promisc.pcap -n 2>/dev/null | head -20'
             echo "PROMISC_CHECK done"
             echo "### gate"
-            OPEN=$(rsh kali 'n=0; for p in 21 22 445 6697; do timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && n=$((n+1)); done; echo $n' | tr -dc '0-9')
+            OPEN=$(rsh kali 'n=0; for p in 21 22 445 6697; do timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && n=$((n+1)); done; echo COUNT=$n' 2>/dev/null | grep -oE 'COUNT=[0-9]+' | tail -1 | cut -d= -f2 | tr -dc '0-9')
             echo "open ports counted: ${OPEN:-0}"
             if [ "${OPEN:-0}" -lt 1 ]; then echo "### TCP TO THE TARGET IS BLOCKED - stopping for diagnosis"; exit 1; fi
           } 2>&1 | tee out/06-network.txt
