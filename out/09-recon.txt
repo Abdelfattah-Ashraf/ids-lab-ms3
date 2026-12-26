@@ -7,37 +7,37 @@ eth1      Link encap:Ethernet  HWaddr 08:00:27:1a:2b:02
           inet addr:127.0.0.1  Mask:255.0.0.0
 ### listening sockets on the target
 State      Recv-Q Send-Q        Local Address:Port          Peer Address:Port 
-LISTEN     0      32                        *:21                       *:*      users:(("proftpd",1286,0))
-LISTEN     0      128                       *:22                       *:*      users:(("sshd",1149,3))
+LISTEN     0      32                        *:21                       *:*      users:(("proftpd",1263,0))
+LISTEN     0      128                       *:22                       *:*      users:(("sshd",1165,3))
 LISTEN     0      128                       *:631                      *:*      users:(("cupsd",958,10))
-LISTEN     0      128               127.0.0.1:3000                     *:*      users:(("nodejs",1190,11))
-LISTEN     0      50                        *:445                      *:*      users:(("smbd",793,34))
-LISTEN     0      1                 127.0.0.1:32000                    *:*      users:(("java",1517,4))
-LISTEN     0      5                         *:8067                     *:*      users:(("ircd",1302,2))
-LISTEN     0      5                         *:6697                     *:*      users:(("ircd",1302,3))
+LISTEN     0      128               127.0.0.1:3000                     *:*      users:(("nodejs",1193,11))
+LISTEN     0      50                        *:445                      *:*      users:(("smbd",863,34))
+LISTEN     0      1                 127.0.0.1:32000                    *:*      users:(("java",1534,4))
+LISTEN     0      5                         *:8067                     *:*      users:(("ircd",1279,2))
+LISTEN     0      5                         *:6697                     *:*      users:(("ircd",1279,3))
 LISTEN     0      50                        *:3306                     *:*      users:(("mysqld",1166,10))
-LISTEN     0      5                         *:6667                     *:*      users:(("ircd",1302,1))
-LISTEN     0      50                        *:139                      *:*      users:(("smbd",793,35))
-LISTEN     0      128                       *:3500                     *:*      users:(("ruby2.3",1582,8))
-LISTEN     0      128                       *:111                      *:*      users:(("rpcbind",523,8))
-LISTEN     0      128                       *:36626                    *:*      users:(("rpc.statd",554,8))
-LISTEN     0      128                      :::22                      :::*      users:(("sshd",1149,4))
+LISTEN     0      5                         *:6667                     *:*      users:(("ircd",1279,1))
+LISTEN     0      50                        *:139                      *:*      users:(("smbd",863,35))
+LISTEN     0      128                       *:47659                    *:*      users:(("rpc.statd",612,8))
+LISTEN     0      128                       *:3500                     *:*      users:(("ruby2.3",1562,8))
+LISTEN     0      128                       *:111                      *:*      users:(("rpcbind",595,8))
+LISTEN     0      128                      :::22                      :::*      users:(("sshd",1165,4))
 LISTEN     0      128                      :::631                     :::*      users:(("cupsd",958,11))
-LISTEN     0      50                       :::445                     :::*      users:(("smbd",793,32))
-LISTEN     0      50                       :::139                     :::*      users:(("smbd",793,33))
-LISTEN     0      128                      :::111                     :::*      users:(("rpcbind",523,11))
-LISTEN     0      50                       :::8080                    :::*      users:(("java",1517,406))
-LISTEN     0      128                      :::80                      :::*      users:(("apache2",1810,4),("apache2",1809,4),("apache2",1806,4),("apache2",1641,4),("apache2",1640,4),("apache2",1639,4),("apache2",1638,4),("apache2",1637,4),("apache2",1627,4))
-LISTEN     0      128                      :::55280                   :::*      users:(("rpc.statd",554,10))
+LISTEN     0      50                       :::445                     :::*      users:(("smbd",863,32))
+LISTEN     0      50                       :::139                     :::*      users:(("smbd",863,33))
+LISTEN     0      128                      :::111                     :::*      users:(("rpcbind",595,11))
+LISTEN     0      50                       :::8080                    :::*      users:(("java",1534,406))
+LISTEN     0      128                      :::80                      :::*      users:(("apache2",1807,4),("apache2",1806,4),("apache2",1792,4),("apache2",1642,4),("apache2",1641,4),("apache2",1640,4),("apache2",1639,4),("apache2",1638,4),("apache2",1623,4))
+LISTEN     0      128                      :::46578                   :::*      users:(("rpc.statd",612,10))
 ### full tcp scan with versions
-# Nmap 7.991 scan initiated Sat Dec 26 05:43:35 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -p- -T4 --min-rate 800 --max-retries 2 -oN /tmp/recon-nmap.txt 192.168.56.20
+# Nmap 7.991 scan initiated Sat Dec 26 06:14:33 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -p- -T4 --min-rate 800 --max-retries 2 -oN /tmp/recon-nmap.txt 192.168.56.20
 Nmap scan report for 192.168.56.20
-Host is up (0.0018s latency).
+Host is up (0.00028s latency).
 Not shown: 65521 closed tcp ports (reset)
 PORT      STATE SERVICE     VERSION
 21/tcp    open  ftp         ProFTPD 1.3.5
 22/tcp    open  ssh         OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (Ubuntu Linux; protocol 2.0)
-80/tcp    open  http        Apache httpd 2.4.7
+80/tcp    open  http        Apache httpd 2.4.7 ((Ubuntu))
 111/tcp   open  rpcbind     2-4 (RPC #100000)
 139/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
 445/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
@@ -48,12 +48,12 @@ PORT      STATE SERVICE     VERSION
 6697/tcp  open  irc         UnrealIRCd
 8067/tcp  open  irc         UnrealIRCd (Admin email admin@TestIRC.net)
 8080/tcp  open  http        Jetty 8.1.7.v20120910
-36626/tcp open  status      1 (RPC #100024)
+47659/tcp open  status      1 (RPC #100024)
 MAC Address: 08:00:27:1A:2B:02 (Oracle VirtualBox virtual NIC)
-Service Info: Hosts: 127.0.1.1, UBUNTU, irc.TestIRC.net; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+Service Info: Hosts: UBUNTU, irc.TestIRC.net; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Sat Dec 26 05:43:53 2026 -- 1 IP address (1 host up) scanned in 18.24 seconds
+# Nmap done at Sat Dec 26 06:14:49 2026 -- 1 IP address (1 host up) scanned in 16.42 seconds
 ### http probes
 http://192.168.56.20/                          200
 http://192.168.56.20/drupal/                   200
