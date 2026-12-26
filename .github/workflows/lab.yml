@@ -223,11 +223,25 @@ jobs:
             echo "--- kali to target and sensor"; rsh kali 'ping -c 2 192.168.56.20; ping -c 2 192.168.56.30'
             echo "--- sensor to kali and target"; rsh sens 'ping -c 2 192.168.56.10; ping -c 2 192.168.56.20'
             echo "--- target to kali and sensor"; rsh tgt 'ping -c 2 192.168.56.10; ping -c 2 192.168.56.30'
+            echo "### target firewall"
+            rput tgt scripts/tgt-fw.sh /tmp/tgt-fw.sh
+            rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-fw.sh" 2>&1 | tail -40
+            echo "### tcp reachability from the attacker"
+            rsh kali 'for p in 21 22 445 6699 6697 8080; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
+            echo "### promiscuous visibility check"
+            rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh start /tmp/promisc.pcap" 2>&1 | tail -2
+            sleep 2
+            rsh kali 'ping -c 5 192.168.56.20 > /dev/null; echo pings sent'
+            sleep 4
+            rsh sens "echo labpass | sudo -S bash /tmp/sensor-cap.sh stop /tmp/promisc.pcap" 2>&1 | tail -2
+            rsh sens "capinfos /tmp/promisc.pcap 2>/dev/null | grep -E 'Number of packets|Capture duration'"
+            echo "PROMISC_CHECK done"
           } 2>&1 | tee out/06-network.txt
           bash scripts/shot.sh 1.2 out/06-network.txt 200x55 || true
 
       - name: 07 install and configure the IDS stack on the sensor
-        if: github.event.inputs.mode != 'diag'
+        if: github.event.inputs.mode == 'full'
         run: |
           set +e
           . scripts/sshx.sh
@@ -242,7 +256,7 @@ jobs:
           bash scripts/shot.sh 1.10 out/07-install.txt 200x40 || true
 
       - name: 08 deploy rules and configs
-        if: github.event.inputs.mode != 'diag'
+        if: github.event.inputs.mode == 'full'
         run: |
           set +e
           . scripts/sshx.sh
@@ -269,7 +283,7 @@ jobs:
           bash scripts/shot.sh 2.1 out/08-deploy.txt 200x45 || true
 
       - name: 08b engine self-test on a stored capture
-        if: github.event.inputs.mode != 'diag'
+        if: github.event.inputs.mode == 'full'
         run: |
           set +e
           . scripts/sshx.sh
@@ -281,7 +295,7 @@ jobs:
           grep -q 'SELFTEST snort=PASS suricata=PASS zeek=PASS' out/08b-gate.txt || { echo "### ENGINE SELF-TEST FAILED"; exit 1; }
 
       - name: 09 recon full port scan and service probe
-        if: github.event.inputs.mode != 'diag'
+        if: github.event.inputs.mode == 'full'
         run: |
           set +e
           . scripts/sshx.sh
@@ -292,7 +306,7 @@ jobs:
             echo "### listening sockets on the target"
             rsh tgt "echo vagrant | sudo -S ss -ltnp 2>/dev/null | head -60"
             echo "### full tcp scan with versions"
-            rsh kali 'echo kali | sudo -S nmap -sS -sV -Pn -p- -T4 --min-rate 800 --max-retries 2 192.168.56.20 -oN /tmp/recon-nmap.txt > /dev/null 2>&1; cat /tmp/recon-nmap.txt'
+            RSH_TIMEOUT=900 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S nmap -sS -sV -Pn -p- -T4 --min-rate 800 --max-retries 2 192.168.56.20 -oN /tmp/recon-nmap.txt > /dev/null 2>&1; cat /tmp/recon-nmap.txt'
             echo "### http probes"
             rsh kali 'for u in http://192.168.56.20/ http://192.168.56.20/drupal/ http://192.168.56.20:8080/ http://192.168.56.20:8080/manager/html http://192.168.56.20:8484/ http://192.168.56.20/phpinfo.php; do printf "%-46s " "$u"; curl -s -m 8 -o /dev/null -w "%{http_code}\n" "$u"; done'
             echo "### titles"
@@ -310,7 +324,7 @@ jobs:
           sshd_wait_all
           {
             rput kali scripts/part1-nmap.sh /tmp/part1-nmap.sh
-            rsh kali 'echo kali | sudo -S bash /tmp/part1-nmap.sh' > out/10-nmap.txt 2>&1
+            RSH_TIMEOUT=900 RSH_RETRIES=1 rsh kali 'echo kali | sudo -S bash /tmp/part1-nmap.sh' > out/10-nmap.txt 2>&1
             cat out/10-nmap.txt
             rget kali /home/kali/ms3/pcaps/part1-nmap.pcap artifacts/pcaps/part1-nmap.pcap
             rget kali /home/kali/ms3/pcaps/part1-nmap-scan.txt artifacts/pcaps/part1-nmap-scan.txt
@@ -367,6 +381,11 @@ jobs:
           {
             rput kali scripts/part2-modules.sh /tmp/part2-modules.sh
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
+            rput tgt scripts/tgt-fw.sh /tmp/tgt-fw.sh
+            echo "### firewall state on the target before the attacks"
+            rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-fw.sh" 2>&1 | tail -12
+            echo "### tcp check"
+            rsh kali 'for p in 21 22 445 6697; do printf "port %s " $p; timeout 6 bash -c "exec 3<>/dev/tcp/192.168.56.20/$p" 2>/dev/null && echo open || echo blocked; done'
             echo "### engines live"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -12
             echo "### capture started on the sensor"
@@ -455,6 +474,8 @@ jobs:
           {
             rput kali scripts/part4-chain.sh /tmp/part4-chain.sh
             rput sens scripts/sensor-cap.sh /tmp/sensor-cap.sh
+            rput tgt scripts/tgt-fw.sh /tmp/tgt-fw.sh
+            rsh tgt "echo vagrant | sudo -S bash /tmp/tgt-fw.sh" 2>&1 | tail -6
             rsh sens "echo labpass | sudo -S bash -c 'rm -rf /tmp/p3snort /tmp/p3suri; rm -f /var/log/suricata/eve.json; apt-get clean; df -m /tmp | tail -1'"
             echo "### engines live"
             rsh sens "echo labpass | sudo -S bash /tmp/sensor-ids.sh start /tmp/ids" 2>&1 | tail -10

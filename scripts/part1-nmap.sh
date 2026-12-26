@@ -3,7 +3,7 @@
 set -u
 T=192.168.56.20
 mkdir -p /home/kali/ms3/pcaps
-IF=$(ip route get $T 2>/dev/null | awk '{print $5; exit}')
+IF=$(ip -o route get $T 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -1)
 echo "capture interface: $IF"
 tcpdump -i "$IF" -w /home/kali/ms3/pcaps/part1-nmap.pcap -U 'host '"$T" > /tmp/tcpdump-nmap.log 2>&1 &
 TP=$!
