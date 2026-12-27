@@ -1,7 +1,7 @@
 [sudo] password for kali: === listener on 4444 ===
 listening on [any] 4444 ...
-connect to [192.168.56.10] from (UNKNOWN) [192.168.56.20] 51753
-bash: cannot set terminal process group (2932): Inappropriate ioctl for device
+connect to [192.168.56.10] from (UNKNOWN) [192.168.56.20] 41596
+bash: cannot set terminal process group (2933): Inappropriate ioctl for device
 bash: no job control in this shell
 vagrant@ubuntu:~$ whoami
 vagrant
@@ -22,10 +22,10 @@ File type:           Wireshark/tcpdump/... - pcap
 File encapsulation:  Ethernet
 File timestamp precision:  microseconds (6)
 Packet size limit:   file hdr: 262144 bytes
-Number of packets:   46
-File size:           4,439 bytes
-Data size:           3,679 bytes
-Capture duration:    0.224371 seconds
-Earliest packet time: 2026-12-26 17:10:12.070642
-Latest packet time:   2026-12-26 17:10:12.295013
-Data byte rate:      16 kBps
+Number of packets:   54
+File size:           5,095 bytes
+Data size:           4,207 bytes
+Capture duration:    0.199213 seconds
+Earliest packet time: 2026-12-26 18:26:08.677250
+Latest packet time:   2026-12-26 18:26:08.876463
+Data byte rate:      21 kBps

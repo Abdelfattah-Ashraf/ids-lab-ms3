@@ -1,3 +1,3 @@
 ws shot /tmp/shot-ws-nmap.png rc=0
--rw-rw-r-- 1 kali kali 157495 Dec 26 17:09 /tmp/shot-ws-nmap.png
--rw-r--r-- 1 runner runner 157495 Dec 26 22:09 screenshots/shot-1.8.png
+-rw-rw-r-- 1 kali kali 162082 Dec 26 18:25 /tmp/shot-ws-nmap.png
+-rw-r--r-- 1 runner runner 162082 Dec 26 23:25 screenshots/shot-1.8.png

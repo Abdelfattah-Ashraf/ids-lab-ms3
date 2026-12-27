@@ -1,2 +1,2 @@
 ws shot /tmp/shot-ws-nmap.png rc=0
--rw-rw-r-- 1 kali kali 157495 Dec 26 17:09 /tmp/shot-ws-nmap.png
+-rw-rw-r-- 1 kali kali 162082 Dec 26 18:25 /tmp/shot-ws-nmap.png

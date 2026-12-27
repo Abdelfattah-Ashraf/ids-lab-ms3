@@ -3,6 +3,10 @@ msf_rc=0 (phpmyadmin)
 [+] Retrieved token
 [-] Exploit aborted due to failure: no-access: Authentication failed
 [*] Exploit completed, but no session was created.
+[+] The target appears to be vulnerable. phpMyAdmin version 3.5.8 appears vulnerable (3.5.x < 3.5.8.1).
+[+] Retrieved token
+[-] Exploit aborted due to failure: no-access: Authentication failed
+[*] Exploit completed, but no session was created.
 --- phpmyadmin full log tail
 [*] phpMyAdmin version: 3.5.8
 [+] The target appears to be vulnerable. phpMyAdmin version 3.5.8 appears vulnerable (3.5.x < 3.5.8.1).

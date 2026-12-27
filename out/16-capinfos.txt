@@ -6,7 +6,7 @@ Packet size limit:   file hdr: 262144 bytes
 Number of packets:   150 k
 File size:           22 MB
 Data size:           20 MB
-Capture duration:    262.547270 seconds
-First packet time:   2026-12-26 22:52:04.012330
-Last packet time:    2026-12-26 22:56:26.559600
-Data byte rate:      76 kBps
+Capture duration:    365.988983 seconds
+First packet time:   2026-12-26 23:59:46.402730
+Last packet time:    2026-12-27 00:05:52.391713
+Data byte rate:      54 kBps
